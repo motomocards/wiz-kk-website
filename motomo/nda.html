@@ -48,7 +48,7 @@ button:disabled { background: #a9b3ae; cursor: not-allowed; }
 <main><h1><small lang="en">motomo</small>秘密保持契約書</h1>
 <p>motomo の商談の前に、この秘密保持契約書をご確認のうえ、ご署名をお願いします。下の欄に入力して「同意してメールで送る」を押すと、署名の内容が入ったメールが作成されます。そのまま送信していただくと署名が完了し、運営から受け取りのご連絡をします。</p>
 <div class="doc">
-<p>署名者が所属する法人その他の団体（団体に所属しない場合は署名者本人。以下「受領者」）と WIZ K.K.（以下「開示者」）は、開示者が運営するアプリ「motomo」に関する商談、協業または取引の検討（以下「本目的」）のために開示者が受領者に開示する情報の取り扱いについて、次のとおり合意します。</p>
+<p>署名者が所属する法人その他の団体（団体に所属しない場合は署名者本人。以下「受領者」）と WIZ株式会社（以下「開示者」）は、開示者が運営するアプリ「motomo」に関する商談、協業または取引の検討（以下「本目的」）のために開示者が受領者に開示する情報の取り扱いについて、次のとおり合意します。</p>
 <h2>第1条（秘密情報）</h2>
 <p>1. 本契約において「秘密情報」とは、本目的のために、開示者が受領者に対し、書面、口頭、電子メール、画面の表示、試用版のアプリその他方法を問わず開示した、motomo の機能・画面・デザイン・仕組み、事業計画、未発表の情報、価格・条件、利用状況その他一切の技術上・営業上の情報、および本契約の内容と本目的の商談を行っている事実をいいます。</p>
 <p>2. 前項にかかわらず、次のいずれかに当たる情報は、秘密情報に含みません。受領者は、その事実を書面等で示す必要があります。</p>
@@ -79,17 +79,17 @@ button:disabled { background: #a9b3ae; cursor: not-allowed; }
 <p>2. 開示者は、署名の日時、入力された内容、本契約の版と内容を記録し、その写しを署名者が入力したメールアドレスに送付します。この記録は、本契約の成立と内容を示すものとします。</p>
 <h2>第11条（準拠法・管轄）</h2>
 <p>本契約は日本法に準拠します。本契約に関して紛争が生じた場合は、訴額に応じて大阪地方裁判所または大阪簡易裁判所を第一審の専属的合意管轄裁判所とします。</p>
-<h2>開示者</h2><address>WIZ K.K.　AKIRA ITO<br><a href="mailto:info@wiz-kk.jp">info@wiz-kk.jp</a></address>
-<p>第1版</p>
+<h2>開示者</h2><address>WIZ株式会社　伊藤 晶<br><a href="mailto:info@wiz-kk.jp">info@wiz-kk.jp</a></address>
+<p>第2版</p>
 </div>
-<p class="fp">契約書の SHA-256：fd4afd818602b7a431d9a2296d4d4f3174115e692740ac1fbe41647a5cb0dc96<br><a href="/motomo/nda-v1.txt">全文（テキスト）</a></p>
+<p class="fp">契約書の SHA-256：cec584a41cbba3d2e04709cb27001e4430480e5e3aab8dcc72df5a77656708ee<br><a href="/motomo/nda-v2.txt">全文（テキスト）</a></p>
 <h2>署名</h2>
 <form id="sign" novalidate>
 <label for="company">会社・団体名 <small>（個人の方は「個人」）</small></label><input id="company" name="company" type="text" autocomplete="organization" required>
 <label for="title">部署・役職 <small>（任意）</small></label><input id="title" name="title" type="text" autocomplete="organization-title">
 <label for="name">氏名</label><input id="name" name="name" type="text" autocomplete="name" required>
 <label for="email">メールアドレス <small>（署名を送るアドレス。会社のアドレスをおすすめします）</small></label><input id="email" name="email" type="email" autocomplete="email" required>
-<label class="agree"><input id="agree" name="agree" type="checkbox"> <span>上の秘密保持契約書（第1版）の内容を確認し、受領者を代理して同意します。</span></label>
+<label class="agree"><input id="agree" name="agree" type="checkbox"> <span>上の秘密保持契約書（第2版）の内容を確認し、受領者を代理して同意します。</span></label>
 <button id="send" type="submit" disabled>同意してメールで送る</button>
 <p class="note">メールアプリが開いたら、内容を変えずに送信してください。送信した時点で署名が完了します。</p>
 </form>
@@ -104,7 +104,7 @@ button:disabled { background: #a9b3ae; cursor: not-allowed; }
 <a href="/motomo/privacy">プライバシーポリシー</a></nav></footer>
 <script>
 (() => {
-  const VERSION = "第1版", SHA = "fd4afd818602b7a431d9a2296d4d4f3174115e692740ac1fbe41647a5cb0dc96";
+  const VERSION = "第2版", SHA = "cec584a41cbba3d2e04709cb27001e4430480e5e3aab8dcc72df5a77656708ee";
   const f = document.getElementById('sign'), btn = document.getElementById('send');
   const fields = ['company', 'title', 'name', 'email'];
   const ready = () => fields.every(k => k === 'title' || f[k].value.trim()) && f.agree.checked && f.email.validity.valid;
@@ -130,7 +130,7 @@ button:disabled { background: #a9b3ae; cursor: not-allowed; }
       '',
       '契約書の版：' + VERSION,
       '契約書の SHA-256：' + SHA,
-      '契約書の全文：' + location.origin + '/motomo/nda-v1.txt'
+      '契約書の全文：' + location.origin + '/motomo/nda-v2.txt'
     ].join('\n');
     const subject = '【署名】motomo 秘密保持契約書（' + VERSION + '）' + v('company') + ' ' + v('name');
     document.getElementById('copytext').value = '宛先：info@wiz-kk.jp\n件名：' + subject + '\n\n' + body;
