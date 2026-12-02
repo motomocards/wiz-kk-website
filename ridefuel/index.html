@@ -25,9 +25,11 @@ h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.25; font-wei
 h1 span { display: block; font-size: .5em; color: #7fdc8f; margin-top: .35rem; }
 .lead { margin: 0 auto; max-width: 34rem; color: #c9cacf; font-size: 1.05rem; }
 .badge { display: inline-block; padding: .7rem 1.4rem; border-radius: 999px; background: #1c1d21; border: 1px solid #3a3b40; color: #e9e9ec; font-weight: 600; }
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2.5vw, 24px); margin: 2.5rem 0 1rem; }
-.shots img { width: 100%; height: auto; border-radius: 18px; display: block; }
-@media (max-width: 600px) { .shots { grid-template-columns: 1fr 1fr; } .shots img:nth-child(3) { display: none; } }
+.shots { display: flex; gap: clamp(12px, 2.5vw, 22px); margin: 2.5rem calc(-1 * clamp(20px, 5vw, 54px)) .6rem; padding: 0 clamp(20px, 5vw, 54px) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 clamp(20px, 5vw, 54px); -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #3a3b40 transparent; }
+.shots img { flex: 0 0 auto; width: clamp(200px, 30vw, 270px); height: auto; border-radius: 18px; display: block; scroll-snap-align: start; }
+.shots::-webkit-scrollbar { height: 6px; }
+.shots::-webkit-scrollbar-thumb { background: #3a3b40; border-radius: 3px; }
+.hint { text-align: center; color: #75777d; font-size: .85rem; margin: 0; }
 h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-style: italic; margin: 3.5rem 0 1.2rem; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
 .feature { background: #16171a; border: 1px solid #26272b; border-radius: 20px; padding: 1.3rem 1.4rem; }
@@ -51,11 +53,15 @@ li + li { margin-top: .4rem; }
 <p><span class="badge">App Storeで近日公開(iPhone・無料)</span></p>
 </section>
 
-<div class="shots">
+<div class="shots" tabindex="0" aria-label="アプリの画面(左右にスクロール)">
 <img src="/ridefuel/screen1.jpg" alt="あと走れる距離を大きく表示するメイン画面" width="640" height="1391" loading="lazy">
 <img src="/ridefuel/screen2.jpg" alt="ダイナミックアイランドとロック画面に残りの距離を表示" width="640" height="1391" loading="lazy">
+<img src="/ridefuel/screen3.jpg" alt="残りが少なくなると赤と声でお知らせ" width="640" height="1391" loading="lazy">
 <img src="/ridefuel/screen4.jpg" alt="進行方向のガソリンスタンドの一覧" width="640" height="1391" loading="lazy">
+<img src="/ridefuel/screen5.jpg" alt="走り方で変わる燃費のメーター" width="640" height="1391" loading="lazy">
+<img src="/ridefuel/screen6.jpg" alt="ライドの経過時間・距離・速度" width="640" height="1391" loading="lazy">
 </div>
+<p class="hint">← 左右にスクロール →</p>
 
 <h2>できること</h2>
 <div class="features">
