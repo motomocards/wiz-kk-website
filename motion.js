@@ -44,7 +44,7 @@
   let resizeTimer;
   const segmenter = 'Segmenter' in Intl ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
   if (!preference.matches && 'IntersectionObserver' in window) {
-    const selectors = '.intro h2, .hero-description, .story-prologue > .story-eyebrow, .story-prologue > h2, .story-prologue-copy p, .heading span, .heading small, .chapter-heading > *, .chapter-copy p, .service-story h4, .service-story p, .story-closing > *';
+    const selectors = '.intro h2, .hero-description, .story-prologue > .story-eyebrow, .story-prologue > h2, .story-prologue-copy p, .heading span, .heading small, .chapter-heading > *, .chapter-copy p, .service-story h4, .service-story p, .story-closing > :not(.app-icons)';
     document.querySelectorAll(selectors).forEach(element => {
       const original = element.textContent;
       const visual = document.createElement('span');

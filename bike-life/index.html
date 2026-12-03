@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIKE LIFE ーきままな旅と、小さな冒険ー | WIZ K.K.</title>
+<meta name="description" content="50ccの相棒と出かけよう。今日の寄り道が、次の号の記事になる。iPhone向けのバイク旅ゲーム「BIKE LIFE ーきままな旅と、小さな冒険ー」の公式紹介ページです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WIZ K.K.">
+<meta property="og:title" content="BIKE LIFE ーきままな旅と、小さな冒険ー">
+<meta property="og:description" content="50ccの相棒と出かけよう。今日の寄り道が、次の号の記事になる。iPhone向け｜1人用｜基本プレイ無料">
+<meta property="og:url" content="https://wiz-kk.jp/bike-life/">
+<meta property="og:image" content="https://wiz-kk.jp/bike-life/images/ride.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wiz-kk.jp/bike-life/">
+<link rel="apple-touch-icon" href="/bike-life/images/icon.png">
+<!--
+  配信開始後、正式な商品ページ https://apps.apple.com/jp/app/id6839951640 を確認したら、
+  ① 下の行のコメントを外す（Safariのスマートバナー）
+  ② <body data-release="soon"> を data-release="available" に変える
+  ③ Apple公式のバッジ（App Store Marketing Tools でダウンロード）を /bike-life/images/app-store-badge.svg に置く
+  <meta name="apple-itunes-app" content="app-id=6839951640">
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --ink: #2a2733;
+  --ink-soft: #57535f;
+  --paper: #f7f0df;
+  --paper-deep: #efe3c6;
+  --red: #d9483b;
+  --red-deep: #a8322a;
+  --sky: #5b9bd8;
+  --sky-deep: #2f5f9a;
+  --grass: #5c9e52;
+  --line: #2a2733;
+  --pixel: "DotGothic16", "Hiragino Kaku Gothic ProN", monospace;
+  --body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+html { color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-text-size-adjust: 100%; }
+body { margin: 0; line-height: 1.95; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--sky-deep); text-underline-offset: .22em; }
+.wrap { width: min(100%, 46rem); margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ドットの枠（16ビット風） */
+.pixel-frame { position: relative; background: #fff; box-shadow:
+  0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line),
+  8px 8px 0 0 rgba(42,39,51,.18); }
+
+/* ヘッダー */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: 1rem 0; font-size: .875rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.site-header a { color: var(--ink); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+
+/* ファーストビュー */
+.hero { padding: clamp(12px, 4vw, 40px) 0 clamp(48px, 9vw, 88px); text-align: center; background:
+  linear-gradient(to bottom, #bfe0f5 0, #e4f2f7 46%, var(--paper) 100%); }
+.hero .icon { width: clamp(96px, 26vw, 132px); margin: 8px auto 22px; border-radius: 22.5%; box-shadow: 0 10px 24px rgba(42,39,51,.2); background: #fff; }
+.hero h1 { margin: 0; font: 400 clamp(1.25rem, 5.4vw, 2rem)/1.5 var(--pixel); letter-spacing: .02em; }
+.hero h1 .title-en { display: block; font-size: clamp(2.2rem, 10vw, 3.6rem); line-height: 1.15; color: var(--red); letter-spacing: .04em;
+  text-shadow: 3px 3px 0 var(--ink); }
+.hero h1 .title-sub { display: block; margin-top: .45em; }
+.catch { margin: clamp(22px, 5vw, 32px) auto 0; font-size: clamp(1.02rem, 4.2vw, 1.25rem); font-weight: 700; line-height: 1.8; }
+.spec { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 18px 0 0; padding: 0; list-style: none; font: 400 .95rem/1.6 var(--pixel); }
+.spec li + li::before { content: "｜"; color: var(--ink-soft); }
+
+.store { margin: 26px auto 0; }
+.store .soon { display: inline-block; padding: .55em 1.3em; background: var(--ink); color: #fff; font: 400 1rem/1.5 var(--pixel); letter-spacing: .06em; }
+.store .badge { display: none; }
+.store .badge img { height: 54px; width: auto; margin: 0 auto; }
+body[data-release="available"] .store .soon { display: none; }
+body[data-release="available"] .store .badge { display: inline-block; }
+
+.hero-shot { margin: clamp(32px, 7vw, 48px) auto 0; padding: 0; max-width: 40rem; }
+.hero-shot img { width: 100%; }
+.hero-shot figcaption { margin-top: 14px; font-size: .8125rem; color: var(--ink-soft); }
+
+/* 見出し */
+.section { padding: clamp(56px, 11vw, 96px) 0; }
+.section + .section { padding-top: 0; }
+.eyebrow { margin: 0 0 .4rem; font: 400 .875rem/1.5 var(--pixel); color: var(--red-deep); letter-spacing: .08em; }
+.section h2 { margin: 0 0 1.4rem; font: 400 clamp(1.45rem, 6vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; }
+.lead p { margin: 0 0 1.1em; font-size: 1rem; }
+
+/* 3場面 */
+.scenes { display: grid; gap: clamp(48px, 10vw, 72px); margin: 0; padding: 0; list-style: none; counter-reset: scene; }
+.scene { display: grid; gap: 20px; }
+.scene figure { margin: 0; }
+.scene img { width: 100%; }
+.scene h3 { display: flex; align-items: center; gap: .6em; margin: 6px 0 .35rem; font: 400 1.3rem/1.5 var(--pixel); }
+.scene h3::before { counter-increment: scene; content: counter(scene); display: grid; place-items: center; flex: none; width: 1.7em; height: 1.7em;
+  background: var(--red); color: #fff; font-size: .9em; box-shadow: 3px 3px 0 var(--ink); }
+.scene p { margin: 0; }
+@media (min-width: 720px) {
+  .scene { grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
+  .scene:nth-child(even) figure { order: 2; }
+}
+
+/* 九州編 */
+.kyushu { background: var(--paper-deep); padding: clamp(56px, 11vw, 96px) 0; }
+.kyushu-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1.4rem; }
+.kyushu-head h2 { margin: 0; font: 400 clamp(1.2rem, 5.2vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; white-space: nowrap; }
+.tag { display: inline-block; padding: .25em .8em; border: 2px solid var(--red-deep); color: var(--red-deep); background: #fff; font: 700 clamp(.6875rem, 3vw, .8125rem)/1.5 var(--body); white-space: nowrap; }
+.kyushu figure { position: relative; margin: 0 0 2rem; }
+.kyushu figure img { width: 100%; }
+.kyushu figure figcaption { display: inline-block; margin-top: 16px; padding: .2em .7em; background: var(--red); color: #fff; font: 400 .875rem/1.6 var(--pixel); box-shadow: 3px 3px 0 var(--ink); }
+.story { margin: 0 0 2rem; font-size: 1.02rem; }
+.slots { margin: 0 0 1.6rem; padding: 18px 20px; }
+.slots h3 { margin: 0 0 .6rem; font: 400 1.1rem/1.5 var(--pixel); }
+.slots dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; }
+.slots dt { font-weight: 700; white-space: nowrap; }
+.slots dd { margin: 0; }
+.buy p { margin: 0 0 .6em; }
+
+.shot { aspect-ratio: 16 / 9; background: #1b2433; }
+.shot img { width: 100%; height: 100%; object-fit: contain; }
+/* 画像がまだ置かれていないとき */
+.shot.is-missing { display: grid; place-items: center; aspect-ratio: 16 / 9; background: repeating-linear-gradient(45deg, #fff 0 12px, #f3ecda 12px 24px); }
+.shot.is-missing::after { content: attr(data-label); font: 400 .9rem/1.5 var(--pixel); color: var(--ink-soft); }
+.hero .icon.is-missing { visibility: hidden; }
+
+/* フッター */
+.site-footer { padding: 40px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 4px solid var(--ink); font-size: .9rem; }
+.site-footer dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0 0 1.2rem; }
+.site-footer dt { font-weight: 700; }
+.site-footer dd { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.site-footer small { display: block; margin-top: 1.6rem; color: var(--ink-soft); }
+</style>
+</head>
+<body data-release="soon">
+<div class="wrap"><header class="site-header"><a href="/">WIZ K.K.</a><nav aria-label="BIKE LIFE"><a href="/bike-life/support">サポート</a><a href="/bike-life/terms">利用規約</a><a href="/bike-life/privacy">プライバシーポリシー</a></nav></header></div>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<img class="icon" src="/bike-life/images/icon.png" width="512" height="512" alt="BIKE LIFEのアプリアイコン。白いヘルメットのライダーと赤いタンクのバイク" onerror="this.classList.add('is-missing')">
+<h1><span class="title-en" lang="en">BIKE LIFE</span><span class="title-sub">ーきままな旅と、小さな冒険ー</span></h1>
+<p class="catch">50ccの相棒と出かけよう。<br>今日の寄り道が、次の号の記事になる。</p>
+<ul class="spec" aria-label="対応と料金"><li>iPhone向け</li><li>1人用</li><li>基本プレイ無料</li></ul>
+<div class="store">
+<span class="soon">iPhone版 リリース準備中</span>
+<a class="badge" href="https://apps.apple.com/jp/app/id6839951640"><img src="/bike-life/images/app-store-badge.svg" alt="App Storeからダウンロード" width="160" height="54"></a>
+</div>
+<figure class="hero-shot">
+<div class="shot pixel-frame" data-label="走行画面"><img src="/bike-life/images/ride.png" alt="川沿いをバイクで走るBIKE LIFEのゲーム画面" width="1280" height="720" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div>
+<figcaption>実際のゲーム画面</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" aria-labelledby="story-title">
+<div class="wrap lead">
+<p class="eyebrow">通常編　基本プレイ無料</p>
+<h2 id="story-title">旅の通信員になろう</h2>
+<p>最初の相棒は50ccのバイク。あなたは、バイク屋の二階に編集部を構える小さな雑誌「BIKE LIFE」の旅の通信員です。</p>
+<p>雨具を積むか、テントを持っていくか。空模様を見て、今日の行き先を決めましょう。</p>
+<p>道の駅で誰かと飲んだ缶コーヒーも、日が暮れてから探した宿も、帰って編集長に話せば、あなただけの旅の記事になります。</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="scenes-title">
+<div class="wrap">
+<p class="eyebrow">旅のひとこま</p>
+<h2 id="scenes-title">出かけて、出会って、記事にする</h2>
+<ol class="scenes">
+<li class="scene">
+<figure><div class="shot pixel-frame" data-label="旅じたくの画面"><img src="/bike-life/images/scene-prep.png" alt="ガソリンや空気圧、荷物などを確認する出発前の点検画面" width="1280" height="720" loading="lazy" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div></figure>
+<div><h3>旅じたく</h3><p>地図で行き先を決め、燃料とタイヤを確かめ、愛車に載せる荷物を選ぶ。</p></div>
+</li>
+<li class="scene">
+<figure><div class="shot pixel-frame" data-label="道の駅の画面"><img src="/bike-life/images/scene-roadside.png" alt="道の駅 針テラスでライダーと出会うゲーム画面" width="1280" height="720" loading="lazy" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div></figure>
+<div><h3>道の駅でひと休み</h3><p>旅先のライダーと立ち話。気が合えばゲーム内でSNSを交換し、次の旅で再会することもある。</p></div>
+</li>
+<li class="scene">
+<figure><div class="shot pixel-frame" data-label="編集部の画面"><img src="/bike-life/images/scene-editorial.png" alt="旅から帰り、BIKE LIFE編集部を訪れるゲーム画面" width="1280" height="720" loading="lazy" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div></figure>
+<div><h3>編集部にただいま</h3><p>その旅の出来事が記事になり、受け取った原稿料が次の旅の資金になる。</p></div>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="kyushu" aria-labelledby="kyushu-title">
+<div class="wrap">
+<div class="kyushu-head"><h2 id="kyushu-title">追加パック九州編</h2><span class="tag">別途購入・買い切り</span></div>
+<figure><div class="shot pixel-frame" data-label="九州編の画面"><img src="/bike-life/images/kyushu.png" alt="九州編の阿蘇・草千里で地元の人と出会うゲーム画面" width="1280" height="720" loading="lazy" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div><figcaption>追加パック九州編</figcaption></figure>
+<p class="story">今度の旅は、カメラを積んで。熊本のバイク屋を拠点に、阿蘇の草原や天草の海を走る全6ルート。旅先で撮った風景と、出会った人の声を、帰って一本のツーリング動画にしよう。阿蘇のどこかには、夜空の不思議な噂が集まる町も……。</p>
+<div class="slots pixel-frame">
+<h3>セーブ枠</h3>
+<dl>
+<dt>通常編（無料）</dt><dd>セーブ1〜3を使えます。</dd>
+<dt>九州編を購入後</dt><dd>物語の全6ルートと、九州編専用のセーブ4〜6が開き、合計6枠になります。</dd>
+</dl>
+</div>
+<div class="buy">
+<p>九州編は、アプリのタイトル画面にある「追加パック九州編」から購入できます。一度購入すれば、追加の料金はかかりません。</p>
+<p>販売価格は、アプリ内の購入画面でご確認ください。</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<dl>
+<dt>運営</dt><dd><a href="/">WIZ K.K.</a></dd>
+<dt>お問い合わせ</dt><dd><a href="mailto:info@wiz-kk.jp">info@wiz-kk.jp</a></dd>
+</dl>
+<nav aria-label="BIKE LIFE"><a href="/bike-life/support">サポート</a><a href="/bike-life/terms">利用規約</a><a href="/bike-life/privacy">プライバシーポリシー</a></nav>
+<small>iPhone、App Storeは、Apple Inc.の商標です。</small>
+</div>
+</footer>
+</body></html>
