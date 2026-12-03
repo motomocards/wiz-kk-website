@@ -75,6 +75,20 @@
       blocks.push({ element, chars });
     });
 
+    // App icons under the closing copy: appear one by one, 1s after the copy has fully appeared.
+    const appIcons = document.querySelector('.story-closing .app-icons');
+    const closingChars = [...document.querySelectorAll('.story-closing .text-char')];
+    if (appIcons && closingChars.length) {
+      appIcons.classList.add('is-waiting');
+      const closingWatch = new MutationObserver(() => {
+        if (!closingChars.every(char => char.classList.contains('is-readable'))) return;
+        closingWatch.disconnect();
+        const lastDelay = Math.max(...closingChars.map(char => parseFloat(char.style.getPropertyValue('--char-delay')) || 0));
+        setTimeout(() => appIcons.classList.add('is-shown'), lastDelay + 500 + 1000);
+      });
+      closingWatch.observe(document.querySelector('.story-closing'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+
     function measureLines() {
       lineObserver?.disconnect();
       pendingLines.clear();
@@ -143,6 +157,7 @@
       if (!preference.matches) return;
       lineObserver?.disconnect();
       blocks.forEach(({ chars }) => chars.forEach(char => char.classList.add('is-readable')));
+      document.querySelector('.app-icons')?.classList.add('is-shown');
     });
   }
 
