@@ -201,11 +201,13 @@ body { overflow-x: clip; }
 .story-closing { padding: clamp(60px, 10vw, 150px) 0 clamp(240px, 28vw, 440px); text-align: center; }
 .story-closing p { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.9; letter-spacing: .04em; }
 .story-closing > span { display: block; margin-top: 30px; font-size: 1rem; }
-.app-icons { display: flex; justify-content: center; gap: clamp(36px, 7vw, 88px); margin: clamp(104px, 11vw, 150px) auto 0; padding: 0; list-style: none; }
+.app-icons { display: flex; justify-content: center; gap: clamp(56px, 10vw, 136px); margin: clamp(104px, 11vw, 150px) auto 0; padding: 0; list-style: none; }
 .app-icons a, .app-icons .app-link { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 104px; color: inherit; text-decoration: none; }
 .app-icon { position: relative; display: grid; place-items: center; width: 84px; height: 84px; overflow: hidden; border-radius: 22.5%; background: linear-gradient(135deg, #f18cbd, #b08ae8 50%, #46b8f4); color: #fff; font: 700 1.35rem/1 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .02em; box-shadow: 0 6px 18px rgba(0,0,0,.12); transition: transform .25s ease, box-shadow .25s ease; }
 .app-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .app-name { font-size: .8125rem; line-height: 1.5; letter-spacing: .04em; white-space: nowrap; }
+.app-category { margin-top: -12px; font-size: .75rem; line-height: 1.5; letter-spacing: .04em; color: #6b706d; white-space: nowrap; }
+.app-category + .app-platform { margin-top: -14px; }
 .app-platform { margin-top: -12px; font: 600 .6875rem/1.4 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .08em; color: #8a8f8c; }
 .app-icons.is-waiting li { opacity: 0; visibility: hidden; transform: translateY(16px); filter: blur(4px); }
 .app-icons.is-waiting.is-shown li { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease, visibility 0s; }
@@ -225,11 +227,13 @@ body { overflow-x: clip; }
   .service-story h4 { font-size: 1.125rem; }
   .story-closing { padding: 25px 0 clamp(260px, 40svh, 380px); }
   .story-closing p { font-size: clamp(1.35rem, 5.6vw, 1.6rem); }
-  .app-icons { gap: clamp(6px, 3vw, 24px); margin-top: 84px; }
-  .app-icons a, .app-icons .app-link { width: 68px; gap: 8px; }
+  .app-icons { gap: clamp(28px, 9vw, 48px); margin-top: 84px; }
+  .app-icons a, .app-icons .app-link { width: 72px; gap: 8px; }
   .app-icon { width: 58px; height: 58px; font-size: 1rem; }
   .app-name { font-size: .6875rem; white-space: normal; }
   .app-platform { margin-top: -8px; font-size: .625rem; }
+  .app-category { margin-top: -8px; font-size: .625rem; }
+  .app-category + .app-platform { margin-top: -8px; }
 }
 </style>
 <link rel="stylesheet" href="navigation.css?v=20261124-2">
@@ -282,7 +286,7 @@ body { overflow-x: clip; }
 </section>
 </div>
 </section>
-<section class="story-closing" aria-label="WIZの想い"><p>ひとつの「好き」が、<br>誰かの世界を広げていく。</p><span>そのきっかけを、WIZはつくります。</span><ul class="app-icons" aria-label="WIZのアプリ"><li><a href="/ridefuel/"><span class="app-icon" aria-hidden="true">RF<img src="/ridefuel/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">RideFuel</span><span class="app-platform">iOS</span></a></li><!-- INTERCOM NAVI（一旦非表示）<li><a href="/intercom-navi/support"><span class="app-icon" aria-hidden="true">IN<img src="/images/apps/intercom-navi.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">INTERCOM NAVI</span><span class="app-platform">iOS</span></a></li> --><li><a href="/bike-life/"><span class="app-icon" aria-hidden="true">BL<img src="/bike-life/images/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">BIKE LIFE</span><span class="app-platform">iOS</span></a></li><li><a href="/motomo/"><span class="app-icon" aria-hidden="true">MO<img src="/motomo/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">motomo</span><span class="app-platform">iOS</span></a></li></ul></section>
+<section class="story-closing" aria-label="WIZの想い"><p>ひとつの「好き」が、<br>誰かの世界を広げていく。</p><span>そのきっかけを、WIZはつくります。</span><ul class="app-icons" aria-label="WIZのアプリ"><li><a href="/ridefuel/"><span class="app-icon" aria-hidden="true">RF<img src="/ridefuel/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">RideFuel</span><span class="app-category">ユーティリティ</span><span class="app-platform">iOS</span></a></li><!-- INTERCOM NAVI（一旦非表示）<li><a href="/intercom-navi/support"><span class="app-icon" aria-hidden="true">IN<img src="/images/apps/intercom-navi.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">INTERCOM NAVI</span><span class="app-platform">iOS</span></a></li> --><li><a href="/bike-life/"><span class="app-icon" aria-hidden="true">BL<img src="/bike-life/images/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">BIKE LIFE</span><span class="app-category">ゲーム</span><span class="app-platform">iOS</span></a></li><li><a href="/motomo/"><span class="app-icon" aria-hidden="true">MO<img src="/motomo/icon.png" alt="" width="180" height="180" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="app-name">motomo</span><span class="app-category">SNS</span><span class="app-platform">iOS</span></a></li></ul></section>
 
 <section hidden class="wiz-news" id="news" aria-labelledby="news-heading">
 <div class="news-head"><h2 id="news-heading" lang="en">Info.</h2><div class="news-controls"><a style="align-self:center;margin-right:12px;font-size:.85rem" href="/news.html">list</a><button type="button" aria-label="前のお知らせ" disabled>←</button><button type="button" aria-label="次のお知らせ" disabled>→</button></div></div>
