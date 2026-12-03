@@ -87,6 +87,14 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .section h2 { margin: 0 0 1.4rem; font: 400 clamp(1.45rem, 6vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; }
 .lead p { margin: 0 0 1.1em; font-size: 1rem; }
 
+/* 数字 */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 4vw, 24px); margin: 2rem 0 1.4rem; padding: 0; list-style: none; text-align: center; }
+.stats li { display: flex; flex-direction: column; justify-content: center; padding: clamp(14px, 4vw, 22px) 6px; }
+.stats b { display: block; font: 400 clamp(1.6rem, 7.4vw, 2.6rem)/1.1 var(--pixel); color: var(--red); letter-spacing: 0; white-space: nowrap; }
+.stats b small { display: block; margin-top: .3em; font-size: clamp(.75rem, 3.2vw, .95rem); }
+.stats span { display: block; margin-top: .5em; font-size: clamp(.75rem, 3.2vw, .875rem); font-weight: 700; line-height: 1.5; }
+.stats-copy { margin: 0; }
+.kyushu .stats b { color: var(--sky-deep); }
 /* 3場面 */
 .scenes { display: grid; gap: clamp(48px, 10vw, 72px); margin: 0; padding: 0; list-style: none; counter-reset: scene; }
 .scene { display: grid; gap: 20px; }
@@ -161,6 +169,12 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <p>最初の相棒は50ccのバイク。あなたは、バイク屋の二階に編集部を構える小さな雑誌「BIKE LIFE」の旅の通信員です。</p>
 <p>雨具を積むか、テントを持っていくか。空模様を見て、今日の行き先を決めましょう。</p>
 <p>道の駅で誰かと飲んだ缶コーヒーも、日が暮れてから探した宿も、帰って編集長に話せば、あなただけの旅の記事になります。</p>
+<ul class="stats" aria-label="通常編の数字">
+<li class="pixel-frame"><b>60<small>人以上</small></b><span>登場人物</span></li>
+<li class="pixel-frame"><b>1,000<small>種類以上</small></b><span>会話</span></li>
+<li class="pixel-frame"><b>80<small>種類以上</small></b><span>出来事</span></li>
+</ul>
+<p class="stats-copy">60人以上の登場人物、1,000種類以上の会話。小さな頼まれごとから、思いがけないトラブル、不思議な目撃まで。80種類以上の出来事が、いつもの道を新しい旅に変えていく。</p>
 </div>
 </section>
 
@@ -190,6 +204,12 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <div class="kyushu-head"><h2 id="kyushu-title">追加パック九州編</h2><span class="tag">別途購入・買い切り</span></div>
 <figure><div class="shot pixel-frame" data-label="九州編の画面"><img src="/bike-life/images/kyushu.png" alt="九州編の阿蘇・草千里で地元の人と出会うゲーム画面" width="1280" height="720" loading="lazy" onerror="this.parentNode.classList.add('is-missing');this.remove()"></div><figcaption>追加パック九州編</figcaption></figure>
 <p class="story">今度の旅は、カメラを積んで。熊本のバイク屋を拠点に、阿蘇の草原や天草の海を走る全6ルート。旅先で撮った風景と、出会った人の声を、帰って一本のツーリング動画にしよう。阿蘇のどこかには、夜空の不思議な噂が集まる町も……。</p>
+<ul class="stats" aria-label="追加パック九州編の数字">
+<li class="pixel-frame"><b>68<small>人</small></b><span>新たな出会い</span></li>
+<li class="pixel-frame"><b>6<small>ルート</small></b><span>阿蘇・天草など</span></li>
+<li class="pixel-frame"><b>33<small>か所</small></b><span>ロケーション</span></li>
+</ul>
+<p class="stats-copy" style="margin-bottom:2rem">新たな68人との出会い。阿蘇や天草など、6つのルート・33のロケーションを巡る旅へ。</p>
 <div class="slots pixel-frame">
 <h3>セーブ枠</h3>
 <dl>
