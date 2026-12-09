@@ -235,6 +235,22 @@ body { overflow-x: clip; }
   .app-category { margin-top: -8px; font-size: .625rem; }
   .app-category + .app-platform { margin-top: -8px; }
 }
+
+/* ニュースリリースへの入り口(ファーストビューの右下) */
+.hero { position: relative; }
+.release-link { position: absolute; right: 0; bottom: clamp(20px, 3vw, 44px); display: inline-grid; grid-template-columns: auto auto; align-items: end; column-gap: 1rem; padding: .4rem 0 .55rem; border-bottom: 1px solid #8a8d8f; color: #3d3f3e; text-decoration: none; }
+.release-en { grid-column: 1 / -1; font: italic 800 .8125rem/1.3 "Helvetica Neue", Arial, sans-serif; letter-spacing: .02em; color: #1c1e1f; }
+.release-ja { font-size: .875rem; letter-spacing: .08em; }
+.release-arrow { font-size: .875rem; transition: transform .3s ease; }
+.release-link:hover { color: #111; border-color: #111; }
+.release-link:hover .release-arrow { transform: translateX(4px); }
+.js.intro-loading .release-link { opacity: 0; }
+.js.intro-ready .release-link { animation: release-in 1.2s ease 2.6s both; }
+@keyframes release-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 650px) {
+  .release-link { top: calc(100svh - 92px); bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .js.intro-ready .release-link { animation: none; } }
 </style>
 <link rel="stylesheet" href="navigation.css?v=20261124-2">
 <link rel="stylesheet" href="motion.css?v=20261124-3">
@@ -244,7 +260,7 @@ body { overflow-x: clip; }
 <script defer src="/news.js?v=9"></script>
 </head><body id="top"><div class="intro-loader" id="intro-loader" role="status" aria-label="サイトを表示しています"><span class="loading-ring" aria-hidden="true"></span><span class="sr-only">サイトを表示しています</span><button class="intro-skip" type="button">スキップ</button></div><a class="skip" href="#main">本文へ</a><div class="wrap">
 <header class="site-header"><a class="brand" href="#top"><svg class="wiz-mark" viewBox="0 0 234 100" aria-hidden="true" focusable="false"><defs><linearGradient id="header-wiz"><stop stop-color="#f18cbd"/><stop offset=".5" stop-color="#b08ae8"/><stop offset="1" stop-color="#46b8f4"/></linearGradient></defs><g fill="url(#header-wiz)"><g transform="matrix(1 0 -.19 1 19 0)"><path d="M0 0h23l10 62L46 0h22l13 62L91 0h23L92 100H70L57 43l-13 57H22z M112 0h22v100h-22z M132 0h83v19l-51 61h51v20h-83V81l51-61h-51z"/></g></g></svg><span>WIZ K.K. / WIZ株式会社</span></a><button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span><span aria-hidden="true"></span></button><nav class="site-nav" id="site-menu" aria-label="メインナビゲーション"><a href="#services">事業内容</a><a href="#company">会社概要</a><a href="contact.html">お問い合わせ</a></nav></header>
-<main id="main"><section class="hero"><div class="hero-stage"><h1 aria-label="WIZ株式会社"><span class="hero-mark"><svg class="wiz-mark" viewBox="0 0 234 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hero-wiz"><stop stop-color="#f18cbd"/><stop offset=".5" stop-color="#b08ae8"/><stop offset="1" stop-color="#46b8f4"/></linearGradient></defs><g fill="url(#hero-wiz)"><g transform="matrix(1 0 -.19 1 19 0)"><path d="M0 0h23l10 62L46 0h22l13 62L91 0h23L92 100H70L57 43l-13 57H22z M112 0h22v100h-22z M132 0h83v19l-51 61h51v20h-83V81l51-61h-51z"/></g></g></svg></span></h1><div class="intro"><h2>人と人をつなぎ、<br class="mobile-break">カルチャーを、その先へ。</h2></div></div><p class="hero-description">WIZ株式会社は、モーターサイクルカルチャーを軸とした<br class="wide">アプリ開発、Web・映像制作、プロモーションを手がけています。</p></section>
+<main id="main"><section class="hero"><div class="hero-stage"><h1 aria-label="WIZ株式会社"><span class="hero-mark"><svg class="wiz-mark" viewBox="0 0 234 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hero-wiz"><stop stop-color="#f18cbd"/><stop offset=".5" stop-color="#b08ae8"/><stop offset="1" stop-color="#46b8f4"/></linearGradient></defs><g fill="url(#hero-wiz)"><g transform="matrix(1 0 -.19 1 19 0)"><path d="M0 0h23l10 62L46 0h22l13 62L91 0h23L92 100H70L57 43l-13 57H22z M112 0h22v100h-22z M132 0h83v19l-51 61h51v20h-83V81l51-61h-51z"/></g></g></svg></span></h1><div class="intro"><h2>人と人をつなぎ、<br class="mobile-break">カルチャーを、その先へ。</h2></div></div><p class="hero-description">WIZ株式会社は、モーターサイクルカルチャーを軸とした<br class="wide">アプリ開発、Web・映像制作、プロモーションを手がけています。</p><a class="release-link" href="/news-release/"><span class="release-en" lang="en">News Release</span><span class="release-ja">ニュースリリース</span><span class="release-arrow" aria-hidden="true">→</span></a></section>
 <section class="story-prologue" aria-labelledby="story-title">
 <p class="story-eyebrow" lang="en">Our story</p>
 <h2 id="story-title">バイクを入口に。<br>人を知り、世界を広げる。</h2>
