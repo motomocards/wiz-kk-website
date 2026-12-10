@@ -75,7 +75,7 @@
     position: absolute;
     left: calc(var(--gutter) / 2);
     margin-left: -4px;
-    top: 0; bottom: 0;
+    top: var(--line-top, 0px); bottom: 0;
     width: 8px;
     border-radius: 4px;
     background: var(--route);
@@ -86,6 +86,10 @@
   @keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
   /* ---------- ヒーロー ---------- */
+  /* ●はラインより前に */
+  .stop::before, .plus::before, .goal::before { z-index: 3; }
+  .stop.nodot::before { display: none; }
+
   /* メインビジュアルの背景（縁はぼかして地の色になじませる） */
   .route::before { z-index: 1; }
   .hero { position: relative; isolation: isolate; }
@@ -386,7 +390,7 @@
     </figure>
   </section>
 
-  <section class="stop wide">
+  <section class="stop wide nodot">
     <div class="text">
       <h2>近づいたら、大きく知らせる。</h2>
       <p>施設ごとに「左」「右」を表示します。右側の店は対向車線側なので、入りやすい左側の店を選べます。</p>
@@ -399,7 +403,7 @@
     </div>
   </section>
 
-  <section class="stop right">
+  <section class="stop right" id="line-start">
     <div class="text">
       <h2>予算を決めて、下道で。</h2>
       <p>有料道路の予算を0円にすれば、下道だけで行きます。予算を入れると、その中で早く着けるルートを選びます。</p>
@@ -538,6 +542,21 @@
   groups.forEach(function (g) {
     if (g.classList.contains('hero')) { show(g); } else { io.observe(g); }
   });
+})();
+</script>
+<script>
+// ラインは「予算を決めて」の●から始める
+(function () {
+  var route = document.querySelector('.route');
+  var start = document.getElementById('line-start');
+  function place() {
+    var dot = parseFloat(getComputedStyle(start, '::before').top) + parseFloat(getComputedStyle(start, '::before').height) / 2;
+    var top = start.getBoundingClientRect().top - route.getBoundingClientRect().top + dot;
+    route.style.setProperty('--line-top', top + 'px');
+  }
+  place();
+  window.addEventListener('load', place);
+  window.addEventListener('resize', place);
 })();
 </script>
 </body>
