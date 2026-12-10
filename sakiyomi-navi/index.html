@@ -476,21 +476,33 @@
     });
     items.forEach(function (it, i) {
       it[1].classList.add('rv');
-      it[1].style.transitionDelay = (i * STEP) + 'ms';
+      it[1].dataset.rank = i;
     });
   });
+  var all = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+    all.forEach(function (el) { el.classList.add('on'); });
     return;
+  }
+  // 区切りの上端が画面の上から55%あたりの線を越えたら、その区切りを「見出し→説明→スクショ」の順に出す
+  function show(g) {
+    var items = Array.prototype.slice.call(g.querySelectorAll('.rv'));
+    items.sort(function (a, b) { return a.dataset.rank - b.dataset.rank; });
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (i * STEP) + 'ms';
+      el.classList.add('on');
+    });
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+      show(e.target);
       io.unobserve(e.target);
     });
-  }, { threshold: 0.15 });
-  groups.forEach(function (g) { io.observe(g); });
+  }, { rootMargin: '0px 0px -45% 0px', threshold: 0 });
+  groups.forEach(function (g) {
+    if (g.classList.contains('hero')) { show(g); } else { io.observe(g); }
+  });
 })();
 </script>
 </body>
