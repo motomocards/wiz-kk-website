@@ -167,7 +167,8 @@
   .stop .phone, .plus .phone { max-width: 260px; }
   .stop .phone img, .plus .phone img { border-radius: 28px; }
   .stop .text { padding-top: 4px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stop.trio { grid-template-columns: 1fr; gap: 32px; }
+  .pair { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 780px; }
   .pair .phone { max-width: none; }
   .pair .phone img { border-radius: 24px; }
   .stop.right { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
@@ -284,7 +285,9 @@
     body { font-size: 16px; }
     header.site, footer.site { padding-left: 16px; padding-right: 16px; }
     .route { padding-right: 16px; }
-    .hero, .stop, .stop.right, .stop.wide, .plus { grid-template-columns: 1fr; gap: 36px; }
+    .pair { gap: 10px; }
+    .pair .phone img { border-radius: 14px; }
+    .hero, .stop, .stop.right, .stop.wide, .stop.trio, .plus { grid-template-columns: 1fr; gap: 36px; }
     .hero { padding: 36px 0 56px; }
     .stop, .plus { padding: 56px 0; }
     .stop.right .text, .stop.right .phone { order: 0; }
@@ -356,7 +359,7 @@
     </figure>
   </section>
 
-  <section class="stop wide">
+  <section class="stop trio">
     <div class="text">
       <h2>下道か、少しだけ高速か。</h2>
       <p>下道だけのルート、高速を使うルート、「前半だけ高速」のような組み合わせを並べて、時間と料金を比べられます。</p>
@@ -368,6 +371,9 @@
       </figure>
       <figure class="phone" style="margin:0">
         <img src="/sakiyomi-navi/images/shot-routes.jpg" width="600" height="1304" alt="複数のルート候補を色分けして地図に重ねた画面" loading="lazy">
+      </figure>
+      <figure class="phone" style="margin:0">
+        <img src="/sakiyomi-navi/images/shot-fares.jpg" width="600" height="1304" alt="ルート候補ごとに時間・距離・通行料金・予算オーバーかどうかが並ぶ画面" loading="lazy">
       </figure>
     </div>
   </section>
