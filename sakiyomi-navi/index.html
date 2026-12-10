@@ -72,7 +72,8 @@
   .route::before {
     content: "";
     position: absolute;
-    left: calc(var(--gutter) / 2 - 4px);
+    left: calc(var(--gutter) / 2);
+    margin-left: -4px;
     top: 0; bottom: 0;
     width: 8px;
     border-radius: 4px;
@@ -178,12 +179,14 @@
   .stop::before {
     content: "";
     position: absolute;
-    left: calc(var(--gutter) / -2 - 9px);
+    left: calc(var(--gutter) / -2);
+    transform: translateX(-50%);
+    box-sizing: border-box;
     top: 83px;
-    width: 18px; height: 18px;
+    width: 26px; height: 26px;
     border-radius: 50%;
     background: var(--road);
-    border: 5px solid var(--route);
+    border: 6px solid var(--route);
   }
   .stop h2 {
     display: flex; align-items: center; gap: 14px;
@@ -227,9 +230,11 @@
   .plus::before {
     content: "";
     position: absolute;
-    left: calc(var(--gutter) / -2 - 9px);
+    left: calc(var(--gutter) / -2);
+    transform: translateX(-50%);
+    box-sizing: border-box;
     top: 88px;
-    width: 18px; height: 18px;
+    width: 26px; height: 26px;
     border-radius: 50%;
     background: var(--route);
     border: 5px solid var(--road);
@@ -257,9 +262,11 @@
   .goal::before {
     content: "";
     position: absolute;
-    left: calc(var(--gutter) / -2 - 14px);
+    left: calc(var(--gutter) / -2);
+    transform: translateX(-50%);
+    box-sizing: border-box;
     top: 84px;
-    width: 28px; height: 28px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     background: #E5484D;
     border: 6px solid var(--road);
