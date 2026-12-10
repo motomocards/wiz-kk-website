@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+<script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -312,6 +313,14 @@
     .near-row .dist { font-size: 42px; }
   }
 
+
+  /* ---------- スクロールで登場（見出し → 説明 → スクショ） ---------- */
+  .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.on { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .rv { opacity: 1; transform: none; transition: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .route::before { animation: none; }
   }
@@ -450,5 +459,39 @@
 <a href="/sakiyomi-navi/terms">利用規約</a>
 <a href="/sakiyomi-navi/privacy">プライバシーポリシー</a></nav></footer>
 
+<script>
+(function () {
+  // 区切りごとに「見出し → 説明 → スクショ」の順で出す
+  var groups = document.querySelectorAll('.hero, .stop, .plus, .goal');
+  var STEP = 160; // ms
+  groups.forEach(function (g) {
+    var items = [];
+    g.querySelectorAll('.app, h1, h2').forEach(function (el) { items.push([0, el]); });
+    g.querySelectorAll('.lead, .text p, .plus .price, .plus .compare, .plus .note, .goal p, .store, .store-note, .near, .safety')
+      .forEach(function (el) { if (!el.closest('.near') || el.classList.contains('near')) items.push([1, el]); });
+    g.querySelectorAll('.phone').forEach(function (el) { items.push([2, el]); });
+    // 種類の順、同じ種類はページ上の順
+    items.sort(function (a, b) {
+      return a[0] - b[0] || (a[1].compareDocumentPosition(b[1]) & 4 ? -1 : 1);
+    });
+    items.forEach(function (it, i) {
+      it[1].classList.add('rv');
+      it[1].style.transitionDelay = (i * STEP) + 'ms';
+    });
+  });
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  groups.forEach(function (g) { io.observe(g); });
+})();
+</script>
 </body>
 </html>
