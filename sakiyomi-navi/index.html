@@ -46,26 +46,21 @@
   }
   img { max-width: 100%; height: auto; display: block; }
 
-  /* ---------- ヘッダー ---------- */
-  .top {
+  /* ---------- ヘッダー・フッター（サポートなど他のページと同じ） ---------- */
+  header.site, footer.site {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 20px 24px 0 calc(var(--gutter) + 8px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: .91rem;
+    line-height: 1.9;
+    color: #333735;
   }
-  .brand {
-    display: flex; align-items: center; gap: 12px;
-    color: var(--ink); text-decoration: none;
-    font-weight: 900; font-size: 19px; letter-spacing: .04em;
-  }
-  .brand img { width: 40px; height: 40px; border-radius: 10px; }
-  .top nav a {
-    color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500;
-    margin-left: 20px;
-  }
-  .top nav a:hover { color: var(--ink); }
+  header.site { border-bottom: 1px solid #d4d9d5; }
+  footer.site { border-top: 1px solid #d4d9d5; padding-bottom: 2rem; }
+  header.site a, footer.site a { color: #285653; text-underline-offset: .22em; }
+  header.site nav, footer.site nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 
   /* ---------- ルートの線（ページ全体を縦に走る） ---------- */
   .route {
@@ -104,6 +99,8 @@
     margin: 0 0 24px;
   }
   .nw { display: inline-block; }
+  .app { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-weight: 900; font-size: 19px; letter-spacing: .04em; }
+  .app img { width: 44px; height: 44px; border-radius: 11px; }
   .hero .lead { font-size: 18px; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
 
   /* アプリの「この先の施設」を、そのまま見本にした行 */
@@ -277,20 +274,12 @@
   }
   .safety strong { display: block; margin-bottom: 4px; }
 
-  footer {
-    max-width: 1120px; margin: 0 auto;
-    padding: 28px 24px 48px var(--gutter);
-    font-size: 14px; color: var(--muted);
-    display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
-  }
-  footer nav a { color: var(--muted); margin-right: 20px; }
 
   /* ---------- スマホ ---------- */
   @media (max-width: 760px) {
     :root { --gutter: 36px; }
     body { font-size: 16px; }
-    .top { padding-left: calc(var(--gutter) + 4px); padding-right: 16px; }
-    .top nav { display: none; }
+    header.site, footer.site { padding-left: 16px; padding-right: 16px; }
     .route { padding-right: 16px; }
     .hero, .stop, .stop.right, .stop.wide, .plus { grid-template-columns: 1fr; gap: 36px; }
     .hero { padding: 36px 0 56px; }
@@ -317,21 +306,15 @@
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="/sakiyomi-navi/">
-    <img src="/sakiyomi-navi/images/icon.png" alt="" width="40" height="40">
-    先読みナビ
-  </a>
-  <nav aria-label="ページ内">
-    <a href="#plus">Plus</a>
-    <a href="/sakiyomi-navi/support">サポート</a>
-  </nav>
-</header>
+<header class="site"><a href="/">WIZ K.K.</a><nav aria-label="先読みナビ"><a href="/sakiyomi-navi/support">サポート</a>
+<a href="/sakiyomi-navi/terms">利用規約</a>
+<a href="/sakiyomi-navi/privacy">プライバシーポリシー</a></nav></header>
 
 <main class="route">
 
   <section class="hero">
     <div>
+      <p class="app"><img src="/sakiyomi-navi/images/icon.png" alt="" width="44" height="44">先読みナビ</p>
       <h1><span class="nw">この先の道沿いが、</span><span class="nw">先にわかる。</span></h1>
       <p class="lead">ガソリンスタンド、コンビニ、道の駅。ルートの先にある施設を、道の左右と残りの距離つきで近い順に並べるナビです。下道を走る人のために作りました。</p>
 
@@ -430,14 +413,9 @@
 
 </main>
 
-<footer>
-  <nav aria-label="案内">
-    <a href="/sakiyomi-navi/support">サポート</a>
-    <a href="/sakiyomi-navi/terms">利用規約</a>
-    <a href="/sakiyomi-navi/privacy">プライバシーポリシー</a>
-  </nav>
-  <span>© WIZ K.K.</span>
-</footer>
+<footer class="site"><a href="/">WIZ K.K.</a><nav aria-label="先読みナビ"><a href="/sakiyomi-navi/support">サポート</a>
+<a href="/sakiyomi-navi/terms">利用規約</a>
+<a href="/sakiyomi-navi/privacy">プライバシーポリシー</a></nav></footer>
 
 </body>
 </html>
