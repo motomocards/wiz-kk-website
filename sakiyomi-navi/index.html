@@ -167,6 +167,9 @@
   .stop .phone, .plus .phone { max-width: 260px; }
   .stop .phone img, .plus .phone img { border-radius: 28px; }
   .stop .text { padding-top: 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pair .phone { max-width: none; }
+  .pair .phone img { border-radius: 24px; }
   .stop.right { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
   .stop.right .text { order: 2; }
   .stop.right .phone { order: 1; }
@@ -353,15 +356,20 @@
     </figure>
   </section>
 
-  <section class="stop">
+  <section class="stop wide">
     <div class="text">
       <h2>下道か、少しだけ高速か。</h2>
       <p>下道だけのルート、高速を使うルート、「前半だけ高速」のような組み合わせを並べて、時間と料金を比べられます。</p>
       <p class="aside">候補を地図に色分けして比べる表示は、Plusの機能です。</p>
     </div>
-    <figure class="phone" style="margin:0">
-      <img src="/sakiyomi-navi/images/shot-routes.jpg" width="600" height="1304" alt="複数のルート候補を色分けして地図に重ねた画面" loading="lazy">
-    </figure>
+    <div class="pair">
+      <figure class="phone" style="margin:0">
+        <img src="/sakiyomi-navi/images/shot-budget.jpg" width="600" height="1304" alt="有料道路の予算を3,000円にしてルートを検索する画面" loading="lazy">
+      </figure>
+      <figure class="phone" style="margin:0">
+        <img src="/sakiyomi-navi/images/shot-routes.jpg" width="600" height="1304" alt="複数のルート候補を色分けして地図に重ねた画面" loading="lazy">
+      </figure>
+    </div>
   </section>
 
   <section class="stop right">
