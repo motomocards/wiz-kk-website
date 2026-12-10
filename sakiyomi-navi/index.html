@@ -82,6 +82,9 @@
     box-shadow: 0 0 0 4px var(--road);
     transform-origin: top;
     animation: draw 1.6s cubic-bezier(.2,.7,.2,1) both;
+    /* 終わりはグラデーションで薄く */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
   }
   @keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
