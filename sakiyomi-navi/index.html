@@ -150,13 +150,11 @@
     width: 100%;
     max-width: 300px;
     justify-self: center;
-    border-radius: 44px;
-    border: 10px solid var(--ink);
-    background: var(--ink);
-    overflow: hidden;
-    box-shadow: 0 30px 60px -30px rgba(23,41,59,.45);
   }
-  .phone img { border-radius: 34px; }
+  .phone img {
+    border-radius: 32px;
+    box-shadow: 0 24px 48px -24px rgba(23,41,59,.35), 0 0 0 1px rgba(23,41,59,.06);
+  }
 
   /* ---------- 機能（道の左右に振り分ける） ---------- */
   .stop {
@@ -169,8 +167,8 @@
     border-top: 1px solid var(--rule);
   }
   .stop.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .stop .phone, .plus .phone { max-width: 260px; border-radius: 38px; border-width: 8px; }
-  .stop .phone img, .plus .phone img { border-radius: 30px; }
+  .stop .phone, .plus .phone { max-width: 260px; }
+  .stop .phone img, .plus .phone img { border-radius: 28px; }
   .stop .text { padding-top: 4px; }
   .stop.right { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
   .stop.right .text { order: 2; }
@@ -301,7 +299,7 @@
     .stop::before, .plus::before { top: 62px; }
     .goal::before { top: 62px; }
     .goal { padding: 56px 0 72px; }
-    .phone { max-width: 260px; border-radius: 36px; border-width: 8px; }
+    .phone { max-width: 260px; }
     .phone img { border-radius: 28px; }
     .dist { font-size: 26px; }
     .near { padding-top: 0; }
