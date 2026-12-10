@@ -86,6 +86,33 @@
   @keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
   /* ---------- ヒーロー ---------- */
+  /* メインビジュアルの背景（縁はぼかして地の色になじませる） */
+  .route::before { z-index: 1; }
+  .hero { position: relative; isolation: isolate; }
+  .hero > * { position: relative; z-index: 2; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -90px; bottom: -40px;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background:
+      linear-gradient(to right, rgba(243,246,244,.94) 0%, rgba(243,246,244,.82) 30%, rgba(243,246,244,.35) 46%, rgba(243,246,244,0) 58%),
+      url("/sakiyomi-navi/images/hero-bg.jpg") right bottom / cover no-repeat;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 80%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 12%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(to bottom, transparent 0, #000 14%, #000 80%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 12%, #000 90%, transparent 100%);
+            mask-composite: intersect;
+    filter: saturate(1.02);
+    pointer-events: none;
+  }
+
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
@@ -297,6 +324,14 @@
     .pair .phone img { border-radius: 14px; }
     .hero, .stop, .stop.right, .stop.wide, .stop.trio, .plus { grid-template-columns: 1fr; gap: 36px; }
     .hero { padding: 36px 0 56px; }
+    /* スマホは、絵を見出しの上に帯で出して、文字は地の色の上に置く */
+    .hero { padding-top: 250px; }
+    .hero::before {
+      top: -70px; bottom: auto; height: 380px;
+      background: url("/sakiyomi-navi/images/hero-bg-s.jpg") 72% 60% / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 62%, transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 62%, transparent 100%);
+    }
     .stop, .plus { padding: 56px 0; }
     .stop.right .text, .stop.right .phone { order: 0; }
     .stop::before, .plus::before { top: 62px; }
