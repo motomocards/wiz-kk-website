@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>先読みナビ ーこの先の給油と休憩が、走りながらわかるー | WIZ K.K.</title>
+<meta name="description" content="下道の長距離ドライブ・ツーリングに。ルートの先にあるガソリンスタンド・道の駅・コンビニを先読みして、残りの距離と道の左右を表示するiPhone向けナビアプリ「先読みナビ」の公式紹介ページです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WIZ K.K.">
+<meta property="og:title" content="先読みナビ ーこの先の給油と休憩が、走りながらわかるー">
+<meta property="og:description" content="この先の給油と休憩が、走りながらわかる。iPhone向け｜無料｜アカウント登録なし">
+<meta property="og:url" content="https://wiz-kk.jp/sakiyomi-navi/">
+<meta property="og:image" content="https://wiz-kk.jp/sakiyomi-navi/images/phone-nav.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wiz-kk.jp/sakiyomi-navi/">
+<link rel="apple-touch-icon" href="/sakiyomi-navi/images/icon.png">
+<!--
+  配信開始後、正式な商品ページを確認したら、
+  ① apple-itunes-app のメタタグを足す（Safariのスマートバナー）
+  ② <body data-release="soon"> を data-release="available" に変える
+  ③ Apple公式のバッジを /sakiyomi-navi/images/app-store-badge.svg に置き、下の .badge のリンク先を商品ページにする
+  アプリアイコンは /sakiyomi-navi/images/icon.png に置く（無いあいだは表示しない）
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --ink: #2a2733;
+  --ink-soft: #57535f;
+  --paper: #f7f0df;
+  --paper-deep: #efe3c6;
+  --red: #d9483b;
+  --red-deep: #a8322a;
+  --sky: #5b9bd8;
+  --sky-deep: #2f5f9a;
+  --grass: #5c9e52;
+  --line: #2a2733;
+  --pixel: "DotGothic16", "Hiragino Kaku Gothic ProN", monospace;
+  --body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+html { color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-text-size-adjust: 100%; }
+body { margin: 0; line-height: 1.95; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--sky-deep); text-underline-offset: .22em; }
+.wrap { width: min(100%, 46rem); margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ドットの枠（16ビット風） */
+.pixel-frame { position: relative; background: #fff; box-shadow:
+  0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line),
+  8px 8px 0 0 rgba(42,39,51,.18); }
+
+/* ヘッダー */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: 1rem 0; font-size: .875rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.site-header a { color: var(--ink); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+
+/* ファーストビュー */
+.hero { overflow: hidden; padding: clamp(12px, 4vw, 40px) 0 clamp(48px, 9vw, 88px); text-align: center; background:
+  linear-gradient(to bottom, #bfe0f5 0, #e4f2f7 46%, var(--paper) 100%); }
+.hero .icon { width: clamp(96px, 26vw, 132px); margin: 8px auto 22px; border-radius: 22.5%; box-shadow: 0 10px 24px rgba(42,39,51,.2); background: #fff; }
+.hero h1 { margin: 0; font: 400 clamp(1.25rem, 5.4vw, 2rem)/1.5 var(--pixel); letter-spacing: .02em; }
+.hero h1 .title-en { display: block; font-size: clamp(2.2rem, 10vw, 3.6rem); line-height: 1.15; color: var(--red); letter-spacing: .04em;
+  text-shadow: 3px 3px 0 var(--ink); }
+.hero h1 .title-sub { display: block; margin-top: .45em; }
+.catch { margin: clamp(22px, 5vw, 32px) auto 0; font-size: clamp(1.02rem, 4.2vw, 1.25rem); font-weight: 700; line-height: 1.8; }
+.spec { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 18px 0 0; padding: 0; list-style: none; font: 400 .95rem/1.6 var(--pixel); }
+.spec li + li::before { content: "｜"; color: var(--ink-soft); }
+
+.store { margin: 26px auto 0; }
+.store .soon { display: inline-block; padding: .55em 1.3em; background: var(--ink); color: #fff; font: 400 1rem/1.5 var(--pixel); letter-spacing: .06em; }
+.store .badge { display: none; }
+.store .badge img { height: 54px; width: auto; margin: 0 auto; }
+body[data-release="available"] .store .soon { display: none; }
+body[data-release="available"] .store .badge { display: inline-block; }
+
+.hero-shot { margin: clamp(36px, 8vw, 56px) auto 0; padding: 0; max-width: 40rem; }
+/* iPhoneの縦画面 */
+.phone { position: relative; margin: 0; padding: clamp(5px, 1.4vw, 9px); border-radius: clamp(22px, 6vw, 40px); background: #15161b; box-shadow: 0 18px 40px rgba(42,39,51,.28), inset 0 0 0 2px #3a3c44; }
+.phone img { width: 100%; aspect-ratio: 600 / 1304; border-radius: clamp(17px, 4.8vw, 32px); background: #1b2433; }
+.phones { display: flex; justify-content: center; align-items: flex-end; }
+.phones .phone { flex: none; }
+.phones .main { z-index: 2; width: min(52%, 250px); }
+.phones .side { z-index: 1; width: min(40%, 196px); margin-bottom: 26px; }
+.phones .side:first-child { margin-right: -9%; transform: rotate(-4deg); }
+.phones .side:last-child { margin-left: -9%; transform: rotate(4deg); }
+.hero-shot figcaption { margin-top: 14px; font-size: .8125rem; color: var(--ink-soft); }
+
+/* 見出し */
+.section { padding: clamp(56px, 11vw, 96px) 0; }
+.section + .section { padding-top: 0; }
+.eyebrow { margin: 0 0 .4rem; font: 400 .875rem/1.5 var(--pixel); color: var(--red-deep); letter-spacing: .08em; }
+.section h2 { margin: 0 0 1.4rem; font: 400 clamp(1.45rem, 6vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; }
+.lead p { margin: 0 0 1.1em; font-size: 1rem; }
+
+/* 数字 */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 4vw, 24px); margin: 2rem 0 1.4rem; padding: 0; list-style: none; text-align: center; }
+.stats li { display: flex; flex-direction: column; justify-content: center; padding: clamp(14px, 4vw, 22px) 6px; }
+.stats b { display: block; font: 400 clamp(1.6rem, 7.4vw, 2.6rem)/1.1 var(--pixel); color: var(--red); letter-spacing: 0; white-space: nowrap; }
+.stats b small { display: block; margin-top: .3em; font-size: clamp(.75rem, 3.2vw, .95rem); }
+.stats span { display: block; margin-top: .5em; font-size: clamp(.75rem, 3.2vw, .875rem); font-weight: 700; line-height: 1.5; }
+.stats-copy { margin: 0; }
+.kyushu .stats b { color: var(--sky-deep); }
+/* 3場面 */
+.scenes { display: grid; gap: clamp(48px, 10vw, 72px); margin: 0; padding: 0; list-style: none; counter-reset: scene; }
+.scene { display: grid; gap: 22px; }
+.scene figure { width: min(62%, 230px); margin: 0 auto; }
+.scene h3 { display: flex; align-items: center; gap: .6em; margin: 6px 0 .35rem; font: 400 1.3rem/1.5 var(--pixel); }
+.scene h3::before { counter-increment: scene; content: counter(scene); display: grid; place-items: center; flex: none; width: 1.7em; height: 1.7em;
+  background: var(--red); color: #fff; font-size: .9em; box-shadow: 3px 3px 0 var(--ink); }
+.scene p { margin: 0; }
+@media (min-width: 720px) {
+  .scene { grid-template-columns: 230px 1fr; align-items: center; gap: 48px; }
+  .scene figure { width: 100%; }
+  .scene:nth-child(even) { grid-template-columns: 1fr 230px; }
+  .scene:nth-child(even) figure { order: 2; }
+}
+
+/* リアルなツーリング */
+.touring { background: #24303f; color: #f3efe4; padding: clamp(56px, 11vw, 96px) 0; }
+.touring .eyebrow { color: #f2b25c; }
+.touring h2 { margin: 0 0 1.2rem; font: 400 clamp(1.4rem, 5.8vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; }
+.touring .lead-text { margin: 0 0 2rem; }
+.gauges { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .gauges { grid-template-columns: 1fr 1fr; } }
+.gauge { padding: 18px 18px 16px; background: #1a222d; border: 2px solid #4b5a6c; box-shadow: 4px 4px 0 #11161d; }
+.gauge .label { display: inline-block; margin: 0 0 .5rem; padding: .05em .55em; background: #f2b25c; color: #1a222d; font: 400 .8125rem/1.6 var(--pixel); }
+.gauge h3 { margin: 0 0 .35rem; font: 400 1.15rem/1.5 var(--pixel); color: #fff; }
+.gauge p { margin: 0; font-size: .95rem; line-height: 1.85; color: #d9d5ca; }
+.ichigo { margin: clamp(36px, 7vw, 52px) 0 0; padding: clamp(20px, 5vw, 28px); background: #f7f0df; color: var(--ink); box-shadow: 0 -4px 0 0 #f2b25c, 0 4px 0 0 #f2b25c, -4px 0 0 0 #f2b25c, 4px 0 0 0 #f2b25c; }
+.ichigo h3 { margin: 0 0 .6rem; font: 400 clamp(1.15rem, 4.8vw, 1.45rem)/1.5 var(--pixel); }
+.ichigo p { margin: 0; }
+
+/* 少し不思議な出来事 */
+.mystery { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px 22px; margin: clamp(28px, 6vw, 40px) 0 0; padding: clamp(20px, 5vw, 28px); background: linear-gradient(160deg, #141a33, #2b2350); border: 2px solid #5a5296; box-shadow: 4px 4px 0 #0c0f1f; }
+.mystery .ufo { width: clamp(64px, 17vw, 92px); height: auto; filter: drop-shadow(0 0 12px rgba(160,200,255,.45)); }
+.mystery .ufo.is-missing { display: none; }
+.mystery h3 { margin: 0 0 .4rem; font: 400 clamp(1.1rem, 4.6vw, 1.35rem)/1.5 var(--pixel); color: #fff; }
+.mystery p { margin: 0; color: #d6d3ea; font-size: .95rem; }
+.mystery:has(.ufo.is-missing) { grid-template-columns: 1fr; }
+
+/* 九州編 */
+.kyushu { background: var(--paper-deep); padding: clamp(56px, 11vw, 96px) 0; }
+.kyushu-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1.4rem; }
+.kyushu-head h2 { margin: 0; font: 400 clamp(1.2rem, 5.2vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; white-space: nowrap; }
+.tag { display: inline-block; padding: .25em .8em; border: 2px solid var(--red-deep); color: var(--red-deep); background: #fff; font: 700 clamp(.6875rem, 3vw, .8125rem)/1.5 var(--body); white-space: nowrap; }
+.kyushu figure { position: relative; width: min(62%, 240px); margin: 0 auto 2rem; text-align: center; }
+.kyushu figure figcaption { display: inline-block; margin-top: 18px; padding: .2em .7em; background: var(--red); color: #fff; font: 400 .875rem/1.6 var(--pixel); box-shadow: 3px 3px 0 var(--ink); }
+.story { margin: 0 0 2rem; font-size: 1.02rem; }
+.slots { margin: 0 0 1.6rem; padding: 18px 20px; }
+.slots h3 { margin: 0 0 .6rem; font: 400 1.1rem/1.5 var(--pixel); }
+.slots dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; }
+.slots dt { font-weight: 700; white-space: nowrap; }
+.slots dd { margin: 0; }
+.buy p { margin: 0 0 .6em; }
+
+.shot { aspect-ratio: 16 / 9; background: #1b2433; }
+.shot img { width: 100%; height: 100%; object-fit: contain; }
+/* 画像がまだ置かれていないとき */
+.shot.is-missing { display: grid; place-items: center; aspect-ratio: 16 / 9; background: repeating-linear-gradient(45deg, #fff 0 12px, #f3ecda 12px 24px); }
+.shot.is-missing::after { content: attr(data-label); font: 400 .9rem/1.5 var(--pixel); color: var(--ink-soft); }
+.hero .icon.is-missing { visibility: hidden; }
+
+/* フッター */
+.site-footer { padding: 40px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 4px solid var(--ink); font-size: .9rem; }
+.site-footer dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0 0 1.2rem; }
+.site-footer dt { font-weight: 700; }
+.site-footer dd { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.site-footer small { display: block; margin-top: 1.6rem; color: var(--ink-soft); }
+</style>
+</head>
+<body data-release="soon">
+<div class="wrap"><header class="site-header"><a href="/">WIZ K.K.</a><nav aria-label="先読みナビ"><a href="/sakiyomi-navi/support">サポート</a><a href="/sakiyomi-navi/terms">利用規約</a><a href="/sakiyomi-navi/privacy">プライバシーポリシー</a></nav></header></div>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<img class="icon" src="/sakiyomi-navi/images/icon.png" width="512" height="512" alt="先読みナビのアプリアイコン" onerror="this.classList.add('is-missing')">
+<h1><span class="title-en">先読みナビ</span><span class="title-sub">ーこの先の給油と休憩が、走りながらわかるー</span></h1>
+<p class="catch">下道で、遠くまで行こう。<br>次のスタンドも、次の道の駅も、もう先に見えている。</p>
+<ul class="spec" aria-label="対応と料金"><li>iPhone向け</li><li>無料</li><li>登録なし</li></ul>
+<div class="store">
+<span class="soon">iPhone版 リリース準備中</span>
+<a class="badge" href="https://apps.apple.com/jp/"><img src="/sakiyomi-navi/images/app-store-badge.svg" alt="App Storeからダウンロード" width="160" height="54"></a>
+</div>
+<figure class="hero-shot">
+<div class="phones">
+<div class="phone side"><img src="/sakiyomi-navi/images/phone-list.jpg" alt="この先の施設を、距離と道の左右つきで並べた一覧の画面" width="600" height="1304"></div>
+<div class="phone main"><img src="/sakiyomi-navi/images/phone-nav.jpg" alt="ナビ中の画面。上に次の曲がり角、下にルート全体の小窓と、この先のガソリンスタンドまでの距離" width="600" height="1304"></div>
+<div class="phone side"><img src="/sakiyomi-navi/images/phone-near.jpg" alt="近づいたコンビニを、左側・残り距離とともに大きく表示した画面" width="600" height="1304"></div>
+</div>
+<figcaption>実際のアプリ画面（iPhone）</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="section" aria-labelledby="story-title">
+<div class="wrap lead">
+<p class="eyebrow">下道の長距離ドライブ・ツーリングに</p>
+<h2 id="story-title">次の給油、次の休憩を先回り</h2>
+<p>知らない道を何時間も走ると、気になるのは「次のガソリンスタンドはどこか」「どこで休めるか」。</p>
+<p>先読みナビは、目的地までのルートを決めると、その先にあるガソリンスタンド・道の駅・コンビニ・ファストフードを自動で探して、残りの距離と、道の左右を教えてくれます。</p>
+<p>対向車線側の店なのか、左に寄ればすぐ入れる店なのか。走りながら、先に決めておけます。</p>
+<ul class="stats" aria-label="先読みナビの数字">
+<li class="pixel-frame"><b>4<small>種類</small></b><span>最初から探す施設</span></li>
+<li class="pixel-frame"><b>10<small>か所</small></b><span>寄り道ポイント</span></li>
+<li class="pixel-frame"><b>0<small>円〜</small></b><span>高速代の予算</span></li>
+</ul>
+<p class="stats-copy">ガソリンスタンド・道の駅・コンビニ・ファストフードに加えて、温泉やジムなど、よく寄る場所も自分で追加できます。寄り道ポイントは最大10か所。高速代の予算を決めれば、その範囲でいちばん効率のいいルートを選びます。</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="scenes-title">
+<div class="wrap">
+<p class="eyebrow">ドライブのひとこま</p>
+<h2 id="scenes-title">決めて、走って、先に知る</h2>
+<ol class="scenes">
+<li class="scene">
+<figure class="phone"><img src="/sakiyomi-navi/images/phone-nav.jpg" alt="ナビ中の画面。次の曲がり角と、ルート全体の小窓" width="600" height="1304" loading="lazy"></figure>
+<div><h3>ルートを決めて出発</h3><p>目的地と高速代の予算を決めると、下道だけの道、一部だけ高速を使う道などを色分けして比べられます。決めたら、音声のナビで出発。</p></div>
+</li>
+<li class="scene">
+<figure class="phone"><img src="/sakiyomi-navi/images/phone-list.jpg" alt="この先の施設を距離と左右つきで並べた一覧" width="600" height="1304" loading="lazy"></figure>
+<div><h3>この先の施設を先読み</h3><p>ルートの先にある施設を、近い順に「あと何km・左右どちら」で一覧に。地図を広く見たまま、気になる種類だけを並べられます。</p></div>
+</li>
+<li class="scene">
+<figure class="phone"><img src="/sakiyomi-navi/images/phone-near.jpg" alt="近づいた施設を大きく表示した画面" width="600" height="1304" loading="lazy"></figure>
+<div><h3>近づいたら大きく</h3><p>施設に近づくと、名前・左右・残りの距離を大きく表示。寄る予定にした施設は、音声でも知らせます。</p></div>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="touring" aria-labelledby="touring-title">
+<div class="wrap">
+<p class="eyebrow">長い道のりを、もっと気楽に</p>
+<h2 id="touring-title">予算と、道と、休憩を相談しながら</h2>
+<p class="lead-text">操作はシンプル。大きなボタンは、グローブをしたままでも押しやすく。昼と夜で画面の明るさも自動で切り替わります。</p>
+<ul class="gauges">
+<li class="gauge"><p class="label">高速代</p><h3>予算の中で、いちばんいい道を</h3><p>予算を0円にすれば下道だけ。予算があれば「前半は下道、後半だけ高速」のような組み合わせも比べて、予算内でいちばん早いルートを選びます。</p></li>
+<li class="gauge"><p class="label">ルート</p><h3>早い道か、空いてる道か、エコな道か</h3><p>候補のルートを地図に色分けして表示。所要時間、距離、料金、燃料の目安を見比べて選べます。</p></li>
+<li class="gauge"><p class="label">高速道路</p><h3>出口とSA・PAも先読み</h3><p>ICの出口やJCTは2km手前から緑の標識風に表示。次のSAと次のPAまでの距離もわかります。高速の横にある、寄れない店は表示しません。</p></li>
+<li class="gauge"><p class="label">記録</p><h3>走った道が、足跡になる</h3><p>通った道と立ち寄った場所を自動で記録。地図には、これまで走った道が足跡のように残ります。記録はiPhoneの中だけに保存されます。</p></li>
+</ul>
+<div class="ichigo">
+<h3>安全運転でお使いください</h3>
+<p>運転中は画面を見つめたり、操作したりしないでください。操作は安全な場所に停車してから。表示される施設・距離・料金は目安です。実際の道路状況・交通規制・標識を必ず優先してください。</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<dl>
+<dt>運営</dt><dd><a href="/">WIZ K.K.</a></dd>
+<dt>お問い合わせ</dt><dd><a href="mailto:info@wiz-kk.jp">info@wiz-kk.jp</a></dd>
+</dl>
+<nav aria-label="先読みナビ"><a href="/sakiyomi-navi/support">サポート</a><a href="/sakiyomi-navi/terms">利用規約</a><a href="/sakiyomi-navi/privacy">プライバシーポリシー</a></nav>
+<small>iPhone、App Storeは、Apple Inc.の商標です。</small>
+</div>
+</footer>
+</body></html>
