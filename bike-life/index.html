@@ -172,6 +172,26 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .hero .phones { align-items: flex-start; height: calc(min(52cqw, 250px) * 1.48 + 14px); padding-top: 14px; clip-path: inset(-60px -60px 0 -60px); }
 .hero .phones .side { margin-bottom: 0; margin-top: calc(min(52cqw, 250px) * .3); }
 
+/* メインビジュアル */
+.hero { position: relative; isolation: isolate; }
+.header-wrap { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+.hero { padding-top: calc(clamp(12px, 4vw, 40px) + 92px); }
+@media (min-width: 600px) { .hero { padding-top: calc(clamp(12px, 4vw, 40px) + 60px); } }
+
+.hero-bg { position: absolute; inset: 0 0 auto; height: min(100%, max(100svh, 640px)); z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; filter: blur(5px); transform: scale(1.06); }
+@media (max-width: 719px) { .hero-bg img { object-position: 93% 50%; } }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(247,240,223,.74), rgba(247,240,223,.58) 55%, rgba(247,240,223,.4)); }
+.bl-intro .hero-bg { opacity: 0; transition: opacity 1.6s ease-out; }
+.bl-intro .hero-bg img { filter: blur(0); transform: scale(1); transition: filter 1.4s ease, transform 6s ease-out; }
+.bl-intro .hero-bg::after { opacity: 0; transition: opacity 1.4s ease; }
+.bl-intro.bg-in .hero-bg { opacity: 1; }
+.bl-intro.bg-dim .hero-bg img { filter: blur(5px); transform: scale(1.06); }
+.bl-intro.bg-dim .hero-bg::after { opacity: 1; }
+.bl-intro:not(.bl-ready) .hero > .wrap, .bl-intro:not(.bl-ready) .hero > .ride-strip, .bl-intro:not(.bl-ready) .site-header { opacity: 0; }
+.bl-intro .site-header { transition: opacity .8s ease; }
+.bl-intro .hero > .ride-strip { transition: opacity .9s ease .5s; }
+
 /* ゲーム素材の演出 */
 .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
 .ride-strip { position: relative; height: 152px; margin: 0 0 calc(-1 * clamp(48px, 9vw, 88px)); background: url(/bike-life/images/game/road-tile.png) repeat-x 0 0 / 480px 152px; image-rendering: pixelated; animation: road-roll 9s linear infinite; }
@@ -211,12 +231,19 @@ body[data-release="available"] .store .badge { display: inline-block; }
   .reveal-item { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
 }
 </style>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('bl-intro');
+  setTimeout(() => document.documentElement.classList.add('bg-in', 'bg-dim', 'bl-ready'), 7000);
+}
+</script>
 </head>
 <body data-release="available">
-<div class="wrap"><header class="site-header"><a href="/">WIZ K.K.</a><nav aria-label="BIKE LIFE"><a href="/bike-life/support">サポート</a><a href="/bike-life/terms">利用規約</a><a href="/bike-life/privacy">プライバシーポリシー</a></nav></header></div>
+<div class="wrap header-wrap"><header class="site-header"><a href="/">WIZ K.K.</a><nav aria-label="BIKE LIFE"><a href="/bike-life/support">サポート</a><a href="/bike-life/terms">利用規約</a><a href="/bike-life/privacy">プライバシーポリシー</a></nav></header></div>
 
 <main>
 <section class="hero">
+<div class="hero-bg" aria-hidden="true"><img src="/bike-life/images/game/hero-bg.webp" srcset="/bike-life/images/game/hero-bg-768.webp 768w, /bike-life/images/game/hero-bg.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high"></div>
 <div class="wrap">
 <img class="icon" src="/bike-life/images/icon.png" width="512" height="512" alt="BIKE LIFEのアプリアイコン。白いヘルメットのライダーと赤いタンクのバイク" onerror="this.classList.add('is-missing')">
 <h1><span class="title-en" lang="en">BIKE LIFE</span><span class="title-sub">ーきままな旅と、小さな冒険ー</span></h1>
@@ -338,11 +365,16 @@ body[data-release="available"] .store .badge { display: inline-block; }
 </footer>
 <script>
 (() => {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('bg-in', 'bg-dim', 'bl-ready');
+    return;
+  }
   const lists = 'ul, ol';
   const items = [];
-  // ヒーロー：ページを開いたら上から順に
-  document.querySelectorAll('.hero .wrap > *').forEach(el => items.push(el));
+  // ヒーロー：背景の絵が出て、ぼんやりしてから上から順に
+  const heroItems = [...document.querySelectorAll('.hero .wrap > *')];
+  heroItems.forEach(el => el.classList.add('reveal-item', 'reveal-pending'));
   // 各セクション：見出し・本文・カードを1つずつ
   document.querySelectorAll('main > section:not(.hero) .wrap > *, .kyushu figure > *').forEach(el => {
     if (el.matches('.kyushu figure')) return;
@@ -369,6 +401,23 @@ body[data-release="available"] .store .badge { display: inline-block; }
     if (queue.length && !timer) timer = setTimeout(flush, 30);
   }, { rootMargin: `0px 0px -${Math.round(innerHeight * .12)}px 0px` });
   items.forEach(el => io.observe(el));
+  // メインビジュアルの演出：絵がふわっと出る → ぼんやりする → 要素が順に出る
+  const bg = document.querySelector('.hero-bg img');
+  let started = false;
+  function play() {
+    if (started) return; started = true;
+    requestAnimationFrame(() => root.classList.add('bg-in'));
+    setTimeout(() => root.classList.add('bg-dim'), 2300);
+    setTimeout(() => {
+      root.classList.add('bl-ready');
+      heroItems.forEach((el, i) => {
+        el.style.setProperty('--reveal-delay', Math.min(i * 140, 840) + 'ms');
+        el.classList.remove('reveal-pending');
+      });
+    }, 3100);
+  }
+  if (bg && !bg.complete) { bg.addEventListener('load', play, { once: true }); bg.addEventListener('error', play, { once: true }); setTimeout(play, 2500); }
+  else play();
   // ページの一番下まで来たら残りもすべて表示
   addEventListener('scroll', () => {
     if (scrollY + innerHeight < document.documentElement.scrollHeight - 2) return;
