@@ -165,6 +165,39 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .site-footer small { display: block; margin-top: 1.6rem; color: var(--ink-soft); }
 
+/* ヒーローのゲーム画面は上3分の2だけ見せる */
+.hero-shot { position: relative; container-type: inline-size; }
+.hero-shot figcaption { position: absolute; right: 4px; bottom: 10px; z-index: 3; margin: 0; font-size: .75rem; font-weight: 700; line-height: 1.4; color: var(--ink); -webkit-text-stroke: 3px #fff; paint-order: stroke fill; }
+.hero .phones { padding-right: .6rem; padding-left: .6rem; }
+.hero .phones { align-items: flex-start; height: calc(min(52cqw, 250px) * 1.48 + 14px); padding-top: 14px; clip-path: inset(-60px -60px 0 -60px); }
+.hero .phones .side { margin-bottom: 0; margin-top: calc(min(52cqw, 250px) * .3); }
+
+/* ゲーム素材の演出 */
+.pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+.ride-strip { position: relative; height: 152px; margin: 0 0 calc(-1 * clamp(48px, 9vw, 88px)); background: url(/bike-life/images/game/road-tile.png) repeat-x 0 0 / 480px 152px; image-rendering: pixelated; animation: road-roll 9s linear infinite; }
+.ride-strip .rider { position: absolute; left: 50%; bottom: 8px; width: 150px; transform: translateX(-62%); animation: rider-bob .5s steps(2) infinite; filter: drop-shadow(0 3px 0 rgba(42,39,51,.25)); }
+@keyframes road-roll { to { background-position-x: -480px; } }
+@keyframes rider-bob { 50% { translate: 0 -2px; } }
+@media (min-width: 720px) {
+  .ride-strip { height: 228px; background-size: 720px 228px; animation-name: road-roll-lg; }
+  .ride-strip .rider { width: 220px; bottom: 12px; }
+}
+@keyframes road-roll-lg { to { background-position-x: -720px; } }
+.cast { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px clamp(4px, 1.6vw, 18px); margin: 2rem 0 .4rem; padding: 0; list-style: none; }
+.cast li { width: auto; }
+.cast img { height: 76px; width: auto; image-rendering: pixelated; animation: cast-bob 1.6s steps(2) infinite; animation-delay: calc(var(--i) * -.2s); }
+@media (min-width: 560px) { .cast img { height: 114px; } }
+@keyframes cast-bob { 50% { translate: 0 -3px; } }
+.cast-caption { margin: 0 0 1.4rem; text-align: center; font-size: .8125rem; color: var(--ink-soft); }
+.scene-art { display: block; width: 100%; max-width: 360px; margin: 14px 0 0; border: 3px solid var(--ink); box-shadow: 4px 4px 0 rgba(42,39,51,.2); image-rendering: pixelated; aspect-ratio: 240 / 152; }
+.touring { position: relative; padding-top: 0 !important; }
+.touring-scene { height: clamp(170px, 34vw, 320px); margin-bottom: clamp(28px, 6vw, 48px); background: url(/bike-life/images/game/scene-camp.png) center 62% / cover no-repeat; image-rendering: pixelated; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.mystery .ufo { animation: ufo-float 3.2s ease-in-out infinite; }
+@keyframes ufo-float { 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ride-strip, .ride-strip .rider, .cast img, .mystery .ufo { animation: none; }
+}
+
 /* スクロールで順番に表示 */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-item {
@@ -199,9 +232,10 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <div class="phone main"><img src="/bike-life/images/phone-ride.png" alt="川沿いをバイクで走るBIKE LIFEの走行画面。体力・ガソリン・天気が表示されている" width="600" height="1304"></div>
 <div class="phone side"><img src="/bike-life/images/phone-roadside.png" alt="道の駅 針テラスでライダーと話す画面" width="600" height="1304"></div>
 </div>
-<figcaption>実際のゲーム画面（iPhone）</figcaption>
+<figcaption>開発中のゲーム画面（iPhone）</figcaption>
 </figure>
 </div>
+<div class="ride-strip" aria-hidden="true"><img class="rider" src="/bike-life/images/game/bike-rider.png" alt="" width="420" height="272"></div>
 </section>
 
 <section class="section" aria-labelledby="story-title">
@@ -217,6 +251,8 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <li class="pixel-frame"><b>80<small>種類以上</small></b><span>出来事</span></li>
 </ul>
 <p class="stats-copy">60人以上の登場人物、1,000種類以上の会話。小さな頼まれごとから、思いがけないトラブル、不思議な目撃まで。80種類以上の出来事が、いつもの道を新しい旅に変えていく。</p>
+<ul class="cast" aria-hidden="true"><li><img src="/bike-life/images/game/cast-aki.png" alt="" width="38" height="76" loading="lazy" style="--i:0"></li><li><img src="/bike-life/images/game/cast-yui.png" alt="" width="33" height="76" loading="lazy" style="--i:1"></li><li><img src="/bike-life/images/game/cast-gen.png" alt="" width="38" height="76" loading="lazy" style="--i:2"></li><li><img src="/bike-life/images/game/cast-local0.png" alt="" width="33" height="76" loading="lazy" style="--i:3"></li><li><img src="/bike-life/images/game/cast-local1.png" alt="" width="34" height="76" loading="lazy" style="--i:4"></li><li><img src="/bike-life/images/game/cast-local2.png" alt="" width="41" height="76" loading="lazy" style="--i:5"></li><li><img src="/bike-life/images/game/cast-nao.png" alt="" width="30" height="76" loading="lazy" style="--i:6"></li><li><img src="/bike-life/images/game/cast-local5.png" alt="" width="36" height="76" loading="lazy" style="--i:7"></li></ul>
+<p class="cast-caption">旅先で出会う人たち（ゲームに登場するキャラクターの一部）</p>
 </div>
 </section>
 
@@ -227,21 +263,22 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <ol class="scenes">
 <li class="scene">
 <figure class="phone"><img src="/bike-life/images/phone-prep.png" alt="ガソリンや空気圧、荷物などを確認する出発前の点検画面" width="600" height="1304" loading="lazy"></figure>
-<div><h3>旅じたく</h3><p>地図で行き先を決め、燃料とタイヤを確かめ、愛車に載せる荷物を選ぶ。</p></div>
+<div><h3>旅じたく</h3><p>地図で行き先を決め、燃料とタイヤを確かめ、愛車に載せる荷物を選ぶ。</p><img class="scene-art" src="/bike-life/images/game/scene-garage.png" alt="出発の拠点になるバイク屋のドット絵" width="240" height="152" loading="lazy"></div>
 </li>
 <li class="scene">
 <figure class="phone"><img src="/bike-life/images/phone-roadside.png" alt="道の駅 針テラスでライダーと出会うゲーム画面" width="600" height="1304" loading="lazy"></figure>
-<div><h3>道の駅でひと休み</h3><p>旅先のライダーと立ち話。気が合えばゲーム内でSNSを交換し、次の旅で再会することもある。</p></div>
+<div><h3>道の駅でひと休み</h3><p>旅先のライダーと立ち話。気が合えばゲーム内でSNSを交換し、次の旅で再会することもある。</p><img class="scene-art" src="/bike-life/images/game/scene-roadside.png" alt="旅先の店先のドット絵" width="240" height="152" loading="lazy"></div>
 </li>
 <li class="scene">
 <figure class="phone"><img src="/bike-life/images/phone-editorial.png" alt="旅から帰り、BIKE LIFE編集部を訪れるゲーム画面" width="600" height="1304" loading="lazy"></figure>
-<div><h3>編集部にただいま</h3><p>その旅の出来事が記事になり、受け取った原稿料が次の旅の資金になる。</p></div>
+<div><h3>編集部にただいま</h3><p>その旅の出来事が記事になり、受け取った原稿料が次の旅の資金になる。</p><img class="scene-art" src="/bike-life/images/game/scene-editorial.png" alt="夕暮れのバイク屋のドット絵。二階が編集部" width="240" height="152" loading="lazy"></div>
 </li>
 </ol>
 </div>
 </section>
 
 <section class="touring" aria-labelledby="touring-title">
+<div class="touring-scene" role="img" aria-label="夕暮れの湖畔でキャンプするドット絵"></div>
 <div class="wrap">
 <p class="eyebrow">シンプルだけど、リアルな旅</p>
 <h2 id="touring-title">空と、体と、ガソリンと相談しながら</h2>
