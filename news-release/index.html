@@ -68,6 +68,14 @@ p { margin: 0 0 1rem; }
 .releases img { width: 64px; height: 64px; border-radius: 14px; }
 .releases time { font-size: .8125rem; color: #666; }
 .releases h2 { margin: .15rem 0 0; padding: 0; border: 0; font: 700 clamp(1rem, 3.6vw, 1.12rem)/1.7 "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif; color: #222; }
+
+/* 要素を順番にふわっと表示 */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item { transition: opacity .8s ease-out, transform .8s cubic-bezier(.2,.7,.25,1), filter .8s ease-out; transition-delay: var(--reveal-delay, 0ms); }
+  .reveal-pending { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  .reveal-pending:focus-within { opacity: 1; transform: none; filter: none; transition: none; }
+}
+@media print { .reveal-item { opacity: 1 !important; filter: none !important; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -85,4 +93,39 @@ p { margin: 0 0 1rem; }
 
 <footer class="site-footer"><span>© WIZ株式会社</span><a href="/">トップへ戻る</a></footer>
 </div>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [];
+  document.querySelectorAll('.site-header, main > *, .site-footer').forEach(el => {
+    if (el.matches('ul, ol')) el.querySelectorAll(':scope > li').forEach(li => items.push(li));
+    else items.push(el);
+  });
+  items.forEach(el => el.classList.add('reveal-item', 'reveal-pending'));
+  let queue = [], timer = null;
+  function flush() {
+    timer = null;
+    queue.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    queue.forEach((el, i) => {
+      el.style.setProperty('--reveal-delay', Math.min(i * 160, 960) + 'ms');
+      el.classList.remove('reveal-pending');
+    });
+    queue = [];
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      queue.push(entry.target);
+    });
+    if (queue.length && !timer) timer = setTimeout(flush, 40);
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(el => io.observe(el));
+  addEventListener('scroll', () => {
+    if (scrollY + innerHeight < document.documentElement.scrollHeight - 2) return;
+    items.forEach(el => { if (el.classList.contains('reveal-pending')) { io.unobserve(el); queue.push(el); } });
+    if (queue.length && !timer) timer = setTimeout(flush, 40);
+  }, { passive: true });
+})();
+</script>
 </body></html>
