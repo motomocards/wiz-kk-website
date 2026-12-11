@@ -164,6 +164,19 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .site-footer dd { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .site-footer small { display: block; margin-top: 1.6rem; color: var(--ink-soft); }
+
+/* スクロールで順番に表示 */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item {
+    transition: opacity .7s ease-out, transform .7s cubic-bezier(.2,.7,.25,1), filter .7s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-pending { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  .reveal-pending:focus-within { opacity: 1; transform: none; filter: none; transition: none; }
+}
+@media print {
+  .reveal-item { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body data-release="available">
@@ -234,7 +247,7 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <h2 id="touring-title">空と、体と、ガソリンと相談しながら</h2>
 <p class="lead-text">操作はシンプル。でも、旅はリアルです。空模様、体力、ガソリンの残り。どれかを読み違えると、その日の予定は変わってしまう。本物のツーリングと同じように、走りながら考えて、決めていきます。</p>
 <ul class="gauges">
-<li class="gauge"><p class="label">天気</p><h3>雨が降ったら、カッパを着る</h3><p>画面には、いまの天気と2時間後の空模様。雲行きがあやしければ、早めに雨具の用意を。降り出したら、カッパを着て走ります。</p></li>
+<li class="gauge"><p class="label">天気</p><h3>雨が降ったら、カッパを着る</h3><p>画面には、いまの天気と1時間後の空模様。雲行きがあやしければ、早めに雨具の用意を。降り出したら、カッパを着て走ります。</p></li>
 <li class="gauge"><p class="label">ガソリン</p><h3>次のスタンドまで、もつか</h3><p>50ccのタンクは小さい。残りを見ながら、どこで給油するかを考えるのもツーリングのうちです。</p></li>
 <li class="gauge"><p class="label">体力</p><h3>疲れたら、ひと休み</h3><p>走り続ければ、体力は減っていきます。道の駅や休憩所でひと息つく時間も、大切な旅の一部です。</p></li>
 <li class="gauge"><p class="label">点検と荷物</p><h3>出発前に、ひととおり</h3><p>ガソリン、空気圧、タイヤの溝、オイル、増し締め。点検しておけば故障しにくくなります。積める荷物には限りがあるので、何を持っていくかも大事です。</p></li>
@@ -286,4 +299,45 @@ body[data-release="available"] .store .badge { display: inline-block; }
 <small>iPhone、App Storeは、Apple Inc.の商標です。</small>
 </div>
 </footer>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lists = 'ul, ol';
+  const items = [];
+  // ヒーロー：ページを開いたら上から順に
+  document.querySelectorAll('.hero .wrap > *').forEach(el => items.push(el));
+  // 各セクション：見出し・本文・カードを1つずつ
+  document.querySelectorAll('main > section:not(.hero) .wrap > *, .kyushu figure > *').forEach(el => {
+    if (el.matches('.kyushu figure')) return;
+    if (el.matches(lists)) el.querySelectorAll(':scope > li').forEach(li => items.push(li));
+    else items.push(el);
+  });
+  items.forEach(el => el.classList.add('reveal-item', 'reveal-pending'));
+  let queue = [], timer = null;
+  function flush() {
+    timer = null;
+    queue.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    queue.forEach((el, i) => {
+      el.style.setProperty('--reveal-delay', Math.min(i * 120, 720) + 'ms');
+      el.classList.remove('reveal-pending');
+    });
+    queue = [];
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      queue.push(entry.target);
+    });
+    if (queue.length && !timer) timer = setTimeout(flush, 30);
+  }, { rootMargin: `0px 0px -${Math.round(innerHeight * .12)}px 0px` });
+  items.forEach(el => io.observe(el));
+  // ページの一番下まで来たら残りもすべて表示
+  addEventListener('scroll', () => {
+    if (scrollY + innerHeight < document.documentElement.scrollHeight - 2) return;
+    items.forEach(el => { if (el.classList.contains('reveal-pending')) { io.unobserve(el); queue.push(el); } });
+    if (queue.length && !timer) timer = setTimeout(flush, 30);
+  }, { passive: true });
+})();
+</script>
 </body></html>
