@@ -80,13 +80,23 @@
     border-radius: 4px;
     background: var(--route);
     box-shadow: 0 0 0 4px var(--road);
-    transform-origin: top;
-    animation: draw 1.6s cubic-bezier(.2,.7,.2,1) both;
+    /* スクロールに合わせて上から伸びる（--draw はJSで設定） */
+    clip-path: inset(0 -12px calc(100% - var(--draw, 100%)) -12px);
     /* 終わりはグラデーションで薄く */
     -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
             mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%);
   }
-  @keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  /* ●はラインが届いたら、ポワンポワンと弾んで出る */
+  .js .route.drawing .stop::before, .js .route.drawing .plus::before, .js .route.drawing .goal::before { scale: 0; }
+  .js .route.drawing .hit::before { animation: pop .9s cubic-bezier(.3,.6,.4,1) both; }
+  @keyframes pop {
+    0%   { scale: 0; }
+    30%  { scale: 1.35; }
+    48%  { scale: .82; }
+    64%  { scale: 1.14; }
+    80%  { scale: .95; }
+    100% { scale: 1; }
+  }
 
   /* ---------- ヒーロー ---------- */
   /* ●はラインより前に */
@@ -370,9 +380,6 @@
     .js .rv, .js .hero h1.rv { opacity: 1; transform: none; filter: none; transition: none; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .route::before { animation: none; }
-  }
 </style>
 </head>
 <body>
@@ -569,18 +576,40 @@
 })();
 </script>
 <script>
-// ラインは「予算を決めて」の●から始める
+// ラインは「近づいたら」の●から始めて、スクロールに合わせて下へ伸ばす。●はラインが届いたら弾んで出る
 (function () {
   var route = document.querySelector('.route');
   var start = document.getElementById('line-start');
-  function place() {
-    var dot = parseFloat(getComputedStyle(start, '::before').top) + parseFloat(getComputedStyle(start, '::before').height) / 2;
-    var top = start.getBoundingClientRect().top - route.getBoundingClientRect().top + dot;
-    route.style.setProperty('--line-top', top + 'px');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stops = Array.prototype.slice.call(route.querySelectorAll('.stop:not(.nodot), .plus, .goal'));
+  var lineTop = 0, dots = [];
+  function center(el) {
+    var cs = getComputedStyle(el, '::before');
+    return el.getBoundingClientRect().top - route.getBoundingClientRect().top + parseFloat(cs.top) + parseFloat(cs.height) / 2;
   }
+  function place() {
+    lineTop = center(start);
+    route.style.setProperty('--line-top', lineTop + 'px');
+    dots = stops.map(function (el) { return [el, center(el)]; });
+    update();
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var total = route.offsetHeight - lineTop;
+    var reach = window.innerHeight * 0.55 - (route.getBoundingClientRect().top + lineTop);
+    var draw = reduce ? total : Math.max(0, Math.min(total, reach));
+    route.style.setProperty('--draw', draw + 'px');
+    dots.forEach(function (d) {
+      if (reduce || reach >= d[1] - lineTop - 2) d[0].classList.add('hit');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  if (!reduce) route.classList.add('drawing');
   place();
   window.addEventListener('load', place);
   window.addEventListener('resize', place);
+  window.addEventListener('scroll', onScroll, { passive: true });
 })();
 </script>
 </body>
