@@ -145,6 +145,12 @@
     margin: 0 0 24px;
   }
   .nw { display: inline-block; }
+  /* 見出しは左の列の幅に合わせて大きさを決める（1行目「通り過ぎても大丈夫。」10文字が必ず1行に収まるように） */
+  .hero > div:first-child { container-type: inline-size; min-width: 0; }
+  .hero h1 .nw { white-space: nowrap; }
+  @supports (font-size: 1cqi) {
+    .hero h1 { font-size: min(58px, 9cqi); }
+  }
   .app { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font-weight: 900; font-size: 19px; letter-spacing: .04em; }
   .app img { width: 44px; height: 44px; border-radius: 11px; }
   .hero .lead { font-size: 18px; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
