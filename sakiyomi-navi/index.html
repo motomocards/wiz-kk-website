@@ -29,9 +29,11 @@
     --gutter: 64px;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
     margin: 0;
+    /* 画面幅いっぱいの背景（.hero::before）が横にはみ出して、スマホで横にずれるのを防ぐ */
+    overflow-x: clip;
     background: var(--ground);
     color: var(--ink);
     font-family: "Zen Kaku Gothic New", system-ui, -apple-system, "Hiragino Sans", sans-serif;
@@ -113,7 +115,8 @@
     z-index: 0;
     top: -90px; bottom: -40px;
     left: 50%;
-    width: 100vw;
+    /* 本文は左の線の分だけ右に寄っているので、少し広げて両端まで届かせる（はみ出しは body で切る） */
+    width: calc(100vw + 48px);
     transform: translateX(-50%);
     background:
       linear-gradient(to right, rgba(243,246,244,.94) 0%, rgba(243,246,244,.82) 30%, rgba(243,246,244,.35) 46%, rgba(243,246,244,0) 58%),
