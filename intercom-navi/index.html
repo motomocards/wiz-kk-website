@@ -306,16 +306,16 @@ footer a{color:var(--sub);text-decoration:none}footer a:hover{color:var(--a)}
   if(!('IntersectionObserver' in window)){show(items);return;}
   const pending=new Set(items);
   const reveal=(els)=>{els=els.filter(e=>pending.has(e));els.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);els.forEach(e=>{pending.delete(e);io.unobserve(e);});show(els);};
-  // 画面の上から55%の線を越えたら表示(下45%を判定から外す)
+  // 画面の上から75%の線を越えたら表示(下25%を判定から外す)
   const io=new IntersectionObserver(es=>{
     const hit=es.filter(e=>e.isIntersecting||e.boundingClientRect.top<0).map(e=>e.target);
     if(hit.length)reveal(hit);
-  },{rootMargin:'0px 0px -45% 0px',threshold:0});
+  },{rootMargin:'0px 0px -25% 0px',threshold:0});
   items.filter(el=>!el.closest('.shots')).forEach(el=>io.observe(el));
   // 横スクロールのスクリーンショットは列ごとにまとめて表示
   const shotsBox=document.querySelector('.shots');
-  if(shotsBox){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){reveal($('img',shotsBox));o.disconnect();}},{rootMargin:'0px 0px -45% 0px'}).observe(shotsBox);}
-  // ページの最後まで来たら、55%の線に届かない要素もまとめて表示
+  if(shotsBox){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){reveal($('img',shotsBox));o.disconnect();}},{rootMargin:'0px 0px -25% 0px'}).observe(shotsBox);}
+  // ページの最後まで来たら、75%の線に届かない要素もまとめて表示
   const atEnd=()=>{if(pending.size&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)reveal([...pending]);};
   addEventListener('scroll',atEnd,{passive:true});addEventListener('resize',atEnd);atEnd();
 })();
