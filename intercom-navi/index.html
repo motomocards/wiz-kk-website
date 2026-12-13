@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>インカム接続ナビ INTERCOM NAVI | メーカーが違っても、みんなでつながる。</title>
+<meta name="description" content="メーカーの違うバイク用インカムを、ツーリング仲間全員でつなぐ方法とボタン操作をイラストで案内する無料のiPhoneアプリ。SENA・CARDO・B+COM・デイトナなど9メーカー47機種に対応。登録不要。">
+<meta name="apple-itunes-app" content="app-id=6838427291">
+<meta name="theme-color" content="#1f1b4f">
+<link rel="canonical" href="https://wiz-kk.jp/intercom-navi/">
+<link rel="icon" href="/intercom-navi/img/favicon.png">
+<link rel="apple-touch-icon" href="/intercom-navi/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="インカム接続ナビ INTERCOM NAVI">
+<meta property="og:description" content="メーカーが違っても、みんなでつながる。バイク用インカムの接続をイラストで案内する無料アプリ。">
+<meta property="og:url" content="https://wiz-kk.jp/intercom-navi/">
+<meta property="og:image" content="https://wiz-kk.jp/intercom-navi/img/ogp.jpg">
+<meta property="og:site_name" content="WIZ株式会社">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"インカム接続ナビ INTERCOM NAVI","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"WIZ株式会社","url":"https://wiz-kk.jp/"}}
+</script>
+<style>
+:root{
+  --ink:#1c1c1e;--sub:#5f5f6b;--bg:#f4f4f9;--card:#fff;--line:rgba(0,0,0,.08);
+  --a:#5E5CE6;--b:#0A84FF;--navy:#1f1b4f;
+  --grad:linear-gradient(135deg,#5E5CE6,#0A84FF);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--a)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header bar */
+.bar{position:absolute;top:0;left:0;right:0;z-index:2}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.bar a{color:#fff;text-decoration:none;font-size:13px;opacity:.8}
+.bar a:hover{opacity:1}
+.bar .co{font-weight:700;letter-spacing:.06em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 100% 100%,#1260cf 0%,rgba(18,96,207,0) 55%),linear-gradient(160deg,#1f1b4f 0%,#1c1553 60%,#1a1a6a 100%);}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding-top:96px;padding-bottom:40px;min-height:640px}
+.icon{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.en{margin:22px 0 6px;font-size:14px;font-weight:700;letter-spacing:.42em;color:#9fb6ff}
+.hero h1{margin:0;font-size:clamp(34px,5.2vw,56px);line-height:1.28;font-weight:900;letter-spacing:.02em}
+.hero h1 span{display:inline-block}
+.rule{width:72px;height:4px;border-radius:4px;background:var(--grad);margin:22px 0 16px}
+.lead{margin:0;font-size:17px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;padding:0;list-style:none}
+.chips li{padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:700}
+.store{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:11px 22px 11px 18px;border:1px solid rgba(255,255,255,.35);transition:transform .15s}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:28px;height:28px;fill:#fff}
+.store small{display:block;font-size:11px;line-height:1.2;opacity:.85}
+.store b{display:block;font-size:20px;line-height:1.2;letter-spacing:.02em}
+.note-s{font-size:12px;opacity:.65;margin-top:10px}
+.hero-img{justify-self:center;max-width:480px;width:100%}
+
+/* sections */
+section{padding:80px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--a);margin:0 0 8px}
+h2{margin:0 0 14px;font-size:clamp(24px,3.4vw,34px);line-height:1.4;font-weight:900}
+.intro{color:var(--sub);margin:0 0 36px;max-width:640px}
+.center{text-align:center}.center .intro{margin-left:auto;margin-right:auto}
+
+/* problem */
+.problem{background:var(--card)}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.q{background:var(--bg);border-radius:20px;padding:22px 22px 20px}
+.q p{margin:0;font-weight:700}
+.q .sm{margin-top:6px;font-weight:400;color:var(--sub);font-size:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:26px 24px;box-shadow:0 8px 24px rgba(30,30,80,.06);position:relative}
+.step::before{counter-increment:s;content:"STEP " counter(s);display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--grad);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--sub);font-size:15px}
+
+/* gallery */
+.gallery{background:linear-gradient(160deg,#1f1b4f,#1c1553 60%,#173c9a);color:#fff}
+.gallery .eyebrow{color:#9fb6ff}.gallery .intro{color:rgba(255,255,255,.75)}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;-webkit-overflow-scrolling:touch}
+.shots img{flex:0 0 auto;width:min(240px,62vw);border-radius:22px;scroll-snap-align:center;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+@media (min-width:1100px){.shots{justify-content:center;overflow:visible}.shots img{width:192px}}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border-radius:20px;padding:22px}
+.feat .ic{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;margin-bottom:12px}
+.feat .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 4px;font-size:17px}
+.feat p{margin:0;color:var(--sub);font-size:14px}
+
+/* models */
+.models{background:var(--card)}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.brand{border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.brand h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.brand h3 small{font-size:12px;color:var(--sub);font-weight:600}
+.brand ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.brand li{font-size:13px;background:var(--bg);border-radius:8px;padding:2px 9px}
+.mnote{font-size:13px;color:var(--sub);margin-top:20px}
+
+/* cta */
+.cta{text-align:center}
+.cta .icon{margin:0 auto 18px}
+.cta .store{margin-top:8px}
+.cta .wrap{background:linear-gradient(160deg,#1f1b4f,#1c1553 60%,#1260cf);color:#fff;border-radius:32px;padding:56px 24px;max-width:1040px}
+.cta h2{color:#fff}
+
+/* caution */
+.caution{padding:0 0 64px}
+.caution .box{background:var(--card);border-radius:20px;padding:22px 24px;font-size:13px;color:var(--sub)}
+.caution h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.caution ul{margin:0;padding-left:1.2em}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--sub);text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px}
+footer a{color:var(--sub);text-decoration:none}footer a:hover{color:var(--a)}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:88px;min-height:0}
+  .icon,.rule{margin-left:auto;margin-right:auto}
+  .chips{justify-content:center}
+  .hero-img{max-width:380px;margin-top:8px}
+  .qs,.steps,.feats{grid-template-columns:1fr}
+  .brands{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  .cta .wrap{margin:0 16px;padding:44px 20px}
+}
+@media (max-width:560px){.brands{grid-template-columns:1fr}}
+
+@media (prefers-color-scheme:dark){
+  :root{--ink:#f2f2f7;--sub:#a1a1aa;--bg:#000;--card:#1c1c1e;--line:rgba(255,255,255,.12)}
+  .step{box-shadow:none}
+  .q{background:#2c2c2e}.brand li{background:#2c2c2e}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="co" href="https://wiz-kk.jp/">WIZ K.K.</a>
+  <a href="#models">対応機種</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="icon" src="/intercom-navi/img/icon.png" alt="インカム接続ナビのアイコン" width="84" height="84">
+      <p class="en">INTERCOM NAVI</p>
+      <h1><span>メーカーが違っても、</span><span>みんなでつながる。</span></h1>
+      <div class="rule"></div>
+      <p class="lead"><span style="display:inline-block">バイク用インカムの接続ナビ</span><span style="display:inline-block">「インカム接続ナビ」</span></p>
+      <ul class="chips"><li>完全無料</li><li>登録不要</li><li>9メーカー・47機種</li></ul>
+      <a class="store" href="https://apps.apple.com/jp/app/id6838427291">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+        <span><small>iPhone向け・無料</small><b>App Storeで見る</b></span>
+      </a>
+      <p class="note-s">iOS 対応 ・ アカウント登録なしですぐ使えます</p>
+    </div>
+    <img class="hero-img" src="/intercom-navi/img/hero.webp" alt="接続プラン画面と手順ガイド画面" width="955" height="1110">
+  </div>
+</header>
+
+<section class="problem">
+  <div class="wrap center">
+    <p class="eyebrow">PROBLEM</p>
+    <h2>ツーリング前の、あの時間をなくしたい。</h2>
+    <p class="intro">インカムはメーカーごとに通信方式もボタン操作もバラバラ。説明書を何冊も見比べながら、駐車場で30分…という経験はありませんか。</p>
+    <div class="qs" style="text-align:left">
+      <div class="q"><p>「SENAとB+COMってつながるの？」</p><p class="sm">メーカーの違う組み合わせだと、そもそも可能かどうかがわからない。</p></div>
+      <div class="q"><p>「誰と誰を先につなげばいい？」</p><p class="sm">3人以上になると、つなぐ順番や方法の組み合わせが一気に複雑に。</p></div>
+      <div class="q"><p>「どのボタンを何秒押すんだっけ」</p><p class="sm">長押しの秒数やランプの色は、機種ごとに違って覚えきれない。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <h2>3ステップで、全員つながる。</h2>
+    <p class="intro">仲間のインカムを選ぶだけで、つなぎ方の提案から、押すボタンの案内までアプリがまとめて面倒を見ます。</p>
+    <div class="steps">
+      <div class="step"><h3>仲間の機種を選ぶ</h3><p>メンバーの呼び名とインカムの機種を登録。いつものメンバーはグループとして保存しておけます。</p></div>
+      <div class="step"><h3>つなぎ方を自動で提案</h3><p>メッシュ通信・Bluetoothインカム・ユニバーサル接続などから、全員がつながる組み合わせを図で表示します。</p></div>
+      <div class="step"><h3>ボタン操作をイラストで案内</h3><p>どのボタンを何秒押すか、ランプや音声の目安まで、各機種のイラスト付きでSTEPごとに案内します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap center">
+    <p class="eyebrow">SCREENS</p>
+    <h2>見てわかる、迷わない。</h2>
+    <p class="intro">機種のボタン配置を線画イラストで再現。押す場所がひと目でわかります。</p>
+    <div class="shots">
+      <img src="/intercom-navi/img/ss1.jpg" alt="ホーム画面" width="600" height="1305" loading="lazy">
+      <img src="/intercom-navi/img/ss2.jpg" alt="メンバー選択画面" width="600" height="1305" loading="lazy">
+      <img src="/intercom-navi/img/ss3.jpg" alt="接続プラン画面" width="600" height="1305" loading="lazy">
+      <img src="/intercom-navi/img/ss4.jpg" alt="手順ガイド画面" width="600" height="1305" loading="lazy">
+      <img src="/intercom-navi/img/ss5.jpg" alt="機種詳細画面" width="600" height="1305" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">FEATURES</p>
+    <h2>ライダーのための、こだわり。</h2>
+    <p class="intro">ツーリング先の駐車場でもサッと使えるように、シンプルで正直な作りにしています。</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>完全無料</h3><p>すべての機能を無料で使えます。アプリ内課金もありません。</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>登録不要・端末内保存</h3><p>アカウントは不要。作ったグループはあなたのiPhoneの中だけに保存されます。</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>9メーカー・47機種</h3><p>国内で人気のメーカーから海外ブランドまで。対応機種は順次追加しています。</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>情報の確かさを表示</h3><p>取扱説明書で確認済みか、ユーザー報告によるものか。情報の出どころを正直に示します。</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>みんなで育てるデータ</h3><p>つながった・つながらなかったを匿名で報告。集まった結果で接続情報を改善します。</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><h3>公式説明書へすぐ移動</h3><p>各機種の通信方式やボタン配置に加え、メーカー公式の取扱説明書にもワンタップ。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="models" id="models">
+  <div class="wrap">
+    <p class="eyebrow">SUPPORTED MODELS</p>
+    <h2>対応機種</h2>
+    <p class="intro">9メーカー・47機種に対応しています(2026年12月時点)。</p>
+    <div class="brands">
+      <div class="brand"><h3>B+COM<small>12機種</small></h3><ul><li>SB6XR</li><li>SB6X</li><li>ONE</li><li>7X EVO</li><li>7X</li><li>SX1</li><li>SB5X</li><li>SB4X</li><li>SB4X Lite</li><li>SB213.EVO</li><li>PLAY</li><li>PLAY ZERO</li></ul></div>
+      <div class="brand"><h3>SENA<small>2機種</small></h3><ul><li>50S</li><li>60S</li></ul></div>
+      <div class="brand"><h3>CARDO<small>2機種</small></h3><ul><li>PACKTALK EDGE</li><li>PACKTALK PRO</li></ul></div>
+      <div class="brand"><h3>DAYTONA<small>6機種</small></h3><ul><li>DT-01</li><li>DT-02</li><li>DT-E1</li><li>RESO PILOT PRO</li><li>RESO PILOT NEO</li><li>RESO PILOT LITE</li></ul></div>
+      <div class="brand"><h3>MIDLAND<small>3機種</small></h3><ul><li>BT X1 PRO S</li><li>BT X2 PRO S</li><li>BT NEXT PRO</li></ul></div>
+      <div class="brand"><h3>FODSPORTS<small>11機種</small></h3><ul><li>FX8</li><li>FX8 PRO</li><li>FX7</li><li>FX6</li><li>FX-S</li><li>FX30C PRO</li><li>FX60C PRO</li><li>M1-S</li><li>T1 PRO</li><li>Q8</li><li>X10 PRO</li></ul></div>
+      <div class="brand"><h3>JESIMAIK<small>6機種</small></h3><ul><li>R16PRO</li><li>R18Lite</li><li>H5</li><li>H6</li><li>H7S</li><li>X6S</li></ul></div>
+      <div class="brand"><h3>MOMAN<small>3機種</small></h3><ul><li>H1</li><li>H2</li><li>H2 PRO</li></ul></div>
+      <div class="brand"><h3>LEXIN<small>2機種</small></h3><ul><li>B4FM</li><li>G16</li></ul></div>
+    </div>
+    <p class="mnote">お使いの機種が見つからない場合は、<a href="https://forms.gle/TLsFjwoj1tasHgv79">お問い合わせフォーム</a>から機種名をお知らせください。</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <img class="icon" src="/intercom-navi/img/icon.png" alt="" width="84" height="84">
+    <h2>次のツーリングは、<br>すぐに走り出そう。</h2>
+    <p style="margin:0 0 18px;opacity:.85">インカム接続ナビは無料でダウンロードできます。</p>
+    <a class="store" href="https://apps.apple.com/jp/app/id6838427291">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.37-3.68zM14.1 5.84c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+      <span><small>iPhone向け・無料</small><b>App Storeで見る</b></span>
+    </a>
+  </div>
+</section>
+
+<section class="caution">
+  <div class="wrap"><div class="box">
+    <h3>ご利用にあたって</h3>
+    <ul>
+      <li>運転中はアプリを操作しないでください。接続は停車中に行ってください。</li>
+      <li>本アプリは各インカムメーカーの公式アプリではありません。接続方法の情報は取扱説明書やユーザー報告をもとにしていますが、正確さを保証するものではありません。</li>
+      <li>ファームウェアの版によって操作が異なる場合があります。最新のファームウェアでのご利用をおすすめします。</li>
+      <li>記載の製品名・会社名は、各社の商標または登録商標です。</li>
+    </ul>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="/intercom-navi/support">サポート</a>
+      <a href="/intercom-navi/terms">利用規約</a>
+      <a href="/intercom-navi/privacy">プライバシーポリシー</a>
+      <a href="https://forms.gle/TLsFjwoj1tasHgv79">お問い合わせ</a>
+    </nav>
+    <div>運営: <a href="https://wiz-kk.jp/">WIZ株式会社(WIZ K.K.)</a></div>
+    <div>© 2026 WIZ K.K.</div>
+  </div>
+</footer>
+
+</body>
+</html>
