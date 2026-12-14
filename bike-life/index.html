@@ -80,6 +80,17 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .phones .side { z-index: 1; width: min(40%, 196px); margin-bottom: 26px; }
 .phones .side:first-child { margin-right: -9%; transform: rotate(-4deg); }
 .phones .side:last-child { margin-left: -9%; transform: rotate(4deg); }
+.update-note { max-width: 560px; margin: 22px auto 0; text-align: left; background: rgba(255,253,246,.94); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); position: relative; z-index: 2; }
+.update-note summary { list-style: none; cursor: pointer; padding: 12px 44px 12px 16px; position: relative; }
+.update-note summary::-webkit-details-marker { display: none; }
+.update-note summary::after { content: "▼"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 400 .8rem/1 var(--pixel); color: var(--red-deep); transition: transform .2s; }
+.update-note[open] summary::after { transform: translateY(-50%) rotate(180deg); }
+.update-note .label { display: block; font: 400 .8125rem/1.5 var(--pixel); color: var(--red-deep); letter-spacing: .06em; }
+.update-note .label time { color: var(--ink-soft); margin-left: .5em; }
+.update-note .headline { display: block; margin-top: 2px; font-weight: 700; font-size: .975rem; line-height: 1.6; }
+.update-note .body { padding: 0 16px 14px; border-top: 2px dashed rgba(42,39,51,.25); }
+.update-note .body ul { margin: 12px 0 0; padding-left: 1.2em; font-size: .9rem; line-height: 1.75; }
+.update-note .body p { margin: 10px 0 0; font-size: .8125rem; color: var(--ink-soft); }
 .hero-shot figcaption { margin-top: 14px; font-size: .8125rem; color: var(--ink-soft); }
 
 /* 見出し */
@@ -253,6 +264,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <span class="soon">iPhone版 リリース準備中</span>
 <a class="badge" href="https://apps.apple.com/jp/app/id6839951640"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1796860800" alt="App Storeからダウンロード" width="147" height="54"></a>
 </div>
+<details class="update-note">
+<summary><span class="label">次回アップデートのお知らせ<time datetime="2026-12-14">2026.12.14</time></span><span class="headline">ver.1.0.2　ゲームのビジュアルを一新します！</span></summary>
+<div class="body">
+<ul>
+<li>画面全体のデザインを一新（落ち着いた墨色の背景、押しやすい立体ボタン、見やすい太字）</li>
+<li>旅の地図を、実際の地形をもとにしたドット絵の地図に描き直し</li>
+<li>旅じたくで、季節ごとの難易度がひと目で分かるように</li>
+<li>体力やガソリンの回復・消耗を、ゲージのアニメーションと効果音でお知らせ</li>
+<li>会話ウィンドウを、昔のRPGのように見やすく</li>
+<li>旅の結果、点検と荷造り、休憩などの画面を見やすく整理</li>
+<li>新しいバージョンが出たときに、アプリ内でお知らせする機能を追加</li>
+<li>再会したライダーや九州編のバイク屋での会話を、より自然に</li>
+<li>そのほか、細かな表示を改善</li>
+</ul>
+<p>現在、App Storeで審査中です。配信開始まで、もうしばらくお待ちください。</p>
+</div>
+</details>
 <figure class="hero-shot">
 <div class="phones">
 <div class="phone side"><img src="/bike-life/images/phone-prep.png" alt="出発前にガソリンや空気圧、荷物を確認する点検の画面" width="600" height="1304"></div>
