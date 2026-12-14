@@ -607,6 +607,13 @@
     ticking = false;
     var total = route.offsetHeight - lineTop;
     var reach = window.innerHeight * 0.55 - (route.getBoundingClientRect().top + lineTop);
+    // ページの下の方では、画面の55%の位置までラインの終わりが上がってこないことがある。
+    // 最後の1画面ぶんのスクロールで残りを伸ばし、一番下まで来たらゴールまで届かせる
+    var remaining = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
+    var reachEnd = reach + remaining;
+    if (reachEnd < total) {
+      reach += (total - reachEnd) * Math.max(0, Math.min(1, 1 - remaining / window.innerHeight));
+    }
     var draw = reduce ? total : Math.max(0, Math.min(total, reach));
     route.style.setProperty('--draw', draw + 'px');
     dots.forEach(function (d) {
