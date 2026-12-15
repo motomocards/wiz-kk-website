@@ -492,8 +492,21 @@ function endInspect() { inspect = null; }
 const view = { w: 0, h: 0, s: 1, u: 1, cssW: 1 };
 const X = x => (x + W / 2) * view.s, Y = y => (H - EDGE - y) * view.s;
 const cv = $('cv'), ctx = cv.getContext('2d');
+// iPhoneのSafariは、バーの出入りで見える範囲がずれることがある。実際に見えている範囲を測って合わせる。
+const seen = { top: 0, height: 0, width: 0 };
+function measure() {
+  const v = window.visualViewport;
+  if (v && v.scale > 1.01) return false;
+  if (scrollY) scrollTo(0, 0);
+  const top = Math.round(v ? v.offsetTop : 0), height = Math.floor(v ? v.height : innerHeight), width = innerWidth;
+  if (top === seen.top && height === seen.height && width === seen.width) return false;
+  Object.assign(seen, { top, height, width });
+  document.documentElement.style.setProperty('--vt', top + 'px'); document.documentElement.style.setProperty('--vh', height + 'px');
+  return true;
+}
 function layout() {
-  const vw = innerWidth, vh = innerHeight, wide = vw > vh * 1.02, asp = W / H;
+  measure();
+  const vw = seen.width || innerWidth, vh = seen.height || innerHeight, wide = vw > vh * 1.02, asp = W / H;
   document.documentElement.classList.toggle('wide', wide);
   let bh = wide ? vh - 12 : vh - 104 - 52 - 14 - 14, bw = bh * asp;
   const max = wide ? vw * .46 : vw - 20;
@@ -616,6 +629,7 @@ function advance(dt) {
 }
 function frame(now) {
   raf = requestAnimationFrame(frame);
+  if (measure()) layout();
   const dt = Math.min(1 / 15, Math.max(0, (now - last) / 1000)); last = now;
   if (mode !== 'play' || !g) return;
   if (!dialog) { advance(dt); if (keys.x) keyMove(dt); }
@@ -736,6 +750,7 @@ on('lang', () => { data.lang = data.pick = data.lang === 'ja' ? 'en' : 'ja'; tex
 on('pause', pauseGame); on('shake', shake); on('box', openTools); on('stop', endAim); on('turn', () => rotate(-Math.PI / 6)); on('fall', drop);
 $('ctl').addEventListener('pointerup', () => setTimeout(() => $('ctl').contains(document.activeElement) && document.activeElement.blur()));
 addEventListener('resize', layout);
+for (const k of ['resize', 'scroll']) window.visualViewport?.addEventListener(k, () => { if (measure()) layout(); });
 // iPhoneは拡大禁止の指定を無視するので、連打とピンチによる拡大をここで止める。
 // 連打の2回目以降はブラウザのクリックも止まるため、ボタンは代わりに押す。
 let lastTap = 0;
