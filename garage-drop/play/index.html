@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Garage Drop</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="description" content="Garage Drop web demo: a physics puzzle game about building motorcycles.">
 <style>
@@ -22,7 +22,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 .wide #yard{inset:-30px;filter:blur(14px) brightness(.62) saturate(1.1)}
 #tone{transition:background 1s}
 
-#game{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);display:grid;justify-content:center;align-content:center;gap:7px;grid-template:"top" "board" "ctl"/var(--bw)}
+#game{position:fixed;left:var(--vl,0px);width:var(--vw,100%);top:var(--vt,0px);height:var(--vh,100dvh);display:grid;justify-content:center;align-content:center;gap:7px;grid-template:"top" "board" "ctl"/var(--bw)}
 .wide #game{grid-template:"top board ctl"/minmax(0,290px) var(--bw) minmax(0,290px);gap:0 22px;padding:0 14px}
 #top{grid-area:top;display:grid;grid-template-columns:44px 1fr auto;gap:2px 9px;align-items:center}
 .wide #top{align-self:start;padding-top:12px;grid-template-columns:44px 1fr;gap:12px}
@@ -62,11 +62,11 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 #stop{grid-column:1/-1;background:#bb3528!important;font-size:15px!important}
 #aim{position:absolute;left:0;right:0;top:4px;min-height:42px;border-radius:10px;background:#10263bf2;color:#ffdf74;display:grid;place-items:center;text-align:center;padding:4px 8px;pointer-events:none}
 
-.screen{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100dvh);z-index:5}
+.screen{position:fixed;left:var(--vl,0px);width:var(--vw,100%);top:var(--vt,0px);height:var(--vh,100dvh);z-index:5}
 #title{background:var(--navy);display:flex;flex-direction:column;align-items:center}
-#art{width:min(100vw,max(150px,var(--vh,100dvh) - 350px));aspect-ratio:1;flex:none;background:url(img/title.webp) center/cover;-webkit-mask:linear-gradient(#000 92%,#0000);mask:linear-gradient(#000 92%,#0000)}
+#art{width:min(var(--vw,100vw),max(150px,var(--vh,100dvh) - 350px));aspect-ratio:1;flex:none;background:url(img/title.webp) center/cover;-webkit-mask:linear-gradient(#000 92%,#0000);mask:linear-gradient(#000 92%,#0000)}
 #title::before{content:"";position:absolute;inset:0 0 auto;height:35%;background:linear-gradient(#25a4e6,#25a4e600);z-index:-1}
-#menu{width:min(382px,85vw);flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:6px 0 12px}
+#menu{width:min(382px,var(--vw,100vw)*.85);flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:6px 0 12px}
 .key{min-height:50px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:800;background:linear-gradient(#334a73,#1b2b4e);border:1.3px solid #b8cfef80;box-shadow:0 4px #060c1b,0 8px 8px #0004;white-space:nowrap;padding:0 14px;width:100%}
 .key svg{color:var(--gold)}
 .key:active{transform:translateY(3px);box-shadow:0 1px #060c1b}
@@ -84,7 +84,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 @media(max-width:400px){.chip{font-size:12px;gap:4px}.chip b{padding:1px 6px;font-size:10px}.row .key{font-size:16px;padding:0 6px;gap:6px}}
 .wide #title{flex-direction:row;justify-content:center;gap:4vw}
 .wide #title::before{display:none}
-.wide #art{width:min(var(--vh,100dvh),50vw);-webkit-mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000)}
+.wide #art{width:min(var(--vh,100dvh),var(--vw,100vw)/2);-webkit-mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000);mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000)}
 .wide #menu{flex:0 1 360px;width:360px}
 @media(max-width:330px){.row .key{font-size:13.5px;padding:0 4px;gap:4px}#menu .row:last-child{grid-auto-flow:row;grid-template-columns:1fr 1fr}#lang{grid-column:1/-1}}
 @media(min-aspect-ratio:62/100){:root:not(.wide) #art{-webkit-mask:linear-gradient(#000 90%,#0000),linear-gradient(90deg,#0000,#000 7% 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 90%,#0000),linear-gradient(90deg,#0000,#000 7% 93%,#0000);mask-composite:intersect}}
@@ -143,12 +143,12 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 </section>
 <div id="veil" class="screen" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
 <div id="load" class="screen"><span id="loadText">Loading</span><div id="bar"><i></i></div></div>
-<script src="platform.js?v=65cde9e2"></script>
+<script src="platform.js?v=f6c1e6d3"></script>
 <script src="planck.min.js?v=c16edf1b"></script>
 <script src="data.js?v=53fae071"></script>
 <script src="text.js?v=8f1ecca3"></script>
 <script src="rules.js?v=62f3cbf8"></script>
 <script src="audio.js?v=fcdb654f"></script>
-<script src="game.js?v=518fc429"></script>
+<script src="game.js?v=7eb7135d"></script>
 </body>
 </html>

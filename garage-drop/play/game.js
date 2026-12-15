@@ -492,16 +492,17 @@ function endInspect() { inspect = null; }
 const view = { w: 0, h: 0, s: 1, u: 1, cssW: 1 };
 const X = x => (x + W / 2) * view.s, Y = y => (H - EDGE - y) * view.s;
 const cv = $('cv'), ctx = cv.getContext('2d');
-// iPhoneのSafariは、バーの出入りで見える範囲がずれることがある。実際に見えている範囲を測って合わせる。
-const seen = { top: 0, height: 0, width: 0 };
+// iPhoneのSafariは、バーの出入りで見える範囲がずれたり、少し拡大されたままになることがある。
+// 拡大中でも、実際に見えている範囲（visualViewport）を測って、その中にぴったり収める。
+const seen = { left: 0, top: 0, width: 0, height: 0 };
 function measure() {
   const v = window.visualViewport;
-  if (v && v.scale > 1.01) return false;
-  if (scrollY) scrollTo(0, 0);
-  const top = Math.round(v ? v.offsetTop : 0), height = Math.floor(v ? v.height : innerHeight), width = innerWidth;
-  if (top === seen.top && height === seen.height && width === seen.width) return false;
-  Object.assign(seen, { top, height, width });
-  document.documentElement.style.setProperty('--vt', top + 'px'); document.documentElement.style.setProperty('--vh', height + 'px');
+  if (scrollY || scrollX) scrollTo(0, 0);
+  const now = v ? { left: v.offsetLeft, top: v.offsetTop, width: v.width, height: v.height } : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+  if (!(now.width > 0 && now.height > 0) || Object.keys(now).every(k => Math.abs(now[k] - seen[k]) < .5)) return false;
+  Object.assign(seen, now);
+  const css = document.documentElement.style;
+  for (const [k, n] of [['--vl', now.left], ['--vt', now.top], ['--vw', now.width], ['--vh', now.height]]) css.setProperty(k, n + 'px');
   return true;
 }
 function layout() {
