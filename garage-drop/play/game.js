@@ -736,6 +736,17 @@ on('lang', () => { data.lang = data.pick = data.lang === 'ja' ? 'en' : 'ja'; tex
 on('pause', pauseGame); on('shake', shake); on('box', openTools); on('stop', endAim); on('turn', () => rotate(-Math.PI / 6)); on('fall', drop);
 $('ctl').addEventListener('pointerup', () => setTimeout(() => $('ctl').contains(document.activeElement) && document.activeElement.blur()));
 addEventListener('resize', layout);
+// iPhoneは拡大禁止の指定を無視するので、連打とピンチによる拡大をここで止める。
+// 連打の2回目以降はブラウザのクリックも止まるため、ボタンは代わりに押す。
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const quick = e.timeStamp - lastTap < 400; lastTap = e.timeStamp;
+  if (!quick || !e.cancelable) return;
+  e.preventDefault();
+  const t = e.changedTouches[0], b = e.target.closest('button');
+  if (b && !b.disabled && b.contains(document.elementFromPoint(t.clientX, t.clientY))) b.click();
+}, { passive: false });
+for (const k of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(k, e => e.preventDefault(), { passive: false });
 
 async function boot() {
   layout(); Platform.firstFrame();
