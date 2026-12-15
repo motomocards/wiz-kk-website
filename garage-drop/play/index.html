@@ -18,9 +18,9 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 [hidden]{display:none!important}
 
 #yard,#tone{position:fixed;inset:0}
-#yard{background:url(img/yard.webp) center/cover}
+#yard{background:var(--scene,url(img/yard1.webp)) center/cover}
+.fade{position:absolute;inset:0;background:center/cover;pointer-events:none}html:not(.wide) #board .fade{display:none}
 .wide #yard{inset:-30px;filter:blur(14px) brightness(.62) saturate(1.1)}
-#tone{transition:background 1s}
 
 #game{position:fixed;left:var(--vl,0px);width:var(--vw,100%);top:var(--vt,0px);height:var(--vh,100dvh);display:grid;justify-content:center;align-content:center;gap:7px;grid-template:"top" "board" "ctl"/var(--bw)}
 .wide #game{grid-template:"top board ctl"/minmax(0,290px) var(--bw) minmax(0,290px);gap:0 22px;padding:0 14px}
@@ -43,7 +43,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 .wide #jobs{grid-template-columns:1fr}.wide #jobs div{height:auto;min-height:34px;white-space:normal;text-align:center;padding:6px 10px}.wide #jobs span{white-space:normal}
 
 #board{grid-area:board;position:relative;width:var(--bw);height:var(--bh)}
-.wide #board{background:url(img/yard.webp) center/cover}
+.wide #board{background:var(--scene,url(img/yard1.webp)) center/cover}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
 #hint{text-wrap:balance;word-break:auto-phrase;position:absolute;left:2%;right:2%;text-align:center;font-size:12px;color:#fff9ce;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity .6s}
@@ -149,6 +149,6 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
 <script src="text.js?v=8f1ecca3"></script>
 <script src="rules.js?v=62f3cbf8"></script>
 <script src="audio.js?v=fcdb654f"></script>
-<script src="game.js?v=7eb7135d"></script>
+<script src="game.js?v=57ce0dd3"></script>
 </body>
 </html>

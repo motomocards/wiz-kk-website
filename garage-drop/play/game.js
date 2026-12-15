@@ -540,13 +540,26 @@ function showNeed(kinds, assisted) {
   }
   put('need', g.need);
 }
-const TONE = [['255,223,148', .18, '249,219,170', .03], ['0,154,247', .08, '255,196,59', .12], ['190,54,89', .54, '255,122,26', .36], ['25,28,105', .78, '103,36,97', .44], ['4,9,55', .9, '18,36,84', .7], ['105,67,170', .53, '255,173,99', .39]];
+// 背景はレベルごとの絵（朝・昼・夕方・夜・深夜・夜明け）。前の絵を重ねて薄くしながら切り替える。
+let sceneNow = 0;
+function scene(lv) {
+  const url = n => `url(img/yard${n}.webp)`, old = sceneNow; sceneNow = lv;
+  document.documentElement.style.setProperty('--scene', url(lv));
+  document.querySelectorAll('.fade').forEach(f => f.remove());
+  if (!old || old === lv) return;
+  for (const e of [$('yard'), $('board')]) {
+    const f = document.createElement('div'); f.className = 'fade'; f.style.backgroundImage = url(old); e.prepend(f);
+    f.animate([{ opacity: 1 }, { opacity: 0 }], 900).onfinish = () => f.remove();
+  }
+}
+// 上の文字を読みやすくする影。朝と夜明けは空が明るいので少し濃い。
+const shade = lv => `linear-gradient(rgba(23,39,82,.71),rgba(23,39,82,${lv === 1 || lv === 6 ? .32 : .17}) 17%,rgba(23,39,82,.12) 50%,rgba(23,39,82,.08) 83%,rgba(23,39,82,.29))`;
 function refreshShift() {
   const s = g.shift, hot = s.fever > 0, lv = level();
   put('phase', hot ? T.feverLeft(Math.floor((s.fever + 9) / 10)) : `Lv.${lv} ${T.periods[lv - 1]}`); $('phase').className = hot ? 'hot' : '';
   put('mission', g.noticeT > 0 ? g.notice : s.job ? T.order((s.job === 'twoMini' ? s.mini + '/2 ' : '') + T.jobs[s.job], s.remaining) : T.orderWait(s.cooldown));
   $('mission').className = g.noticeT > 0 ? 'on' : '';
-  if (shown.tone !== lv) { shown.tone = lv; const t = TONE[lv - 1]; $('tone').style.background = `linear-gradient(rgba(${t[0]},${t[1]}),rgba(${t[2]},${t[3]})),linear-gradient(rgba(23,39,82,.71),rgba(23,39,82,.17) 17%,rgba(23,39,82,.12) 50%,rgba(23,39,82,.08) 83%,rgba(23,39,82,.29))`; layout(); }
+  if (shown.tone !== lv) { shown.tone = lv; scene(lv); $('tone').style.background = shade(lv); layout(); }
 }
 function refresh() {
   if (!g) return;
@@ -729,7 +742,7 @@ function showRanks(back, me) {
   open(`<h2>${T.ranks}</h2>${rows.length ? rows.some(r => r.cont) ? `<p>${T.contMark}</p>` : '' : `<p>${T.noRanks}</p>`}<table><tr><th>${T.thRank}<th>${T.thScore}<th>${T.thBikes}<th>${T.thCombo}</tr>${Array.from({ length: 10 }, (_, i) => { const r = rows[i]; return `<tr class="${r ? i + 1 === me ? 'me' : '' : 'no'}"><td>${i + 1}<td>${r ? (r.cont ? '↻ ' : '') + +r.score : '—'}<td>${r ? +r.bikes : '—'}<td>${r ? +r.peak : '—'}</tr>`; }).join('')}</table>`, [key(T.close, back || shut, 1)], back || shut);
 }
 function showHelp() { open(`<h2>${T.help}</h2><dl>${T.how.map(([a, b], i) => `<div><dt>${a}</dt><dd>${b}${ADS && i === 3 ? ' ' + T.howAd : ''}</dd></div>`).join('')}</dl>`, [key(T.close, shut, 1)], shut); }
-function home() { shut(); endAim(); if (g && !g.over) checkpoint(); g = null; mode = 'title'; $('game').hidden = true; $('title').hidden = false; $('tone').style.background = ''; shown.tone = 0; Sound.track('Yard'); texts(); }
+function home() { shut(); endAim(); if (g && !g.over) checkpoint(); g = null; mode = 'title'; $('game').hidden = true; $('title').hidden = false; $('tone').style.background = ''; shown.tone = 0; scene(1); Sound.track('Yard'); texts(); }
 function texts() {
   document.documentElement.lang = data.lang; T = TEXT[data.lang];
   const r = validRun(data.run) ? data.run : null;
@@ -767,8 +780,8 @@ for (const k of ['gesturestart', 'gesturechange', 'dblclick']) document.addEvent
 async function boot() {
   layout(); Platform.firstFrame();
   let n = 0;
-  const one = (src, name) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { if (name) img[name] = i; $('bar').firstElementChild.style.width = ++n / (names.length + 2) * 100 + '%'; ok(); }; i.onerror = () => no(new Error(src)); i.src = src; });
-  const [saved, lang] = await Promise.all([Platform.load(), Platform.language(), one('img/title.webp'), one('img/yard.webp'), ...names.map(k => one(`img/${k}.webp`, k))]);
+  const one = (src, name) => new Promise((ok, no) => { const i = new Image(); i.onload = () => { if (name) img[name] = i; $('bar').firstElementChild.style.width = ++n / (names.length + 7) * 100 + '%'; ok(); }; i.onerror = () => no(new Error(src)); i.src = src; });
+  const [saved, lang] = await Promise.all([Platform.load(), Platform.language(), one('img/title.webp'), ...[1, 2, 3, 4, 5, 6].map(n => one(`img/yard${n}.webp`)), ...names.map(k => one(`img/${k}.webp`, k))]);
   data = saved && typeof saved === 'object' ? saved : {};
   addEventListener('error', () => Platform.error());
   data.music ??= true; data.fx ??= true; data.lang = TEXT[data.pick] ? data.pick : /^ja/i.test(lang) ? 'ja' : 'en';   // 自分で選んだ言語を優先 if (!Array.isArray(data.scores)) data.scores = [];
