@@ -197,3 +197,26 @@ html,body{overflow-x:clip}
 .features{padding:clamp(56px,8vw,110px) 0 clamp(30px,5vw,60px)}
 .strip img{width:clamp(200px,22vw,250px);flex:none}
 @media(max-width:870px){.badges{justify-content:center}.feature{margin:56px 0}}
+
+/* ===== 言語ごとのページ ===== */
+.brand{display:flex;align-items:center;gap:10px;font-style:italic}
+.brand img{border-radius:23%}
+.lang{position:relative;border:0}
+.lang summary{list-style:none;padding:5px 12px;border:1px solid #88b7d588;border-radius:30px;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang div{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;min-width:150px;padding:6px;border-radius:14px;background:#0d2a4b;border:1px solid #88b7d566;box-shadow:0 16px 34px #000a}
+.lang div a{padding:9px 14px;border-radius:9px}
+.lang [aria-current]{background:var(--gold);color:var(--ink)}
+header{position:relative;z-index:5}
+html:lang(zh-Hant) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+html:lang(ko) body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;word-break:keep-all}
+html:lang(th) body{font-family:-apple-system,BlinkMacSystemFont,"Thonburi","Leelawadee UI","Noto Sans Thai",sans-serif}
+html:lang(en) body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+html:not(:lang(ja)) body{overflow-wrap:break-word}
+html:lang(th) :is(h1,h2,h3){letter-spacing:0;line-height:1.5}
+.shop.solo{grid-template-columns:1fr;text-align:center;max-width:760px;margin:auto}
+.day{flex:none;width:clamp(200px,22vw,250px);scroll-snap-align:center;text-align:center}
+.day img{width:100%}
+.day b{display:block;margin-top:14px;color:var(--gold);font-size:15px}
+.gallery small{margin-top:4px}
+@media(max-width:870px){header nav{flex-wrap:wrap;justify-content:center}.lang div{right:50%;transform:translateX(50%)}}
