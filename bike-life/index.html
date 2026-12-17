@@ -91,6 +91,8 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .update-note .body { padding: 0 16px 14px; border-top: 2px dashed rgba(42,39,51,.25); }
 .update-note .body ul { margin: 12px 0 0; padding-left: 1.2em; font-size: .9rem; line-height: 1.75; }
 .update-note .body p { margin: 10px 0 0; font-size: .8125rem; color: var(--ink-soft); }
+.update-note + .update-note { margin-top: 12px; }
+.update-note .soon-tag { display: inline-block; margin-left: .6em; padding: 0 .45em; font-size: .75rem; color: #fff; background: var(--red-deep); vertical-align: 1px; }
 .hero-shot figcaption { margin-top: 14px; font-size: .8125rem; color: var(--ink-soft); }
 
 /* 見出し */
@@ -264,6 +266,21 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <span class="soon">iPhone版 リリース準備中</span>
 <a class="badge" href="https://apps.apple.com/jp/app/id6839951640"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1796860800" alt="App Storeからダウンロード" width="147" height="54"></a>
 </div>
+<details class="update-note next">
+<summary><span class="label">次回アップデート予告<span class="soon-tag">近日公開予定</span></span><span class="headline">ver.1.0.3　新しい行き先「淡路島一周」が登場！</span></summary>
+<div class="body">
+<ul>
+<li>標準モードに新しい行き先「淡路島一周」（難易度Lv7）を追加</li>
+<li>行き方を選べる！ 下道と船でのんびり渡るか、明石海峡大橋の高速道路で一気に渡るか（高速道路は126cc以上のバイクのみ）</li>
+<li>名神・中国道・神戸淡路鳴門道のSA・PAに立ち寄れるように</li>
+<li>淡路島や明石・神戸で出会う、新しいライダー15人と島の住人が登場</li>
+<li>生しらす丼、淡路牛、鯛めし、明石焼きなど、ご当地グルメも</li>
+<li>淡路島には、ちょっと不思議な体験も……？</li>
+<li>そのほか、細かな表示を改善</li>
+</ul>
+<p>公開まで、もう少しお待ちください。</p>
+</div>
+</details>
 <details class="update-note">
 <summary><span class="label">アップデートのお知らせ<time datetime="2026-12-15">2026.12.15</time></span><span class="headline">ver.1.0.2　ゲームのビジュアルを一新しました！</span></summary>
 <div class="body">
