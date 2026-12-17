@@ -5,17 +5,21 @@
   clearTimeout(window.lpSafety);
   const motion = root.classList.contains('motion');
 
-  // Headlines: wrap each character so it can pop in one by one.
-  const seg = 'Segmenter' in Intl ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
+  // Headlines: pop in one by one. Japanese and Chinese go by character; other
+  // languages go by word, so that a line never breaks inside a word.
+  const lang = root.lang || 'ja', byChar = /^(ja|zh)/.test(lang);
+  const seg = 'Segmenter' in Intl ? new Intl.Segmenter(lang, { granularity: byChar ? 'grapheme' : 'word' }) : null;
+  const split = text => !byChar && !/^th/.test(lang) ? text.split(/(\s+)/).filter(Boolean)
+    : seg ? [...seg.segment(text)].map(s => s.segment) : byChar ? [...text] : [text];
   document.querySelectorAll('.split').forEach(el => {
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ''));
+    el.setAttribute('aria-label', el.innerText.trim().replace(/\s+/g, byChar ? '' : ' '));
     let i = 0;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
       const frag = document.createDocumentFragment();
-      const chars = seg ? [...seg.segment(node.data)].map(s => s.segment) : [...node.data];
+      const chars = split(node.data);
       chars.forEach(c => {
         if (!c.trim()) { frag.append(c); return; }
         const span = document.createElement('span');
