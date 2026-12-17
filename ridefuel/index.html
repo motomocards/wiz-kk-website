@@ -9,6 +9,8 @@
 <meta property="og:description" content="「あと何km走れる?」が、いつでもわかる。燃料計のないバイクのための燃料計アプリ。">
 <meta property="og:image" content="https://wiz-kk.jp/ridefuel/icon.png">
 <link rel="icon" href="/ridefuel/icon.png">
+<link rel="alternate" hreflang="ja" href="https://wiz-kk.jp/ridefuel/">
+<link rel="alternate" hreflang="en" href="https://wiz-kk.jp/ridefuel/en/">
 <style>
 * { box-sizing: border-box; }
 html { color: #f2f2f0; background: #0b0b0d; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
@@ -121,12 +123,15 @@ html:not(.js) .seg i:nth-child(n+6), html:not(.js) .seg i { background: #3a3b40;
   .js .hero .badge.cta { background: #f58228; color: #111; }
   .fuel-meter .needle { transition: none; }
 }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; }
+.brand img { border-radius: 6px; }
 </style>
 <script>document.documentElement.classList.add('js')</script></head>
 <body><div class="wrap">
-<header><a href="/">WIZ K.K.</a><nav aria-label="RideFuel"><a href="/ridefuel/support">サポート</a>
+<header><a class="brand" href="/ridefuel/"><img src="/ridefuel/icon.png" alt="" width="24" height="24">RideFuel</a><nav aria-label="RideFuel"><a href="/ridefuel/support">サポート</a>
 <a href="/ridefuel/terms">利用規約</a>
-<a href="/ridefuel/privacy">プライバシーポリシー</a></nav></header>
+<a href="/ridefuel/privacy">プライバシーポリシー</a>
+<a href="/ridefuel/en/" hreflang="en" lang="en">English</a></nav></header>
 
 <main>
 <section class="hero">
@@ -183,7 +188,7 @@ html:not(.js) .seg i:nth-child(n+6), html:not(.js) .seg i { background: #3a3b40;
 <p class="note" data-anim="up" style="--d:.15s">対応:iOS 17以降のiPhone</p>
 </main>
 
-<footer><span>運営:WIZ株式会社(WIZ K.K.)</span><nav aria-label="RideFuel"><a href="/ridefuel/support">サポート</a>
+<footer><span>運営:<a href="/" style="color:inherit">WIZ株式会社(WIZ K.K.)</a></span><nav aria-label="RideFuel"><a href="/ridefuel/support">サポート</a>
 <a href="/ridefuel/terms">利用規約</a>
 <a href="/ridefuel/privacy">プライバシーポリシー</a></nav></footer>
 </div>
