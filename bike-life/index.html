@@ -91,8 +91,11 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .update-note .body { padding: 0 16px 14px; border-top: 2px dashed rgba(42,39,51,.25); }
 .update-note .body ul { margin: 12px 0 0; padding-left: 1.2em; font-size: .9rem; line-height: 1.75; }
 .update-note .body p { margin: 10px 0 0; font-size: .8125rem; color: var(--ink-soft); }
-.update-note + .update-note { margin-top: 12px; }
-.update-note .soon-tag { display: inline-block; margin-left: .6em; padding: 0 .45em; font-size: .75rem; color: #fff; background: var(--red-deep); vertical-align: 1px; }
+.update-note .update-cta { margin: 10px 0 0; }
+.update-note .body p.update-past-title { margin: 18px 0 0; padding-top: 14px; border-top: 2px dashed rgba(42,39,51,.25); font: 400 .8125rem/1.5 var(--pixel); color: var(--red-deep); letter-spacing: .06em; }
+.update-note .update-entry h3 { margin: 12px 0 0; font-size: .9rem; font-weight: 700; line-height: 1.6; }
+.update-note .update-entry h3 time { display: block; font: 400 .75rem/1.5 var(--pixel); color: var(--ink-soft); }
+.update-note .update-entry ul { margin-top: 6px; }
 .hero-shot figcaption { margin-top: 14px; font-size: .8125rem; color: var(--ink-soft); }
 
 /* 見出し */
@@ -269,18 +272,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <details class="update-note">
 <summary><span class="label">アップデートのお知らせ<time datetime="2026-12-18">2026.12.18</time></span><span class="headline">ver.1.0.4　ライダーの肖像を全面リニューアル！</span></summary>
 <div class="body">
+<section class="update-entry">
 <ul>
 <li>旅先で出会うライダーの肖像を、全面的に描き直し</li>
 <li>ライダーウェアやヘルメットの種類・色・持ち方が、より個性豊かに</li>
 <li>再会したライダーとの別れ際の会話が、写真や旅の報告を約束したり、帰り道を気づかったりと、さまざまな形に</li>
 <li>そのほか、細かな表示を改善</li>
 </ul>
-<p>App Storeでアップデートしてお楽しみください。</p>
-</div>
-</details>
-<details class="update-note">
-<summary><span class="label">アップデートのお知らせ<time datetime="2026-12-18">2026.12.18</time></span><span class="headline">ver.1.0.3　新しい行き先「淡路島一周」が登場！</span></summary>
-<div class="body">
+</section>
+<p class="update-cta">App Storeでアップデートしてお楽しみください。</p>
+<p class="update-past-title">これまでのアップデート</p>
+<section class="update-entry">
+<h3><time datetime="2026-12-18">2026.12.18</time><span>ver.1.0.3　新しい行き先「淡路島一周」が登場！</span></h3>
 <ul>
 <li>標準モードに新しい行き先「淡路島一周」（難易度Lv7）を追加</li>
 <li>行き方を選べる！ 下道と船でのんびり渡るか、明石海峡大橋の高速道路で一気に渡るか（高速道路は126cc以上のバイクのみ）</li>
@@ -290,12 +293,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <li>淡路島には、ちょっと不思議な体験も……？</li>
 <li>収支の明細や、画面下のボタン、枠の角など、細かな表示を改善</li>
 </ul>
-<p>App Storeでアップデートしてお楽しみください。</p>
-</div>
-</details>
-<details class="update-note">
-<summary><span class="label">アップデートのお知らせ<time datetime="2026-12-15">2026.12.15</time></span><span class="headline">ver.1.0.2　ゲームのビジュアルを一新しました！</span></summary>
-<div class="body">
+</section>
+<section class="update-entry">
+<h3><time datetime="2026-12-15">2026.12.15</time><span>ver.1.0.2　ゲームのビジュアルを一新しました！</span></h3>
 <ul>
 <li>画面全体のデザインを一新（落ち着いた墨色の背景、押しやすい立体ボタン、見やすい太字）</li>
 <li>旅の地図を、実際の地形をもとにしたドット絵の地図に描き直し</li>
@@ -307,7 +307,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <li>再会したライダーや九州編のバイク屋での会話を、より自然に</li>
 <li>そのほか、細かな表示を改善</li>
 </ul>
-<p>App Storeでアップデートしてお楽しみください。</p>
+</section>
 </div>
 </details>
 <figure class="hero-shot">
