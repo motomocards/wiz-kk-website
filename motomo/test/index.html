@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【テスト】motomo - バイク乗り専用の新しいSNS | WIZ K.K.</title>
+<meta name="description" content="motomoは、愛車をカード「モトカ」にして、ライダー同士で見せ合い・交換できるバイク乗り専用のSNSです。現在ベータテスト中。">
+<link rel="icon" href="/motomo/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#13111d;--bg2:#1b1830;--line:rgba(255,255,255,.14);--text:#fff;--sub:#cfc9e4;--muted:#a39cbf;--pink:#ff6fb1;--purple:#a88bfa;--blue:#3fb8ff;--yellow:#ffd166;--grad:linear-gradient(90deg,#ff6fb1,#a88bfa,#3fb8ff)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font-family:"M PLUS Rounded 1c",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;line-height:1.8;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{max-width:100%;display:block}
+.wrap{max-width:72rem;margin:auto;padding:0 clamp(20px,5vw,48px)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* beta bar */
+.beta-bar{position:sticky;top:0;z-index:20;background:rgba(19,17,29,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.beta-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.beta-bar .logo img{height:30px;width:auto}
+.beta-bar .status{display:flex;align-items:center;gap:.6rem;font-size:.88rem;font-weight:700;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.4em;padding:.3em .9em;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.08em}
+.pill.beta{background:linear-gradient(90deg,#c2387c,#6a48d8,#1f6fb8)}
+.pill.beta::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#7dffb2;box-shadow:0 0 0 3px rgba(125,255,178,.25)}
+.pill.ios{border:1.5px solid #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.6em;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn.primary{background:#fff;color:#1b1630}
+.btn.primary:hover{background:#f1edff}
+.btn.ghost{border:2px solid var(--line);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn.small{min-height:40px;padding:.45em 1.1em;font-size:.88rem}
+
+/* hero */
+.hero{position:relative;padding:clamp(3rem,8vw,6rem) 0 clamp(3rem,7vw,5rem);overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:900px;height:900px;left:-380px;top:-420px;background:radial-gradient(circle,rgba(255,111,177,.32),rgba(255,111,177,0) 65%)}
+.hero::after{width:1000px;height:1000px;right:-460px;top:80px;background:radial-gradient(circle,rgba(63,184,255,.26),rgba(63,184,255,0) 65%)}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3rem}
+.hero-copy{flex:1.3 1 26rem;min-width:0}
+.hero-visual{flex:1 1 22rem;min-width:0;display:flex;justify-content:center}
+.eyebrow{margin:0 0 1rem;font-weight:800;color:var(--yellow);font-size:clamp(1.05rem,2.4vw,1.35rem)}
+.hero h1{margin:0;font-size:clamp(1.8rem,3.9vw,2.9rem);line-height:1.25;font-weight:800;letter-spacing:.01em}
+.nw{white-space:nowrap}
+.hero .lead{margin:1.4rem 0 0;color:var(--sub);font-size:clamp(1rem,1.8vw,1.15rem);max-width:34rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero .meta{margin-top:1rem;color:var(--muted);font-size:.88rem}
+
+/* dummy images */
+.ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border:2px dashed rgba(255,255,255,.28);background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 14px,rgba(255,255,255,.07) 14px 28px);color:var(--muted);font-size:.85rem;font-weight:700;line-height:1.5}
+.ph small{display:block;font-weight:500;opacity:.8}
+.phone{width:min(300px,66vw);aspect-ratio:9/19.5;border-radius:44px;border:10px solid #2a2640;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.08)}
+.phone.ph{border-style:solid;border-color:#2a2640}
+.hero-stack{position:relative;width:min(420px,100%);display:flex;justify-content:center}
+.hero-stack .card{position:absolute;width:42%;aspect-ratio:63/88;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.hero-stack .card.l{left:0;bottom:8%;transform:rotate(-10deg)}
+.hero-stack .card.r{right:0;bottom:14%;transform:rotate(9deg)}
+.card.ph{border-style:solid;background:linear-gradient(160deg,rgba(255,111,177,.35),rgba(168,139,250,.3),rgba(63,184,255,.35));border-color:rgba(255,255,255,.35);color:#fff}
+
+/* sections */
+section{padding:clamp(4rem,9vw,7rem) 0}
+.sec-head{text-align:center;max-width:42rem;margin:0 auto clamp(2.2rem,5vw,3.5rem)}
+.sec-head .kicker{display:inline-block;margin-bottom:.6rem;font-size:.82rem;font-weight:800;letter-spacing:.2em}
+.sec-head h2{margin:0;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.3;font-weight:800}
+.sec-head p{margin:1rem 0 0;color:var(--sub)}
+.alt{background:var(--bg2)}
+
+/* 3 points */
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem}
+.point{padding:1.8rem 1.6rem;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.point .num{font-size:2.6rem;font-weight:800;line-height:1}
+.point h3{margin:.8rem 0 .4rem;font-size:1.3rem}
+.point p{margin:0;color:var(--sub);font-size:.95rem}
+
+/* feature rows */
+.feature{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(2rem,5vw,4.5rem)}
+.feature + .feature{margin-top:clamp(4rem,8vw,6rem)}
+.feature.rev{flex-direction:row-reverse}
+.feature .text{flex:1 1 24rem;min-width:0}
+.feature .media{flex:1 1 20rem;min-width:0;display:flex;justify-content:center}
+.feature .media .ph{width:min(280px,68vw);aspect-ratio:9/16;border-radius:28px}
+.feature .tag{display:inline-block;padding:.25em .9em;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.8rem;font-weight:800;color:var(--sub)}
+.feature h3{margin:.8rem 0 .8rem;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.35}
+.feature p{margin:0;color:var(--sub)}
+.feature ul{margin:1rem 0 0;padding:0;list-style:none;color:var(--sub)}
+.feature li{position:relative;padding-left:1.4em}
+.feature li + li{margin-top:.35rem}
+.feature li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;height:.55em;border-radius:50%;background:var(--grad)}
+
+/* mini grid */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-top:clamp(4rem,8vw,6rem)}
+.mini .item{padding:1.5rem;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.mini .item svg{width:34px;height:34px;stroke:var(--purple)}
+.mini .item h4{margin:.6rem 0 .3rem;font-size:1.1rem}
+.mini .item p{margin:0;color:var(--sub);font-size:.92rem}
+
+/* beta */
+.beta-box{position:relative;border-radius:32px;padding:clamp(2rem,5vw,3.5rem);background:linear-gradient(135deg,rgba(255,111,177,.18),rgba(168,139,250,.14),rgba(63,184,255,.18));border:1px solid rgba(255,255,255,.22)}
+.beta-grid{display:flex;flex-wrap:wrap;gap:2.5rem;align-items:center}
+.beta-grid .text{flex:1 1 24rem;min-width:0}
+.beta-grid .media{flex:1 1 16rem;min-width:0;display:flex;justify-content:center}
+.beta-grid .media .ph{width:min(240px,64vw);aspect-ratio:63/88;border-radius:16px}
+.limit{font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:800;color:var(--yellow);line-height:1.3;margin:0}
+.perks{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.8rem}
+.perks li{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.2rem;border-radius:18px;background:rgba(19,17,29,.55);border:1px solid var(--line)}
+.perks .ico{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1b1630}
+.perks b{display:block;font-size:1.05rem}
+.perks span{color:var(--sub);font-size:.92rem}
+.release{margin-top:1.6rem;display:inline-block;padding:.7rem 1.4rem;border-radius:16px;background:rgba(19,17,29,.6);border:1px solid rgba(255,209,102,.5);font-weight:800;font-size:1.15rem}
+.release em{font-style:normal;color:var(--yellow)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;counter-reset:s}
+.step{padding:1.6rem;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.step .n{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#1b1630}
+.step h3{margin:.9rem 0 .3rem;font-size:1.1rem}
+.step p{margin:0;color:var(--sub);font-size:.92rem}
+.join-cta{text-align:center;margin-top:2.5rem}
+.join-cta .note{color:var(--muted);font-size:.85rem;margin-top:.8rem}
+
+/* plus */
+.plus{display:flex;flex-wrap:wrap;gap:1rem}
+.plan{flex:1 1 18rem;min-width:0;padding:1.8rem;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.plan.hl{border-color:rgba(168,139,250,.6);background:linear-gradient(160deg,rgba(168,139,250,.16),rgba(255,255,255,.04))}
+.plan h3{margin:0 0 .3rem;font-size:1.2rem}
+.plan .price{font-size:1.6rem;font-weight:800;margin:.2rem 0 .6rem}
+.plan p{margin:0;color:var(--sub);font-size:.92rem}
+.fine{color:var(--muted);font-size:.85rem;margin-top:1.2rem}
+
+/* faq */
+.faq{max-width:46rem;margin:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:1.2rem 2.4rem 1.2rem 0;font-weight:800;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--purple)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 1.2rem;color:var(--sub)}
+
+/* safety */
+.safety{list-style:none;padding:0;margin:0 auto;max-width:46rem;display:grid;gap:.6rem}
+.safety li{padding:.9rem 1.2rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--sub);font-size:.95rem}
+
+/* final */
+.final{text-align:center;position:relative;overflow:hidden}
+.final h2{margin:0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.3}
+.final p{color:var(--sub);margin:1rem 0 2rem}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+footer a{color:var(--sub)}
+.test-flag{position:fixed;left:12px;bottom:12px;z-index:30;padding:.35em .8em;border-radius:8px;background:#ffd166;color:#1b1630;font-size:.75rem;font-weight:800}
+</style></head>
+<body>
+
+<div class="beta-bar"><div class="wrap">
+<a class="logo" href="#top" aria-label="motomo トップへ"><img src="/motomo/test/motomo-logo.png" alt="motomo" width="142" height="30"></a>
+<div class="status"><span class="pill beta">BETA</span><span>現在ベータテスト中</span><a class="btn primary small" href="#join">βテストに参加</a></div>
+</div></div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
+<div class="hero-copy">
+<p class="eyebrow">バイク乗り専用の新しいSNS</p>
+<h1 id="hero-title"><span class="nw">愛車をカードに。</span><br><span class="grad-text nw">ライダーとつながろう。</span></h1>
+<p class="lead">愛車の写真をカード「モトカ」にして、タイムラインで見せ合ったり、ほかのライダーと交換したり。チャットやクラブで仲間とつながって、ツーリングにも誘える。バイク好きのためのアプリです。</p>
+<div class="ctas"><a class="btn primary" href="#join">βテストに参加する</a><a class="btn ghost" href="#features">できることを見る</a></div>
+<p class="meta"><span class="pill ios">iOS専用</span>　iPhone・基本無料　／　先着100ユーザー限定、順次拡大</p>
+</div>
+<div class="hero-visual"><div class="hero-stack">
+<div class="card ph l">モトカ画像<small>ダミー</small></div>
+<div class="phone ph">アプリ画面<small>（ホーム・ダミー）</small></div>
+<div class="card ph r">モトカ画像<small>ダミー</small></div>
+</div></div>
+</div></section>
+
+<!-- 3 POINTS -->
+<section class="alt" aria-labelledby="why-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">WHY motomo</span><h2 id="why-title">バイクの楽しさが、<br>もっと広がる。</h2></div>
+<div class="points">
+<div class="point"><div class="num grad-text">01</div><h3>愛車が、カードになる</h3><p>写真にメーカー・車種・年式を入れるだけ。フレームやステッカーで、自分だけの1枚に仕上げられます。</p></div>
+<div class="point"><div class="num grad-text">02</div><h3>見せ合って、交換する</h3><p>タイムラインで愛車を自慢。気になるモトカはライダー同士で交換して、コレクションが増えていきます。</p></div>
+<div class="point"><div class="num grad-text">03</div><h3>仲間と、一緒に走る</h3><p>チャットやクラブで気の合うライダーとつながって、ツーリングのお誘いやイベント探しもアプリの中で。</p></div>
+</div>
+</div></section>
+
+<!-- FEATURES -->
+<section id="features" aria-labelledby="feat-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">FEATURES</span><h2 id="feat-title">motomo でできること</h2></div>
+
+<div class="feature">
+<div class="text"><span class="tag">マイモトカ</span><h3>愛車の写真から、<br>自分だけのカードを。</h3><p>写真にメーカー・車種・年式・排気量を入れて「モトカ」に。よく使う車種は登録しておけば、作るときにすぐ呼び出せます。</p>
+<ul><li>フレームでカードを彩る</li><li>ステッカーを貼ってアレンジ</li><li>作ったモトカはコレクションにまとめて見返せる</li></ul></div>
+<div class="media"><div class="ph">モトカ作成画面<small>ダミー画像</small></div></div>
+</div>
+
+<div class="feature rev">
+<div class="text"><span class="tag">タイムライン・チャット</span><h3>ライダーの投稿が流れる<br>タイムライン。</h3><p>車種ごとのタブやタグで、気になるバイクの投稿だけを見られます。モ友の投稿だけのタブも。気の合うライダーとは、1対1やグループでチャットできます。</p></div>
+<div class="media"><div class="ph">タイムライン画面<small>ダミー画像</small></div></div>
+</div>
+
+<div class="feature">
+<div class="text"><span class="tag">トレード</span><h3>モトカを交換して、<br>コレクションを増やそう。</h3><p>会ったその場ではQRコードで、離れていてもほしいモトカを選んで申し込めます。ツーリング先で出会ったライダーとの記念にも。</p></div>
+<div class="media"><div class="ph">トレード画面<small>ダミー画像</small></div></div>
+</div>
+
+<div class="feature rev">
+<div class="text"><span class="tag">クラブ</span><h3>同じ車種、同じ地域。<br>仲間が集まるクラブ。</h3><p>クラブを作ったり、気になるクラブに参加したり。クラブ専用のタイムラインで、メンバー同士の投稿を楽しめます。クラブだけのステッカーも。</p></div>
+<div class="media"><div class="ph">クラブ画面<small>ダミー画像</small></div></div>
+</div>
+
+<div class="mini">
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg><h4>ステッカー</h4><p>好きな写真から、丸や角丸に切り抜いたオリジナルステッカーを作成。仲間に贈ったり交換したり。</p></div>
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><h4>ツーリングのお誘い</h4><p>集合場所と日時を決めて、モ友をツーリングに招待。参加する人がひと目でわかります。</p></div>
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><h4>イベントカレンダー</h4><p>バイクイベントをカレンダーでチェック。気になるイベントを見つけて、仲間と出かけよう。</p></div>
+<div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h4.5a2 2 0 0 1 0 4H9V9zm0 4v3"/></svg><h4>ポイント</h4><p>お友達紹介などでポイントを獲得。貯めたポイントで、カードを彩るアイテムと交換できます。</p></div>
+</div>
+</div></section>
+
+<!-- BETA -->
+<section id="beta" class="alt" aria-labelledby="beta-title"><div class="wrap">
+<div class="beta-box">
+<div class="beta-grid">
+<div class="text">
+<span class="pill beta">BETA TEST</span>
+<h2 id="beta-title" style="margin:1rem 0 .6rem;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.3">ベータテスト<br>ユーザー募集中</h2>
+<p class="limit">先着100ユーザー限定！<br>順次ユーザー拡大！</p>
+<ul class="perks">
+<li><span class="ico" style="background:var(--pink)">1</span><div><b>βテスター先行特典</b><span>βテスター限定のカードフレーム「FIRST RIDERS」をプレゼント。</span></div></li>
+<li><span class="ico" style="background:var(--purple)">2</span><div><b>お友達紹介でポイント獲得</b><span>ポイントを貯めて、カードを彩るアイテムをゲット。</span></div></li>
+<li><span class="ico" style="background:var(--blue)">3</span><div><b>ポイントは本リリース後も使える</b><span>βテスト中に貯めたポイントは、本リリース後もそのまま使えます。</span></div></li>
+</ul>
+<p class="release">本リリースは<em>2027年初旬！</em></p>
+</div>
+<div class="media"><div class="ph">FIRST RIDERS<br>フレーム画像<small>ダミー</small></div></div>
+</div>
+</div>
+</div></section>
+
+<!-- JOIN -->
+<section id="join" aria-labelledby="join-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">HOW TO JOIN</span><h2 id="join-title">βテストへの参加方法</h2><p>iPhone専用のテスト配信アプリ「TestFlight」を使って参加します。</p></div>
+<div class="steps">
+<div class="step"><div class="n" style="background:var(--pink)">1</div><h3>TestFlight を入れる</h3><p>App Store で「TestFlight」をインストールします。</p></div>
+<div class="step"><div class="n" style="background:var(--purple)">2</div><h3>招待リンクを開く</h3><p>このページの「βテストに参加する」ボタンから、招待リンクを iPhone で開きます。</p></div>
+<div class="step"><div class="n" style="background:var(--blue)">3</div><h3>motomo をインストール</h3><p>TestFlight の画面で motomo の「インストール」をタップすれば準備完了です。</p></div>
+</div>
+<div class="join-cta"><a class="btn primary" href="#join" aria-disabled="true">βテストに参加する（招待リンク準備中）</a><p class="note">iOS専用・先着100ユーザー。定員に達した場合は、順次枠を拡大していきます。</p></div>
+</div></section>
+
+<!-- PLUS -->
+<section class="alt" aria-labelledby="plus-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">PRICE</span><h2 id="plus-title">基本無料で楽しめます</h2><p>もっと楽しみたい人には「motomo プラス」も。</p></div>
+<div class="plus">
+<div class="plan"><h3>基本機能</h3><p class="price">無料</p><p>モトカ作成、タイムライン、トレード、チャット、クラブなどの基本の機能は無料で使えます。</p></div>
+<div class="plan hl"><h3>motomo プラス</h3><p class="price">月額600円<span style="font-size:.6em;font-weight:700">（初月480円）</span><br>年額4,800円</p><p>プランの内容と価格はアプリ内の購入画面でご確認ください。</p></div>
+</div>
+<p class="fine">そのほか、マイモトカ・マイステッカーの登録枠の追加（各300円）、配布用ステッカー10枚（100円）をアプリ内で購入できます。サブスクリプションはApple IDの設定からいつでも解約できます。</p>
+</div></section>
+
+<!-- FAQ -->
+<section aria-labelledby="faq-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">FAQ</span><h2 id="faq-title">よくある質問</h2></div>
+<div class="faq">
+<details><summary>料金はかかりますか？</summary><p>基本の機能は無料で使えます。より楽しむための「motomo プラス」（月額・年額）や、登録枠の追加などのアプリ内課金があります。</p></details>
+<details><summary>Android でも使えますか？</summary><p>現在は iOS 専用です（iOS 17以降の iPhone）。</p></details>
+<details><summary>βテストには誰でも参加できますか？</summary><p>iPhone をお持ちの方なら参加できます。先着100ユーザーから始めて、順次枠を拡大していきます。</p></details>
+<details><summary>βテストで貯めたポイントはどうなりますか？</summary><p>本リリース後もそのまま使えます。</p></details>
+<details><summary>本リリースはいつですか？</summary><p>2027年初旬を予定しています。</p></details>
+</div>
+</div></section>
+
+<!-- SAFETY -->
+<section class="alt" aria-labelledby="safe-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">SAFETY</span><h2 id="safe-title">安心して使えるように</h2></div>
+<ul class="safety">
+<li>投稿する画像やステッカーは、公開の前にAIで内容を確認しています。</li>
+<li>ほかのユーザーのブロックや通報は、アプリからいつでもできます。</li>
+<li>本サービスは18歳以上の方を対象としています。</li>
+<li>運転中は画面を操作しないでください。</li>
+</ul>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="final-title"><div class="wrap">
+<img src="/motomo/test/motomo-logo.png" alt="" width="240" height="51" style="margin:0 auto 1.6rem;height:auto;width:min(240px,60vw)">
+<h2 id="final-title">さあ、愛車をカードにしよう。</h2>
+<p>いまならβテスター限定特典つき。先着100ユーザー限定です。</p>
+<a class="btn primary" href="#join">βテストに参加する</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>運営：WIZ株式会社（WIZ K.K.）</span><nav aria-label="motomo"><a href="/motomo/support">サポート</a><a href="/motomo/terms">利用規約</a><a href="/motomo/privacy">プライバシーポリシー</a></nav></div></footer>
+<div class="test-flag" aria-hidden="true">TEST PAGE</div>
+</body></html>
