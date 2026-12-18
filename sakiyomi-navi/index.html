@@ -208,6 +208,50 @@
     box-shadow: 0 24px 48px -24px rgba(23,41,59,.35), 0 0 0 1px rgba(23,41,59,.06);
   }
 
+  /* ---------- アップデートのお知らせ（アプリの「この先の施設」の行と同じ白いカード） ---------- */
+  .updates {
+    max-width: 440px; margin: 28px 0 0;
+    background: var(--road); border-radius: 16px;
+    box-shadow: 0 1px 0 var(--rule), 0 12px 28px -20px rgba(23,41,59,.35);
+  }
+  .updates summary {
+    list-style: none; cursor: pointer;
+    padding: 14px 52px 14px 18px; position: relative;
+    border-radius: 16px;
+  }
+  .updates summary::-webkit-details-marker { display: none; }
+  .updates summary:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; }
+  .updates summary::after {
+    content: ""; position: absolute; right: 22px; top: 50%;
+    width: 9px; height: 9px; margin-top: -7px;
+    border-right: 2.5px solid var(--route); border-bottom: 2.5px solid var(--route);
+    transform: rotate(45deg); transition: transform .25s ease, margin-top .25s ease;
+  }
+  .updates[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .updates .label { display: block; font-size: 13px; font-weight: 700; color: var(--route); letter-spacing: .04em; }
+  .updates time { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 600; color: var(--muted); margin-left: .6em; letter-spacing: .02em; }
+  .updates .headline { display: block; margin-top: 2px; font-weight: 700; line-height: 1.5; }
+  .ver { font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 1.08em; margin-right: .5em; }
+  .updates .body { padding: 2px 18px 18px; border-top: 1px solid var(--rule); }
+  .updates ul { list-style: none; margin: 0; padding: 0; }
+  .updates li { padding: 12px 0 0; }
+  .updates li strong { display: block; font-weight: 700; line-height: 1.5; }
+  .updates li p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--muted); }
+  /* 種類の札：新機能はルートの青、追加は左の緑、修正は右の橙、調整は落ち着いた色 */
+  .kind {
+    display: inline-block; vertical-align: 2px; margin-right: .5em;
+    padding: 0 8px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; line-height: 1.75; color: #fff;
+    background: var(--muted);
+  }
+  .kind.new { background: var(--route); }
+  .kind.add { background: var(--left); }
+  .kind.fix { background: var(--right); }
+  .updates .past { margin: 20px 0 0; padding-top: 14px; border-top: 1px dashed var(--rule); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .updates h3 { margin: 14px 0 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .updates h3 time { display: block; margin: 0; font-size: 13px; }
+  .updates .old li { padding-top: 6px; font-size: 14.5px; line-height: 1.7; }
+
   /* ---------- 機能（道の左右に振り分ける） ---------- */
   .stop {
     position: relative;
@@ -410,6 +454,26 @@
         App Storeで見る
       </a>
       <span class="store-note">iPhone用・無料（一部の機能は買い切りのPlus）</span>
+      <details class="updates">
+        <summary><span class="label">アップデートのお知らせ<time datetime="2026-12-15">2026.12.15</time></span><span class="headline"><span class="ver">ver.1.2</span>下道でも、いろいろなルートを選べる</span></summary>
+        <div class="body">
+        <ul>
+          <li><strong><span class="kind new">新機能</span>下道でも、いろいろなルートを選べる</strong><p>有料道路を使わない下道でも「渋滞を避ける」「田舎道」「曲がり少なめ」「幹線道路中心」「一般道だけ」の候補を出します。大きな遠回りになる道は出しません。</p></li>
+          <li><strong><span class="kind add">追加</span>ルート候補の「下道限定」（Plus）</strong><p>有料道路を使わない候補だけを、地図と一覧で見比べられます。</p></li>
+          <li><strong><span class="kind adj">調整</span>無料の自動車専用道路も下道として使う</strong><p>名阪国道など、無料で走れる自動車専用道路も下道のルートに使います。125cc以下のバイクは、設定で通らないようにできます。</p></li>
+          <li><strong><span class="kind adj">調整</span>有料の橋の通行料も予算に含める</strong><p>寄り道に選んだ琵琶湖大橋などの通行料も、有料道路の予算に含めてルートを選びます。</p></li>
+        </ul>
+        <p class="past">これまでのアップデート</p>
+        <h3><time datetime="2026-12-13">2026.12.13</time><span class="ver">ver.1.1</span>AIのルート解説が登場</h3>
+        <ul class="old">
+          <li><span class="kind new">新機能</span>AIのルート解説（Plus）。ルート候補の時間・料金・走りやすさの違いをAIが説明します</li>
+          <li><span class="kind add">追加</span>設定に「使い方・Q&amp;A」</li>
+          <li><span class="kind adj">調整</span>琵琶湖大橋・関門トンネルなど、料金が決まっている地方の有料道路は実際の料金で表示</li>
+          <li><span class="kind fix">不具合修正</span>有料の橋を寄り道にしたとき、渡ってから引き返すことがあったルート</li>
+        </ul>
+        <h3><time datetime="2026-12-12">2026.12.12</time><span class="ver">ver.1.0</span>配信開始</h3>
+        </div>
+      </details>
     </div>
     <figure class="phone" style="margin:0">
       <img src="/sakiyomi-navi/images/shot-nearby.jpg" width="600" height="1304" alt="ナビ中の画面。この先のガソリンスタンドが、左側120m、右側140mのように並んでいる">
@@ -532,7 +596,7 @@
   groups.forEach(function (g) {
     var items = [];
     g.querySelectorAll('.app, h1, h2').forEach(function (el) { items.push([0, el]); });
-    g.querySelectorAll('.lead, .text p, .plus .price, .plus .compare, .plus .note, .goal p, .store, .store-note, .near, .safety')
+    g.querySelectorAll('.lead, .text p, .plus .price, .plus .compare, .plus .note, .goal p, .store, .store-note, .updates, .near, .safety')
       .forEach(function (el) { if (!el.closest('.near') || el.classList.contains('near')) items.push([1, el]); });
     g.querySelectorAll('.phone').forEach(function (el) { items.push([2, el]); });
     // 種類の順、同じ種類はページ上の順
