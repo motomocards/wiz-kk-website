@@ -124,6 +124,41 @@ html:not(.js) .seg i:nth-child(n+6), html:not(.js) .seg i { background: #3a3b40;
   .js .hero .badge.cta { background: #f58228; color: #111; }
   .fuel-meter .needle { transition: none; }
 }
+/* ===== update history ===== */
+.updates { max-width: 34rem; margin: 0 auto; text-align: left; background: #16171a; border: 1px solid #26272b; border-radius: 20px; overflow: hidden; }
+.updates[open] { border-color: #3a3b40; }
+.updates summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .9rem; align-items: center; padding: 1rem 1.2rem; }
+.updates summary::-webkit-details-marker { display: none; }
+.updates summary:hover { background: #1a1b1f; }
+.updates summary:focus-visible { outline: 2px solid #f59a45; outline-offset: -2px; border-radius: 20px; }
+.upd-ver { grid-row: span 2; display: grid; place-items: center; min-width: 3.6rem; height: 3.6rem; padding: 0 .5rem; border-radius: 14px; background: rgba(127,220,143,.12); border: 1px solid rgba(127,220,143,.35); color: #7fdc8f; font: 800 .95rem/1 -apple-system, BlinkMacSystemFont, sans-serif; font-style: italic; letter-spacing: -.01em; }
+.upd-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: #f59a45; line-height: 1.4; }
+.upd-label time { color: #8a8c92; font-weight: 600; letter-spacing: .02em; margin-left: .6em; }
+.upd-head { grid-column: 2; font-weight: 700; font-size: .98rem; line-height: 1.5; color: #fff; }
+.upd-arrow { grid-row: 1 / span 2; grid-column: 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #222327; color: #c9cacf; font-size: .7rem; transition: transform .3s cubic-bezier(.16,1,.3,1), background .2s; }
+.updates[open] .upd-arrow { transform: rotate(180deg); background: #2a1a0e; color: #f58228; }
+.upd-body { padding: .2rem 1.2rem 1.2rem; border-top: 1px solid #26272b; }
+.upd-list { list-style: none; margin: 0; padding: 0; position: relative; }
+.upd-list::before { content: ""; position: absolute; left: 5px; top: 1.2rem; bottom: .6rem; width: 2px; border-radius: 1px; background: linear-gradient(#7fdc8f, #f58228 60%, #ff4d4d); opacity: .55; }
+.upd-item { position: relative; padding: 1rem 0 0 1.6rem; margin: 0; }
+.upd-item + .upd-item { margin-top: 0; }
+.upd-item::before { content: ""; position: absolute; left: 0; top: 1.45rem; width: 12px; height: 12px; border-radius: 50%; background: #0b0b0d; border: 2px solid #7fdc8f; box-sizing: border-box; }
+.upd-item.latest::before { background: #7fdc8f; box-shadow: 0 0 10px rgba(127,220,143,.6); }
+.upd-item h3 { margin: 0; font-size: .95rem; line-height: 1.55; color: #fff; }
+.upd-item h3 .v { color: #7fdc8f; font-style: italic; margin-right: .5em; }
+.upd-item h3 time { display: block; font-size: .78rem; font-weight: 600; color: #8a8c92; letter-spacing: .02em; }
+.upd-item ul { list-style: disc; margin: .4rem 0 0; padding-left: 1.1rem; color: #b5b7bd; font-size: .9rem; line-height: 1.7; }
+.upd-item ul li + li { margin-top: .2rem; }
+.upd-item ul li::marker { color: #f58228; }
+.upd-cta { margin: 1.1rem 0 0; font-size: .85rem; color: #8a8c92; }
+.js .hero .updates { opacity: 0; transform: translateY(16px); }
+.js.go .hero .updates { animation: speed-in .8s ease 2.4s forwards; }
+.js .updates[open] .upd-item { animation: upd-in .5s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes upd-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .hero .updates, .js .updates[open] .upd-item { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .upd-arrow { transition: none; }
+}
 .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; }
 .brand img { border-radius: 6px; }
 </style>
@@ -148,6 +183,14 @@ html:not(.js) .seg i:nth-child(n+6), html:not(.js) .seg i { background: #3a3b40;
 <h1>RideFuel<span>For bikes without a fuel gauge.</span></h1>
 <p class="lead">RideFuel works out how much fuel is left from the distance you ride and how you ride, then warns you by voice and notification before you run dry. Always know how far you can go.</p>
 <p><a class="badge cta" href="https://apps.apple.com/app/id6838765917">Get it free on the App Store</a></p>
+<details class="updates" aria-label="What's new">
+<summary><span class="upd-ver">v1.2.0</span><span class="upd-label">What's new<time datetime="2026-12-18">2026.12.18</time></span><span class="upd-head">Choose km/L or L/100km, plus Thai</span><span class="upd-arrow" aria-hidden="true">▼</span></summary>
+<div class="upd-body"><ol class="upd-list">
+<li class="upd-item latest" style="--i:0"><h3><time datetime="2026-12-18">2026.12.18</time><span class="v">ver.1.2.0</span>Choose km/L or L/100km, plus Thai</h3><ul><li>Choose how fuel economy is shown: km/L or L/100km (Settings › Fuel Economy). L/100km is the default in Australia and New Zealand</li><li>RideFuel is now available in Thai</li><li>The ride time on the Lock Screen now stays on one line in Always-On display</li><li>Minor improvements</li></ul></li>
+<li class="upd-item" style="--i:1"><h3><time datetime="2026-12-18">2026.12.18</time><span class="v">ver.1.1.0</span>Now in English</h3><ul><li>RideFuel is now available in English, with voice alerts spoken in English when your iPhone is set to English</li><li>Launched in Australia, New Zealand and Thailand</li><li>Minor improvements</li></ul></li>
+<li class="upd-item" style="--i:2"><h3><time datetime="2026-12-11">2026.12.11</time><span class="v">ver.1.0.1</span>Log fill-up amounts from notifications</h3><ul><li>Enter the amount you put in right from the refuel notification. Full-to-full economy is recorded and used for Pro economy learning</li><li>If you tap "Filled up" without an amount, you can add it later from Fill-up History</li><li>Economy learning now gives more weight to fill-ups after longer distances (Pro)</li><li>The compact Dynamic Island view now shows your ride time too (Pro)</li><li>A cleaner top of the main screen. Check your version at the bottom of the menu</li></ul></li>
+<li class="upd-item" style="--i:3"><h3><time datetime="2026-12-09">2026.12.09</time><span class="v">ver.1.0</span>First release</h3><ul><li>RideFuel launched on the App Store in Japan</li></ul></li>
+</ol><p class="upd-cta">Update on the App Store to get the latest version.</p></div></details>
 </section>
 
 <div class="shots" tabindex="0" aria-label="App screens (scroll sideways)">
