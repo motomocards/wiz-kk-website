@@ -230,12 +230,30 @@ footer a{color:var(--sub)}
 .release{background:#fff;border-color:rgba(216,65,127,.35)}
 .card.ph{color:#fff}
 .ph{border-color:rgba(27,22,48,.2)}
+
+/* ===== mobile fixes ===== */
+.hero .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+.dl-size{font-size:.8em;font-weight:700;opacity:.9}
+@media (max-width:600px){
+  .beta-bar .wrap{flex-wrap:nowrap;padding-top:.55rem;padding-bottom:.55rem}
+  .beta-bar .logo img{height:24px}
+  .beta-bar .status{flex-wrap:nowrap;gap:.45rem}
+  .beta-bar .status-text{display:none}
+  .beta-bar .btn.small{min-height:36px;padding:.35em .95em;font-size:.82rem;white-space:nowrap}
+  .beta-box{padding:1.6rem 1.1rem;border-radius:24px}
+  .limit{font-size:clamp(1.25rem,6.2vw,1.6rem)}
+  .perks li{padding:.9rem 1rem;gap:.8rem}
+  .perks .ico{width:36px;height:36px}
+  .release{font-size:1rem;padding:.6rem 1.1rem}
+  .final h2{font-size:clamp(1.6rem,7.4vw,2.2rem)}
+  #press .btn{width:100%;max-width:22rem}
+}
 </style></head>
 <body>
 
 <div class="beta-bar"><div class="wrap">
 <a class="logo" href="#top" aria-label="motomo トップへ"><img src="/motomo/test/motomo-logo.png" alt="motomo" width="142" height="30"></a>
-<div class="status"><span class="pill beta">BETA</span><span>現在ベータテスト中</span><a class="btn primary small" href="https://testflight.apple.com/join/f39PTH1A" target="_blank" rel="noopener">βテストに参加</a></div>
+<div class="status"><span class="pill beta">BETA</span><span class="status-text">現在ベータテスト中</span><a class="btn primary small" href="https://testflight.apple.com/join/f39PTH1A" target="_blank" rel="noopener">βテストに参加</a></div>
 </div></div>
 
 <main id="top">
@@ -246,7 +264,7 @@ footer a{color:var(--sub)}
 <h1 id="hero-title"><span class="nw">愛車をカードに。</span><br><span class="grad-text nw">ライダーとつながろう。</span></h1>
 <p class="lead">愛車の写真をカード「モトカ」にして、タイムラインで見せ合ったり、ほかのライダーと交換したり。チャットやクラブで仲間とつながって、ツーリングにも誘える。バイク好きのためのアプリです。</p>
 <div class="ctas"><a class="btn primary" href="https://testflight.apple.com/join/f39PTH1A" target="_blank" rel="noopener">βテストに参加する</a><a class="btn ghost" href="#join">参加方法を見る</a></div>
-<p class="meta"><span class="pill ios">iOS専用</span>　iPhone・基本無料　／　先着100ユーザー限定、順次拡大</p>
+<p class="meta"><span class="pill ios">iOS専用</span><span class="nw">iPhone・基本無料</span><span class="nw">先着100ユーザー限定、順次拡大</span></p>
 </div>
 <div class="hero-visual"><div class="hero-stack">
 <img class="card l" src="/motomo/test/img/card-rebel250.jpg" alt="" width="900" height="1257">
@@ -328,13 +346,13 @@ footer a{color:var(--sub)}
 <div class="text">
 <span class="pill beta">BETA TEST</span>
 <h2 id="beta-title" style="margin:1rem 0 .6rem;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.3">ベータテスト<br>ユーザー募集中</h2>
-<p class="limit">先着100ユーザー限定！<br>順次ユーザー拡大！</p>
+<p class="limit"><span class="nw">先着100ユーザー限定！</span><br><span class="nw">順次ユーザー拡大！</span></p>
 <ul class="perks">
 <li><span class="ico" style="background:var(--pink)">1</span><div><b>βテスター先行特典</b><span>βテスター限定のカードフレーム「FIRST RIDERS」をプレゼント。</span></div></li>
 <li><span class="ico" style="background:var(--purple)">2</span><div><b>新機能をいち早く体験</b><span>開発中の新しい機能を、正式リリースより先に試せます。</span></div></li>
 <li><span class="ico" style="background:var(--blue)">3</span><div><b>ポイントは本リリース後も使える</b><span>βテスト中に貯めたポイントは、本リリース後もそのまま使えます。</span></div></li>
 </ul>
-<p class="release">本リリースは<em>2027年初旬！</em></p>
+<p class="release"><span class="nw">本リリースは<em>2027年初旬！</em></span></p>
 </div>
 <div class="media"><div class="fr-stack">
 <img class="fr-back" src="/motomo/test/img/fr-back.jpg" alt="FIRST RIDERS カードの裏面" width="720" height="1008" loading="lazy">
@@ -392,7 +410,7 @@ footer a{color:var(--sub)}
 <!-- FINAL CTA -->
 <section class="final alt" aria-labelledby="final-title"><div class="wrap">
 <img src="/motomo/test/motomo-logo.png" alt="" width="240" height="51" style="margin:0 auto 1.6rem;height:auto;width:min(240px,60vw)">
-<h2 id="final-title">さあ、愛車をカードにしよう。</h2>
+<h2 id="final-title"><span class="nw">さあ、</span><span class="nw">愛車をカードにしよう。</span></h2>
 <p>いまならβテスター限定特典つき。先着100ユーザー限定です。</p>
 <a class="btn primary" href="https://testflight.apple.com/join/f39PTH1A" target="_blank" rel="noopener">βテストに参加する</a>
 </div></section>
@@ -402,7 +420,7 @@ footer a{color:var(--sub)}
 <div class="sec-head"><span class="kicker grad-text">FOR MEDIA</span><h2 id="press-title">メディア掲載用の素材</h2></div>
 <p style="max-width:36em;margin:0 auto 1.6rem;color:var(--muted,#b9b3cc)">ロゴ、アプリ画面、カード画像、動画をまとめた素材集です。記事での紹介に自由にお使いください。</p>
 <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center">
-<a class="btn primary" href="/news-release/motomo/motomo-press-kit.zip" download>素材集をダウンロード（ZIP・5.3MB）</a>
+<a class="btn primary" href="/news-release/motomo/motomo-press-kit.zip" download>素材集をダウンロード<small class="dl-size">（ZIP・5.3MB）</small></a>
 <a class="btn ghost" href="/news-release/motomo/">プレスリリースを見る</a>
 </div>
 <p style="margin:1.2rem 0 0;font-size:.85rem;color:var(--muted,#b9b3cc)">取材・お問い合わせ：<a href="mailto:info@wiz-kk.jp" style="color:inherit">info@wiz-kk.jp</a></p>
