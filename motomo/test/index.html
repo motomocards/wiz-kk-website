@@ -61,8 +61,11 @@ img{max-width:100%;display:block}
 .hero-stack .card{position:absolute;width:40%;height:auto;aspect-ratio:63/88;border-radius:5%/3.6%;object-fit:cover;z-index:2;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .phone{overflow:hidden;background:#e6eef6}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
-.hero-stack .card.l{left:0;bottom:8%;transform:rotate(-10deg)}
-.hero-stack .card.r{right:0;bottom:14%;transform:rotate(9deg)}
+.hero-stack .card.l{left:0;bottom:8%;transform:rotate(-10deg);animation:floatL 4.6s ease-in-out infinite}
+.hero-stack .card.r{right:0;bottom:14%;transform:rotate(9deg);animation:floatR 5.2s ease-in-out -1.6s infinite}
+@keyframes floatL{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-14px) rotate(-8.5deg)}}
+@keyframes floatR{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-16px) rotate(7.5deg)}}
+@media (prefers-reduced-motion:reduce){.hero-stack .card.l,.hero-stack .card.r{animation:none}}
 .card.ph{border-style:solid;background:linear-gradient(160deg,rgba(255,111,177,.35),rgba(168,139,250,.3),rgba(63,184,255,.35));border-color:rgba(255,255,255,.35);color:#fff}
 
 /* sections */
@@ -177,9 +180,9 @@ footer a{color:var(--sub)}
 <p class="meta"><span class="pill ios">iOS専用</span>　iPhone・基本無料　／　先着100ユーザー限定、順次拡大</p>
 </div>
 <div class="hero-visual"><div class="hero-stack">
-<img class="card l" src="/motomo/test/img/card-rebel250.jpg" alt="" width="500" height="698">
+<img class="card l" src="/motomo/test/img/card-rebel250.jpg" alt="" width="900" height="1257">
 <div class="phone"><img src="/motomo/test/img/app-home.jpg" alt="motomoのホーム画面" width="600" height="1304"></div>
-<img class="card r" src="/motomo/test/img/card-xl883l.jpg" alt="" width="500" height="698">
+<img class="card r" src="/motomo/test/img/card-xl883l.jpg" alt="" width="900" height="1257">
 </div></div>
 </div></section>
 
