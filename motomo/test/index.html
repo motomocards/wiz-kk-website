@@ -91,7 +91,7 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .feature .media{flex:1 1 20rem;min-width:0;display:flex;justify-content:center}
 .feature .media .ph{width:min(280px,68vw);aspect-ratio:9/16;border-radius:28px}
 .feature .media .shot{width:min(280px,68vw);aspect-ratio:9/19.5;border-radius:38px;border:8px solid #2a2640;overflow:hidden;background:#f3f7fb;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
-.feature .media .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.feature .media .shot img,.feature .media .shot video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .feature.chat{position:relative}
 .feature.chat>.text,.feature.chat>.media{position:relative;z-index:1}
 .stamp{position:absolute;z-index:0;height:auto;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:stampFloat 4.2s ease-in-out infinite,stampPop 8s ease-in-out infinite}
@@ -239,7 +239,7 @@ footer a{color:var(--sub)}
 
 <div class="feature rev">
 <div class="text"><span class="tag">トレード</span><h3>モトカを交換して、<br>コレクションを増やそう。</h3><p>会ったその場ではQRコードで、離れていてもほしいモトカを選んで申し込めます。ツーリング先で出会ったライダーとの記念にも。</p></div>
-<div class="media"><div class="ph">トレード画面<small>ダミー画像</small></div></div>
+<div class="media"><div class="shot"><video class="shot-video" src="/motomo/test/img/app-trade.mp4" poster="/motomo/test/img/app-trade-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="トレード画面。2枚のモトカが入れ替わり、トレードが成立する様子"></video></div></div>
 </div>
 
 <div class="feature">
@@ -330,4 +330,8 @@ footer a{color:var(--sub)}
 
 <footer><div class="wrap"><span>運営：WIZ株式会社（WIZ K.K.）</span><nav aria-label="motomo"><a href="/motomo/support">サポート</a><a href="/motomo/terms">利用規約</a><a href="/motomo/privacy">プライバシーポリシー</a></nav></div></footer>
 <div class="test-flag" aria-hidden="true">TEST PAGE</div>
+<script>
+(function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');function apply(){document.querySelectorAll('.shot-video').forEach(function(v){if(m&&m.matches){v.pause();v.currentTime=v.duration||0;}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}});}
+if(m){if(m.addEventListener)m.addEventListener('change',apply);document.addEventListener('DOMContentLoaded',apply);}})();
+</script>
 </body></html>
