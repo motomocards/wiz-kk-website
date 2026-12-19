@@ -190,6 +190,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
 footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 footer a{color:var(--sub)}
 .test-flag{position:fixed;left:12px;bottom:12px;z-index:30;padding:.35em .8em;border-radius:8px;background:#ffd166;color:#1b1630;font-size:.75rem;font-weight:800}
+
+/* scroll reveal */
+.rv-on [data-rv]{opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:var(--rvd,0s);will-change:opacity,transform}
+.rv-on [data-rv="up"]{transform:translateY(40px)}
+.rv-on [data-rv="down"]{transform:translateY(-30px)}
+.rv-on [data-rv="left"]{transform:translateX(-60px)}
+.rv-on [data-rv="right"]{transform:translateX(60px)}
+.rv-on [data-rv="zoom"]{transform:scale(.86)}
+.rv-on [data-rv="pop"]{transform:scale(.6);transition-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.rv-on [data-rv="flip"]{transform:perspective(800px) rotateX(55deg);transform-origin:50% 0}
+.rv-on [data-rv="tilt"]{transform:perspective(900px) rotateY(-25deg) translateX(-30px)}
+.rv-on [data-rv="blur"]{filter:blur(12px);transform:scale(1.04)}
+.rv-on [data-rv].rv-in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 </style></head>
 <body>
 
@@ -359,6 +373,29 @@ footer a{color:var(--sub)}
 </main>
 
 <footer><div class="wrap"><span>運営：WIZ株式会社（WIZ K.K.）</span><nav aria-label="motomo"><a href="/motomo/support">サポート</a><a href="/motomo/terms">利用規約</a><a href="/motomo/privacy">プライバシーポリシー</a></nav></div></footer>
+<script>
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver' in window))return;
+var root=document.documentElement;root.classList.add('rv-on');
+function mark(sel,type,step,base){document.querySelectorAll(sel).forEach(function(el,i){if(el.hasAttribute('data-rv'))return;el.setAttribute('data-rv',type);el.style.setProperty('--rvd',((base||0)+(step?i*step:0))+'s');});}
+function group(sel,childSel,type,step){document.querySelectorAll(sel).forEach(function(g){g.querySelectorAll(childSel).forEach(function(el,i){el.setAttribute('data-rv',type);el.style.setProperty('--rvd',(i*step)+'s');});});}
+mark('.hero-copy','up',0,.05);mark('.hero-visual','zoom',0,.25);
+mark('.sec-head','blur');
+group('.points','.point','up',.12);
+document.querySelectorAll('#features .feature:not(.club)').forEach(function(f){var rev=f.classList.contains('rev');var t=f.querySelector(':scope>.text'),m=f.querySelector(':scope>.media');if(t){t.setAttribute('data-rv',rev?'right':'left');}if(m){m.setAttribute('data-rv','tilt');m.style.setProperty('--rvd','.15s');}});
+mark('.feature.club>.text','up');group('.trio','figure','up',.15);
+group('.mini','.item','flip',.1);
+mark('.beta-box','zoom');group('.perks','li','left',.12);mark('.release','pop',0,.4);mark('.fr-stack','tilt',0,.2);
+group('.steps','.step','pop',.12);mark('.join-cta','up',0,.3);
+group('.plus','.plan','flip',.15);mark('.fine','up');
+group('.faq','details','up',.08);
+group('.safety','li','right',.08);
+mark('.final img','pop');mark('.final h2','blur',0,.1);mark('.final p','up',0,.2);mark('.final .btn','pop',0,.35);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-rv]').forEach(function(el){io.observe(el);});
+})();
+</script>
 <script>
 (function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');function apply(){document.querySelectorAll('.shot-video').forEach(function(v){if(m&&m.matches){v.pause();v.currentTime=v.duration||0;}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}});}
 if(m){if(m.addEventListener)m.addEventListener('change',apply);document.addEventListener('DOMContentLoaded',apply);}})();
