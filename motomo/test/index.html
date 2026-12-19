@@ -253,6 +253,19 @@ footer a{color:var(--sub)}
 html{overflow-x:hidden}
 body{overflow-x:clip;position:relative}
 main{overflow-x:clip}
+
+/* ===== mobile hero layout ===== */
+@media (max-width:600px){
+  .hero{padding-top:2.2rem}
+  .hero .wrap{gap:2.2rem}
+  .eyebrow{margin-bottom:.7rem}
+  .hero .lead{margin-top:1.1rem;font-size:1rem;line-height:1.85}
+  .hero .ctas{flex-direction:column;gap:.7rem;margin-top:1.6rem}
+  .hero .ctas .btn{width:100%;min-height:54px}
+  .hero .meta{justify-content:center;gap:.45rem;margin-top:1.1rem;font-size:.8rem}
+  .hero .meta .pill.ios{padding:.25em .8em}
+  .hero .meta .nw{padding:.25em .8em;border-radius:999px;background:rgba(139,108,240,.08);color:var(--sub);font-weight:700}
+}
 </style></head>
 <body>
 
