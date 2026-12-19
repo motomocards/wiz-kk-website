@@ -248,6 +248,11 @@ footer a{color:var(--sub)}
   .final h2{font-size:clamp(1.6rem,7.4vw,2.2rem)}
   #press .btn{width:100%;max-width:22rem}
 }
+
+/* stop sideways wobble on phones (reveal offsets / decorations wider than the screen) */
+html{overflow-x:hidden}
+body{overflow-x:clip;position:relative}
+main{overflow-x:clip}
 </style></head>
 <body>
 
