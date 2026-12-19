@@ -109,7 +109,9 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .trio figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
 .trio .shot{width:min(260px,100%);aspect-ratio:9/19.5;border-radius:34px;border:7px solid #2a2640;overflow:hidden;background:#f3f7fb;box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
 .trio .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.trio figcaption{font-weight:800;color:var(--sub);font-size:.95rem}
+.trio figcaption{max-width:17rem;text-align:center}
+.trio figcaption b{display:block;font-size:1.02rem;color:#fff}
+.trio figcaption span{display:block;margin-top:.35rem;color:var(--sub);font-size:.88rem;line-height:1.7}
 @media (max-width:700px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:6px 20px 14px;margin:0 -20px;max-width:none;width:calc(100% + 40px);-webkit-overflow-scrolling:touch}.trio figure{flex:0 0 64vw;scroll-snap-align:center}.trio .shot{width:100%}}
 .feature .tag{display:inline-block;padding:.25em .9em;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.8rem;font-weight:800;color:var(--sub)}
 .feature h3{margin:.8rem 0 .8rem;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.35}
@@ -120,7 +122,7 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .feature li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;height:.55em;border-radius:50%;background:var(--grad)}
 
 /* mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-top:clamp(4rem,8vw,6rem)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
 .mini .item{padding:1.5rem;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .mini .item svg{width:34px;height:34px;stroke:var(--purple)}
 .mini .item h4{margin:.6rem 0 .3rem;font-size:1.1rem}
@@ -254,12 +256,17 @@ footer a{color:var(--sub)}
 <div class="feature club">
 <div class="text"><span class="tag">クラブ</span><h3>同じ車種、同じ地域。<br>仲間が集まるクラブ。</h3><p>クラブを作ったり、気になるクラブに参加したり。メンバー専用のチャットや、タイムラインのクラブタブで、仲間とのやりとりを楽しめます。クラブだけのステッカーも作れます。</p></div>
 <div class="trio">
-<figure><div class="shot"><img src="/motomo/test/img/app-club-info.jpg" alt="クラブのページ。紹介文やチャットへのボタン、ステッカーやイベントの欄がある" width="840" height="1826" loading="lazy"></div><figcaption>クラブのページ</figcaption></figure>
-<figure><div class="shot"><img src="/motomo/test/img/app-club-chat.jpg" alt="クラブのチャット。メンバー同士でツーリングの相談をしている" width="840" height="1826" loading="lazy"></div><figcaption>クラブのチャット</figcaption></figure>
-<figure><div class="shot"><img src="/motomo/test/img/app-club-timeline.jpg" alt="タイムラインのクラブタブ。クラブメンバーの投稿だけが並ぶ" width="840" height="1826" loading="lazy"></div><figcaption>クラブのタイムライン</figcaption></figure>
+<figure><div class="shot"><img src="/motomo/test/img/app-club-info.jpg" alt="クラブのページ。紹介文やチャットへのボタン、ステッカーやイベントの欄がある" width="840" height="1826" loading="lazy"></div><figcaption><b>クラブのページ</b><span>紹介文や参加条件、メンバー数がひと目でわかります。お知らせの固定やクラブのイベントもここから。</span></figcaption></figure>
+<figure><div class="shot"><img src="/motomo/test/img/app-club-chat.jpg" alt="クラブのチャット。メンバー同士でツーリングの相談をしている" width="840" height="1826" loading="lazy"></div><figcaption><b>クラブのチャット</b><span>メンバー全員でやりとりできるグループチャット。ツーリングの相談も、スタンプで気軽に。</span></figcaption></figure>
+<figure><div class="shot"><img src="/motomo/test/img/app-club-timeline.jpg" alt="タイムラインのクラブタブ。クラブメンバーの投稿だけが並ぶ" width="840" height="1826" loading="lazy"></div><figcaption><b>クラブのタイムライン</b><span>タイムラインにクラブのタブを追加すると、メンバーの投稿だけをまとめて見られます。</span></figcaption></figure>
 </div>
 </div>
 
+</div></section>
+
+<!-- MORE -->
+<section class="alt more" aria-labelledby="more-title"><div class="wrap">
+<div class="sec-head"><span class="kicker grad-text">MORE</span><h2 id="more-title">ほかにも、こんな機能</h2></div>
 <div class="mini">
 <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg><h4>ステッカー</h4><p>好きな写真から、丸や角丸に切り抜いたオリジナルステッカーを作成。仲間に贈ったり交換したり。</p></div>
 <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><h4>ツーリングのお誘い</h4><p>集合場所と日時を決めて、モ友をツーリングに招待。参加する人がひと目でわかります。</p></div>
@@ -269,7 +276,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- BETA -->
-<section id="beta" class="alt" aria-labelledby="beta-title"><div class="wrap">
+<section id="beta" aria-labelledby="beta-title"><div class="wrap">
 <div class="beta-box">
 <div class="beta-grid">
 <div class="text">
@@ -289,7 +296,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- JOIN -->
-<section id="join" aria-labelledby="join-title"><div class="wrap">
+<section id="join" class="alt" aria-labelledby="join-title"><div class="wrap">
 <div class="sec-head"><span class="kicker grad-text">HOW TO JOIN</span><h2 id="join-title">βテストへの参加方法</h2><p>iPhone専用のテスト配信アプリ「TestFlight」を使って参加します。</p></div>
 <div class="steps">
 <div class="step"><div class="n" style="background:var(--pink)">1</div><h3>TestFlight を入れる</h3><p>App Store で「TestFlight」をインストールします。</p></div>
@@ -300,7 +307,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- PLUS -->
-<section class="alt" aria-labelledby="plus-title"><div class="wrap">
+<section aria-labelledby="plus-title"><div class="wrap">
 <div class="sec-head"><span class="kicker grad-text">PRICE</span><h2 id="plus-title">基本無料で楽しめます</h2><p>もっと楽しみたい人には「motomo プラス」も。</p></div>
 <div class="plus">
 <div class="plan"><h3>基本機能</h3><p class="price">無料</p><p>モトカ作成、タイムライン、トレード、チャット、クラブなどの基本の機能は無料で使えます。</p></div>
@@ -310,7 +317,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- FAQ -->
-<section aria-labelledby="faq-title"><div class="wrap">
+<section class="alt" aria-labelledby="faq-title"><div class="wrap">
 <div class="sec-head"><span class="kicker grad-text">FAQ</span><h2 id="faq-title">よくある質問</h2></div>
 <div class="faq">
 <details><summary>料金はかかりますか？</summary><p>基本の機能は無料で使えます。より楽しむための「motomo プラス」（月額・年額）や、登録枠の追加などのアプリ内課金があります。</p></details>
@@ -322,7 +329,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- SAFETY -->
-<section class="alt" aria-labelledby="safe-title"><div class="wrap">
+<section aria-labelledby="safe-title"><div class="wrap">
 <div class="sec-head"><span class="kicker grad-text">SAFETY</span><h2 id="safe-title">安心して使えるように</h2></div>
 <ul class="safety">
 <li>投稿する画像やステッカーは、公開の前にAIで内容を確認しています。</li>
@@ -333,7 +340,7 @@ footer a{color:var(--sub)}
 </div></section>
 
 <!-- FINAL CTA -->
-<section class="final" aria-labelledby="final-title"><div class="wrap">
+<section class="final alt" aria-labelledby="final-title"><div class="wrap">
 <img src="/motomo/test/motomo-logo.png" alt="" width="240" height="51" style="margin:0 auto 1.6rem;height:auto;width:min(240px,60vw)">
 <h2 id="final-title">さあ、愛車をカードにしよう。</h2>
 <p>いまならβテスター限定特典つき。先着100ユーザー限定です。</p>
