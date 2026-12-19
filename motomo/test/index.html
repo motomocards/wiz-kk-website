@@ -411,4 +411,5 @@ document.querySelectorAll('[data-rv]').forEach(function(el){io.observe(el);});
 (function(){var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');function apply(){document.querySelectorAll('.shot-video').forEach(function(v){if(m&&m.matches){v.pause();v.currentTime=v.duration||0;}else{var p=v.play();if(p&&p.catch)p.catch(function(){});}});}
 if(m){if(m.addEventListener)m.addEventListener('change',apply);document.addEventListener('DOMContentLoaded',apply);}})();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5210d366df8a4b69bd886396a8d1e0b8"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
