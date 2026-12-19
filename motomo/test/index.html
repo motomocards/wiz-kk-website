@@ -102,6 +102,15 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 @keyframes stampPop{0%,10%,100%{scale:1}5%{scale:1.18}}
 @media (max-width:700px){.feature.chat .stamp:nth-of-type(1){left:auto!important;right:24%!important;top:-5%!important}.feature.chat .stamp:nth-of-type(2){left:31%!important;top:-2%!important}}
 @media (prefers-reduced-motion:reduce){.stamp{animation:none;rotate:var(--r)}}
+.feature.club{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:clamp(1.8rem,4vw,3rem);min-width:0}
+.trio{min-width:0;max-width:100%}
+.feature.club .text{flex:none;width:100%;text-align:center;max-width:40rem;margin:0 auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,44px);justify-items:center}
+.trio figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.trio .shot{width:min(260px,100%);aspect-ratio:9/19.5;border-radius:34px;border:7px solid #2a2640;overflow:hidden;background:#f3f7fb;box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
+.trio .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.trio figcaption{font-weight:800;color:var(--sub);font-size:.95rem}
+@media (max-width:700px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:6px 20px 14px;margin:0 -20px;max-width:none;width:calc(100% + 40px);-webkit-overflow-scrolling:touch}.trio figure{flex:0 0 64vw;scroll-snap-align:center}.trio .shot{width:100%}}
 .feature .tag{display:inline-block;padding:.25em .9em;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.8rem;font-weight:800;color:var(--sub)}
 .feature h3{margin:.8rem 0 .8rem;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.35}
 .feature p{margin:0;color:var(--sub)}
@@ -242,9 +251,13 @@ footer a{color:var(--sub)}
 <div class="media"><div class="shot"><video class="shot-video" src="/motomo/test/img/app-trade.mp4" poster="/motomo/test/img/app-trade-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="トレード画面。2枚のモトカが入れ替わり、トレードが成立する様子"></video></div></div>
 </div>
 
-<div class="feature">
-<div class="text"><span class="tag">クラブ</span><h3>同じ車種、同じ地域。<br>仲間が集まるクラブ。</h3><p>クラブを作ったり、気になるクラブに参加したり。クラブ専用のタイムラインで、メンバー同士の投稿を楽しめます。クラブだけのステッカーも。</p></div>
-<div class="media"><div class="ph">クラブ画面<small>ダミー画像</small></div></div>
+<div class="feature club">
+<div class="text"><span class="tag">クラブ</span><h3>同じ車種、同じ地域。<br>仲間が集まるクラブ。</h3><p>クラブを作ったり、気になるクラブに参加したり。メンバー専用のチャットや、タイムラインのクラブタブで、仲間とのやりとりを楽しめます。クラブだけのステッカーも作れます。</p></div>
+<div class="trio">
+<figure><div class="shot"><img src="/motomo/test/img/app-club-info.jpg" alt="クラブのページ。紹介文やチャットへのボタン、ステッカーやイベントの欄がある" width="840" height="1826" loading="lazy"></div><figcaption>クラブのページ</figcaption></figure>
+<figure><div class="shot"><img src="/motomo/test/img/app-club-chat.jpg" alt="クラブのチャット。メンバー同士でツーリングの相談をしている" width="840" height="1826" loading="lazy"></div><figcaption>クラブのチャット</figcaption></figure>
+<figure><div class="shot"><img src="/motomo/test/img/app-club-timeline.jpg" alt="タイムラインのクラブタブ。クラブメンバーの投稿だけが並ぶ" width="840" height="1826" loading="lazy"></div><figcaption>クラブのタイムライン</figcaption></figure>
+</div>
 </div>
 
 <div class="mini">
