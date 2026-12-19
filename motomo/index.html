@@ -38,6 +38,20 @@ h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 3.5rem 0 1.2rem; color: #1f
 ul { padding-left: 1.3rem; }
 li + li { margin-top: .4rem; }
 .feature ul { margin: .4rem 0 0; color: #5a6164; font-size: .95rem; }
+.beta-banner{display:flex;align-items:center;gap:clamp(1rem,4vw,2.4rem);margin:2.2rem 0 0;padding:clamp(1.2rem,3.5vw,2rem) clamp(1.2rem,4vw,2.4rem);border-radius:24px;background:linear-gradient(120deg,#1b1830,#2a1f45 55%,#17304a);color:#fff;text-decoration:none;box-shadow:0 14px 40px rgba(27,24,48,.25);overflow:hidden;position:relative}
+.beta-banner:hover{box-shadow:0 18px 48px rgba(27,24,48,.35)}
+.beta-banner:focus-visible{outline:3px solid #408fba;outline-offset:4px}
+.beta-banner .bb-text{flex:1 1 auto;min-width:0}
+.beta-banner .bb-pill{display:inline-block;padding:.25em .9em;border-radius:999px;background:linear-gradient(90deg,#c2387c,#6a48d8,#1f6fb8);font-size:.78rem;font-weight:800;letter-spacing:.12em}
+.beta-banner .bb-title{display:block;margin:.6rem 0 .3rem;font-size:clamp(1.3rem,3.4vw,1.75rem);font-weight:800;line-height:1.35}
+.beta-banner .bb-sub{display:block;color:#ffd166;font-weight:800;font-size:clamp(.95rem,2.4vw,1.05rem)}
+.beta-banner .bb-note{display:block;margin-top:.3rem;color:#cfc9e4;font-size:.88rem}
+.beta-banner .bb-go{display:inline-block;margin-top:1rem;padding:.6em 1.3em;border-radius:999px;background:#fff;color:#1b1630;font-weight:800;font-size:.95rem}
+.beta-banner .bb-art{position:relative;flex:0 0 clamp(120px,26vw,210px);aspect-ratio:1/1.05}
+.beta-banner .bb-art img{position:absolute;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.beta-banner .bb-card{left:4%;top:0;width:66%;border-radius:5%/3.6%;rotate:-7deg}
+.beta-banner .bb-sticker{right:-4%;bottom:0;width:62%;rotate:-8deg}
+@media (max-width:520px){.beta-banner{flex-direction:column-reverse;text-align:center}.beta-banner .bb-art{flex-basis:auto;width:160px}}
 </style></head>
 <body><div class="wrap">
 <header><a href="/">WIZ K.K.</a><nav aria-label="motomo"><a href="/motomo/support">サポート</a>
@@ -51,6 +65,11 @@ li + li { margin-top: .4rem; }
 <p class="lead">愛車の写真と車種をカード「モトカ」にして、タイムラインで見せ合ったり、ほかのライダーと交換したり。バイク好き同士でチャットして、ツーリングにも誘える。バイク乗りのためのアプリです。</p>
 <p><span class="badge">App Storeで近日公開(iPhone・基本無料)</span></p>
 </section>
+
+<a class="beta-banner" href="/motomo/test/">
+<span class="bb-text"><span class="bb-pill">BETA TEST</span><span class="bb-title">ベータテストユーザー募集中</span><span class="bb-sub">先着100ユーザー限定！βテスター限定フレームをプレゼント</span><span class="bb-note">iPhone専用・本リリースは2027年初旬</span><span class="bb-go">βテストの詳細を見る →</span></span>
+<span class="bb-art" aria-hidden="true"><img class="bb-card" src="/motomo/test/img/fr-front.jpg" alt="" width="720" height="1006"><img class="bb-sticker" src="/motomo/test/img/fr-sticker.png" alt="" width="700" height="530"></span>
+</a>
 
 <h2>できること</h2>
 <div class="features">
