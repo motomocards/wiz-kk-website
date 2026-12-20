@@ -76,20 +76,71 @@ body { width: 100%; overflow-wrap: anywhere; }
   position: absolute;
   top: calc(100% + 10px);
   right: var(--header-side);
-  width: min(310px, calc(100vw - 36px));
+  width: min(400px, calc(100vw - 36px));
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 22px 30px;
+  padding: 8px 30px 14px;
   background: rgba(250, 250, 250, .98);
   box-shadow: 0 12px 44px rgba(0, 0, 0, .07);
-  font-size: 1rem;
+  font-size: .95rem;
   font-weight: 500;
   letter-spacing: .04em;
 }
 .js .site-nav[hidden] { display: none; }
-.site-nav a { padding: 15px 0; }
+.site-nav a { display: block; padding: 9px 0; }
 .site-nav a:hover { opacity: .6; }
+.site-nav .nav-group { padding: 14px 0 10px; border-bottom: 1px solid #e3e5e4; }
+.site-nav .nav-group:last-child { border-bottom: 0; }
+.site-nav .nav-label {
+  margin: 0 0 4px;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: #8a8d8c;
+}
+.site-nav .nav-apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+.site-nav .nav-apps .nav-label,
+.site-nav .nav-sub { grid-column: 1 / -1; }
+.site-nav .nav-sub {
+  margin: 8px 0 0;
+  font-size: .72rem;
+  font-weight: 500;
+  color: #6b6e6d;
+}
+.site-nav .nav-app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+.site-nav .nav-app img {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
+  object-fit: cover;
+}
+.site-nav .nav-contact { padding-top: 10px; }
+@media (max-width: 650px) {
+  .js .site-nav { padding-inline: 22px; }
+  .site-nav .nav-apps { column-gap: 10px; }
+  .site-nav .nav-app { gap: 8px; font-size: .86rem; letter-spacing: 0; }
+}
+@media (max-width: 360px) {
+  .site-nav .nav-apps { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .js .site-nav:not([hidden]) { animation: menu-appear .3s ease both; }
   @keyframes menu-appear {
