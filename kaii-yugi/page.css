@@ -209,3 +209,31 @@ footer small{color:var(--muted)}
  .ctas,.device{margin-top:8px}
  h1{max-width:310px}
 }
+/* スクロール演出 */
+.fx:not(.fx-letters):not(.go),.fx-letters:not(.go) span{opacity:0}
+.fx.go,.fx-letters.go span{animation:var(--fx) var(--time,.6s) var(--wait,0s) both}
+.fx-letters.go{animation:none}
+.fx-letters.go span{--fx:fx-letter;--time:.3s}
+.fx-type{--fx:fx-type;--time:.5s}
+.fx-lines{--fx:fx-lines;--time:.7s}
+.fx-voice{--fx:fx-voice;--time:1.5s;--wait:.35s!important}
+.fx-card{--fx:fx-card;--time:.95s}
+.fx-lamp{--fx:fx-lamp;--time:.8s}
+.fx-menu{--fx:fx-menu;--time:.36s}
+.fx-scan{--fx:fx-scan;--time:.9s}
+.shots{position:relative}
+.shots.fx-scan.go:after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ice);box-shadow:0 0 18px 3px #88dedb88;animation:fx-line .9s steps(14) both}
+@keyframes fx-letter{0%{opacity:0;color:var(--red)}1%,60%{opacity:1;color:var(--red)}61%,100%{opacity:1}}
+@keyframes fx-type{0%{opacity:1;clip-path:inset(0 100% 0 0);animation-timing-function:steps(12)}100%{opacity:1;clip-path:inset(0)}}
+@keyframes fx-lines{0%{opacity:1;clip-path:inset(0 0 100% 0);animation-timing-function:steps(8)}100%{opacity:1;clip-path:inset(0)}}
+@keyframes fx-menu{0%{opacity:0;transform:translateX(-24px);animation-timing-function:steps(4)}100%{opacity:1;transform:none}}
+@keyframes fx-lamp{0%{opacity:0;animation-timing-function:steps(1)}15%{opacity:.75;animation-timing-function:steps(1)}30%{opacity:.2;animation-timing-function:steps(3)}100%{opacity:1}}
+@keyframes fx-card{0%{opacity:1;filter:brightness(0);clip-path:inset(100% 0 0 0);animation-timing-function:steps(9)}55%{opacity:1;filter:brightness(0);clip-path:inset(0);animation-timing-function:steps(1)}72%{filter:brightness(1.5);animation-timing-function:steps(4)}100%{opacity:1;filter:brightness(1);clip-path:inset(0)}}
+@keyframes fx-scan{0%{opacity:1;clip-path:inset(0 0 100% 0);animation-timing-function:steps(14)}100%{opacity:1;clip-path:inset(0)}}
+@keyframes fx-line{0%{top:0}99%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes fx-voice{0%{opacity:0;transform:none;animation-timing-function:steps(1)}20%{opacity:.35;transform:translateX(-7px);text-shadow:9px 0 #88dedb99;animation-timing-function:steps(1)}36%{opacity:.6;transform:translateX(5px);text-shadow:-7px 0 #88dedb77;animation-timing-function:steps(1)}50%{opacity:1;transform:none;text-shadow:0 0 44px #ff5148;animation-timing-function:steps(6)}100%{opacity:1;transform:none;text-shadow:0 0 28px #e12a3288}}
+.trail{position:absolute;left:0;right:0;bottom:-1px;height:3px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;pointer-events:none}
+.trail i{background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .32s steps(8)}
+.trail i.on{transform:none}
+.trail i:last-child{background:var(--red)}
+@media print{.fx,.fx span{opacity:1!important;animation:none!important}}
