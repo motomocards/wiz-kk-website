@@ -153,6 +153,20 @@ body[data-release="available"] .store .badge { display: inline-block; }
 .mystery:has(.ufo.is-missing) { grid-template-columns: 1fr; }
 
 /* 九州編 */
+/* Game Center */
+.section .lead-text { margin: 0 0 1.6rem; }
+.gc-grid { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .gc-grid { grid-template-columns: 1fr 1fr; } }
+.gc-card { padding: 20px 20px 18px; }
+.gc-card h3 { margin: 0 0 .5rem; font: 400 1.15rem/1.5 var(--pixel); }
+.gc-card p { margin: 0; }
+.gc-card ul.gc-boards { margin: 12px 0 0; padding: 0; list-style: none; }
+.gc-card ul.gc-boards li { display: flex; justify-content: space-between; gap: 1em; padding: 7px 0; border-top: 2px dashed rgba(42,39,51,.18); font-weight: 700; font-size: .95rem; }
+.gc-card ul.gc-boards li small { font-weight: 400; color: var(--ink-soft); font-size: .8125rem; }
+.gc-badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.gc-badges img, .gc-badges .gc-secret { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px var(--ink); }
+.gc-badges .gc-secret { display: grid; place-items: center; background: #3a3646; color: #f3efe4; font: 400 1.6rem/1 var(--pixel); }
+.gc-note { margin: 14px 0 0; font-size: .8125rem; color: var(--ink-soft); }
 .kyushu { background: var(--paper-deep); padding: clamp(56px, 11vw, 96px) 0; }
 .kyushu-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: 1.4rem; }
 .kyushu-head h2 { margin: 0; font: 400 clamp(1.2rem, 5.2vw, 2rem)/1.5 var(--pixel); letter-spacing: .03em; white-space: nowrap; }
@@ -394,6 +408,32 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 </div>
 </section>
 
+<section class="section" aria-labelledby="gc-title">
+<div class="wrap">
+<p class="eyebrow">Game Center対応</p>
+<h2 id="gc-title">走った記録を、ランキングと実績に</h2>
+<p class="lead-text">走った距離も、もらった原稿料も、出会った人の数も。旅の記録がGame Centerのランキングと実績に残ります。友達やほかのライダーと、走りっぷりを比べてみましょう。</p>
+<ul class="gc-grid">
+<li class="gc-card pixel-frame">
+<h3>ランキング</h3>
+<p>4種類のランキングで、ほかのプレイヤーと競えます。</p>
+<ul class="gc-boards">
+<li>総走行距離<small>km</small></li>
+<li>原稿料の合計<small>円</small></li>
+<li>出会ったライダー<small>人</small></li>
+<li>今週の走行距離<small>毎週月曜リセット</small></li>
+</ul>
+</li>
+<li class="gc-card pixel-frame">
+<h3>実績</h3>
+<p>はじめての旅から、千キロの旅人まで、全24種類。旅の途中の不思議な出来事には、隠し実績も……？</p>
+<ul class="gc-badges" aria-label="実績のアイコン（一部）"><li><img src="/bike-life/images/gc/first_trip.webp" alt="実績「はじめての旅」のアイコン" width="160" height="160" loading="lazy"></li><li><img src="/bike-life/images/gc/route_awaji.webp" alt="実績「島をひとまわり」のアイコン" width="160" height="160" loading="lazy"></li><li><img src="/bike-life/images/gc/kansai_all.webp" alt="実績「関西を走り尽くす」のアイコン" width="160" height="160" loading="lazy"></li><li><img src="/bike-life/images/gc/rain_finish.webp" alt="実績「雨にも負けず」のアイコン" width="160" height="160" loading="lazy"></li><li><img src="/bike-life/images/gc/night_ride.webp" alt="実績「夜道の旅人」のアイコン" width="160" height="160" loading="lazy"></li><li><img src="/bike-life/images/gc/distance_1000.webp" alt="実績「千キロの旅人」のアイコン" width="160" height="160" loading="lazy"></li><li><span class="gc-secret" role="img" aria-label="隠し実績">？</span></li><li><span class="gc-secret" role="img" aria-label="隠し実績">？</span></li></ul>
+</li>
+</ul>
+<p class="gc-note">ランキングと実績は、アプリのメニューから見られます。Game Centerにサインインしていると使えます。これまでの旅の記録も反映されます。</p>
+</div>
+</section>
+
 <section class="kyushu" aria-labelledby="kyushu-title">
 <div class="wrap">
 <div class="kyushu-head"><h2 id="kyushu-title">追加パック九州編</h2><span class="tag">別途購入・買い切り</span></div>
@@ -427,7 +467,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <dt>お問い合わせ</dt><dd><a href="mailto:info@wiz-kk.jp">info@wiz-kk.jp</a></dd>
 </dl>
 <nav aria-label="BIKE LIFE"><a href="/bike-life/support">サポート</a><a href="/bike-life/terms">利用規約</a><a href="/bike-life/privacy">プライバシーポリシー</a></nav>
-<small>iPhone、App Storeは、Apple Inc.の商標です。</small>
+<small>iPhone、App Store、Game Centerは、Apple Inc.の商標です。</small>
 </div>
 </footer>
 <script>
