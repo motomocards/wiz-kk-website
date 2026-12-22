@@ -220,3 +220,11 @@ html:lang(th) :is(h1,h2,h3){letter-spacing:0;line-height:1.5}
 .day b{display:block;margin-top:14px;color:var(--gold);font-size:15px}
 .gallery small{margin-top:4px}
 @media(max-width:870px){header nav{flex-wrap:wrap;justify-content:center}.lang div{right:50%;transform:translateX(50%)}}
+
+/* App Storeへのボタン */
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 18px}
+.actions .action{margin:0}
+.action.ghost{background:none;box-shadow:inset 0 0 0 2px #ffcf3f;color:#ffcf3f}
+.action.ghost:hover{color:#ffcf3f;background:rgba(255,207,63,.1)}
+@media(max-width:870px){.lead .actions{justify-content:center}}
+.cta .actions{justify-content:center}
