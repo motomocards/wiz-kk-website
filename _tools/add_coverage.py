@@ -4,7 +4,7 @@
 Usage: python3 _tools/add_coverage.py new.json
 new.json: [{"date": "2026-12-19", "media": "AppBank", "title": "...",
             "url": "https://...", "app": "ridefuel"}, ...]
-app is one of: ridefuel, bike-life, sakiyomi-navi, intercom-navi, motomo
+app is one of: ridefuel, bike-life, sakiyomi-navi, intercom-navi, motomo, garage-drop
 
 - URLs already on a page are skipped (http/https, trailing slash, query
   tracking params and #fragment are ignored when comparing).
@@ -21,6 +21,7 @@ APPS = {
     "sakiyomi-navi": "先読みナビ",
     "intercom-navi": "インカム接続ナビ",
     "motomo": "motomo",
+    "garage-drop": "Garage Drop",
 }
 
 
