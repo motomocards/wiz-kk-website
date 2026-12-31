@@ -62,6 +62,8 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
   ['.split>div>p:not(.num)','lines'],
   ['.locations button','menu',.09],
   ['.shots','scan'],
+  ['.nights figure','scan',.15],
+  ['#app .start,#app .price','lamp',.25],
   ['.rules>div','menu',.16],
   ['details','menu',.07],
   ['.end img','scan'],

@@ -103,6 +103,19 @@ details a{color:var(--ice);text-decoration:underline;text-underline-offset:4px}
 footer{background:#02070b;border-top:1px solid var(--line);padding:40px 0;font-size:15px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer small{color:var(--muted)}
+.release{color:var(--ice);font-size:16px;margin-top:20px}
+.start.web{background:#071923e6;box-shadow:inset 0 0 0 2px #88dedb99;text-shadow:none}
+.hero .ctas{flex-wrap:wrap;gap:14px 16px}
+.hero .ctas .start{font-size:19px;padding-inline:26px}
+.nights{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin:50px auto 0;max-width:1020px}
+.nights img{width:100%;border:1px solid var(--line)}
+.nights figcaption{line-height:1.8;text-wrap:pretty}
+.nights span{display:block;font-size:13px;letter-spacing:.2em;color:var(--red)}
+.nights b{display:block;font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--white);margin-bottom:4px}
+#app .start{max-width:300px;margin:auto}
+#app .price{font-size:14px;margin-top:22px}
+.end .ctas{justify-content:center;flex-wrap:wrap;gap:16px}
+.end .ctas .start{margin:0}
 @media(max-width:1000px){
  .bar{gap:20px}
  .wrap{width:90%}
@@ -173,6 +186,20 @@ footer small{color:var(--muted)}
  footer .wrap{flex-direction:column}
  footer nav{flex-wrap:wrap;justify-content:center;font-size:13px}
 }
+@media(max-width:680px){
+ .release{font-size:14px;margin-top:12px}
+ .hero .ctas{gap:12px}
+ .hero .ctas .start{font-size:17px;padding:0 14px;flex:0 0 230px}
+ .hero .ctas #listen{flex:0 0 100%;justify-content:center;min-height:44px}
+ .end .ctas .start{width:230px;padding:0 14px}
+ .meta{white-space:nowrap}
+ .meta i{margin:0 10px}
+ .nights{grid-template-columns:1fr;gap:34px;margin-top:34px}
+ .nights img{aspect-ratio:4/3;object-fit:cover;object-position:50% 60%}
+ .nights figcaption{text-align:center;margin-top:12px}
+ #app .price{font-size:13px;letter-spacing:0;text-align:left}
+ #app .price br{display:none}
+}
 @media(max-width:390px){
  .people button{font-size:12px}
  .ctas{gap:12px}
@@ -190,6 +217,8 @@ footer small{color:var(--muted)}
 }
 .roman,#listen,.people button{white-space:nowrap}
 @media(max-width:355px){
+ #app h2{font-size:25px;letter-spacing:.04em}
+ .hero .meta{font-size:12px;letter-spacing:0}
  .bar .brand{gap:6px;letter-spacing:.05em}
  .bar .brand img{width:26px}
  .bar .small{font-size:13px;padding-inline:8px;gap:5px}
