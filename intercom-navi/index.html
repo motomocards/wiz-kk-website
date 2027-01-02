@@ -163,6 +163,37 @@ footer a{color:var(--sub);text-decoration:none}footer a:hover{color:var(--a)}
 .js .eyebrow[data-r].in{letter-spacing:.32em}.js .en[data-r].in{letter-spacing:.42em}
 @media (max-width:860px){.js [data-r="line"]{transform-origin:center}.js [data-r="float"]{transform:translate3d(0,50px,0) scale(.94)}}
 @media (prefers-reduced-motion:reduce){.js [data-r]{transform:none!important;filter:none!important;clip-path:none!important;transition:opacity .4s ease!important}}
+
+/* update history (アップデートのお知らせ) */
+.updates{max-width:34rem;margin:22px 0 0;text-align:left;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;overflow:hidden;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.updates[open]{border-color:rgba(255,255,255,.3)}
+.updates summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:.15rem .9rem;align-items:center;padding:.9rem 1.1rem}
+.updates summary::-webkit-details-marker{display:none}
+.updates summary:hover{background:rgba(255,255,255,.05)}
+.updates summary:focus-visible{outline:2px solid #9fb6ff;outline-offset:-2px;border-radius:20px}
+.upd-ver{grid-row:span 2;display:grid;place-items:center;min-width:3.6rem;height:3.6rem;padding:0 .5rem;border-radius:14px;background:var(--grad);color:#fff;font:800 .95rem/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.01em;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.upd-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:#9fb6ff;line-height:1.4}
+.upd-label time{color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.02em;margin-left:.6em}
+.upd-head{grid-column:2;font-weight:700;font-size:.98rem;line-height:1.5}
+.upd-arrow{grid-row:1/span 2;grid-column:3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:.7rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.updates[open] .upd-arrow{transform:rotate(180deg)}
+.upd-body{padding:.2rem 1.1rem 1.1rem;border-top:1px solid rgba(255,255,255,.14)}
+.upd-list{list-style:none;margin:0;padding:0;position:relative}
+.upd-list::before{content:"";position:absolute;left:5px;top:1.2rem;bottom:.6rem;width:2px;border-radius:1px;background:linear-gradient(#5E5CE6,#0A84FF);opacity:.6}
+.upd-item{position:relative;padding:1rem 0 0 1.6rem;margin:0}
+.upd-item::before{content:"";position:absolute;left:0;top:1.45rem;width:12px;height:12px;border-radius:50%;background:#1c1553;border:2px solid #9fb6ff;box-sizing:border-box}
+.upd-item.latest::before{background:#9fb6ff;box-shadow:0 0 10px rgba(159,182,255,.7)}
+.upd-item.next::before{border-style:dashed;border-color:#ffd166}
+.upd-item h3{margin:0;font-size:.95rem;line-height:1.55}
+.upd-item h3 .v{color:#9fb6ff;margin-right:.5em}
+.upd-item.next h3 .v,.upd-item.next h3 time{color:#ffd166}
+.upd-item h3 time{display:block;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.02em}
+.upd-item ul{list-style:disc;margin:.4rem 0 0;padding-left:1.1rem;color:rgba(255,255,255,.78);font-size:.9rem;line-height:1.7}
+.upd-item ul li+li{margin-top:.2rem}
+.upd-item ul li::marker{color:#9fb6ff}
+.upd-cta{margin:1rem 0 0;font-size:.85rem;color:rgba(255,255,255,.65)}
+@media (max-width:900px){.updates{margin-left:auto;margin-right:auto}}
+@media (prefers-reduced-motion:reduce){.upd-arrow{transition:none}}
 </style>
 </head>
 <body>
@@ -186,6 +217,14 @@ footer a{color:var(--sub);text-decoration:none}footer a:hover{color:var(--a)}
         <span><small>iPhone向け・無料</small><b>App Storeで見る</b></span>
       </a>
       <p class="note-s">iOS 対応 ・ アカウント登録なしですぐ使えます</p>
+      <details class="updates" aria-label="アップデート情報">
+        <summary><span class="upd-ver">v1.2.0</span><span class="upd-label">アップデート情報<time>近日公開</time></span><span class="upd-head">対応機種を13機種追加。12メーカー・60機種に</span><span class="upd-arrow" aria-hidden="true">▼</span></summary>
+        <div class="upd-body"><ol class="upd-list">
+          <li class="upd-item next"><h3><time>近日公開予定</time><span class="v">ver.1.2.0</span>対応機種を13機種追加</h3><ul><li>SENA 60X・30K・20S・20S EVO・SF2・SRL3・J30 に対応</li><li>CARDO SPIRIT、LEXIN MTX に対応</li><li>新しいメーカーとして XGP(X10)、ASMAX(Z1・F1)、TEITO(T-DRH-01)に対応</li><li>対応機種が12メーカー・60機種になりました</li></ul></li>
+          <li class="upd-item latest"><h3><time datetime="2026-12-15">2026.12.15</time><span class="v">ver.1.1.0</span>「広告を外す」に対応</h3><ul><li>アプリ内に広告を表示するようになりました。「広告を外す」(800円・買い切り)を購入すると表示されなくなります</li><li>メニューのデザインを見直しました</li><li>新しいバージョンが公開されたとき、アプリでお知らせするようにしました</li><li>細かな改善</li></ul></li>
+          <li class="upd-item"><h3><time datetime="2026-12-15">2026.12.15</time><span class="v">ver.1.0</span>配信開始</h3><ul><li>App Storeで配信を開始しました</li></ul></li>
+        </ol><p class="upd-cta">App Storeでアップデートしてお使いください。</p></div>
+      </details>
     </div>
     <img class="hero-img" src="/intercom-navi/img/hero.webp" alt="接続プラン画面と手順ガイド画面" width="955" height="1110">
   </div>
